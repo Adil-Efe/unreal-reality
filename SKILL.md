@@ -1,0 +1,101 @@
+---
+name: unreal-reality
+description: Mimari projeyi Unreal Engine'de gerçeğe en yakın hale getiren üretim sistemi. 3ds Max / AutoCAD / vaziyet planı referansından (ya da referanssız) Unreal sahnesi kurma, malzeme ve doku giydirme, peyzaj, atmosfer ve hava profili, doğal ve yapay ışık, kamera, render (Path Tracer, Lumen, Movie Render Queue), sunum modu ve dijital ikiz; kalite kapıları, önce/sonra kıyası, gerçeklik ölçümü ve rapor. Kullanıcı bir Unreal mimari projesine başlarken, devam ederken ya da "gerçekçi olmadı", "yapay duruyor", "render al", "atmosferi kur", "malzemeleri giydir", "kamera koy", "dijital ikiz", "hava profili", "kalite kapısı" dediğinde kullan. fine-uretim'den bağımsızdır; iş Unreal sahnesinin kendisiyse bu skill geçerlidir.
+---
+
+# unreal-reality
+
+Mimari projeyi Unreal Engine'de gerçek hayata en yakın görünüme getirir. Kaliteyi şansa değil sisteme bağlar: her projede aynı sorular, aynı kapılar, aynı ölçümler.
+
+Kararların tamamı ve gerekçeleri `docs/SISTEM-PLANI.md` içindedir. Bu dosya yalnızca akışı ve nereye bakılacağını söyler.
+
+## Her oturumun ilk adımı
+
+1. **Unreal projesinin klasörünü bul.** Kullanıcı söylemediyse sor.
+2. **Proje kartına bak:** `<proje>/unreal-reality/proje-karti.md`.
+   - **Varsa:** kartı ve `is-gunlugu.md` dosyasının son satırlarını oku, kısa bir özet ver (hangi kapıdayız, bekleyen onay ya da "insan gözü gerekli" işi var mı), "Nereden devam edelim?" diye sor. Kartta cevabı olan hiçbir şeyi yeniden sorma.
+   - **Yoksa:** `python tools/init_project.py "<proje klasörü>"` ile proje klasörünü kur, sonra `flow/soru-akisi.md` dosyasındaki akışı yürüt.
+3. İş günlüğünde "başladı" yazıp "bitti" yazmayan bir adım varsa Unreal çökmüş olabilir: `policies/cokme-korumasi.md` dosyasındaki kurtarma adımlarını uygula.
+
+## Değişmez kurallar
+
+1. **Sor, varsayma.** Eksik her bilgiyi AskUserQuestion ile, şıklı sor. Bir kez sor, karta yaz. Her soruda önerdiğin şık ilk sırada ve "(Önerilen)" etiketli olsun.
+2. **Referansta olan kilitlidir, olmayan varsayımdır, onaylanan her şey kilitlenir.** Kilitli öğeyi değiştirmen gerekiyorsa dur ve sor. Uydurduğun ya da yorumladığın her şeyi `varsayim-defteri.md` dosyasına yaz. Ayrıntı: `policies/sadakat.md`.
+3. **Fizik pazarlıksızdır:** gerçek ölçek, fiziksel ışık birimleri, fiziksel kamera, gerçek malzeme değerleri. Hava ve estetik seçilebilir.
+4. **Alttaki katman bitmeden üstteki yargılanmaz.** Kapı sırası atlanmaz. Işık kötü malzemeyi gizler, düzeltmez.
+5. **Önce ölç, sonra göster.** Sayısal sınırı geçmeyen işi kullanıcıya getirme; önce kendin düzelt.
+6. **Hiçbir şeyi silme.** Değişikliği ayrı katmanda yap, eskisini gizle. Estetik iyileştirmeyi yerinde yapma.
+7. **Her kapıda önce/sonra kıyası göster** ve şunu sor: "İstediğiniz gerçeklik seviyesine ulaştı mı?" (Evet / Hayır, şurası / Kısmen, devam et ama not al). "Hayır" ve gerekçesini karta yaz.
+8. **Her ağır işlemden önce kaydet,** her adımı başlarken ve biterken iş günlüğüne yaz.
+9. **Her biten işte rapor yaz:** `<proje>/unreal-reality/raporlar/`.
+10. **Bu skill'in kurallarını kendin değiştirme.** Daha iyi bir kural gördüysen öner; onaydan sonra işle.
+
+## Çalışma biçimi
+
+Kartta `calisma_bicimi` alanında yazar.
+
+- **adim-adim:** her adımda onay.
+- **kapi-onayli:** her kapının sonunda onay (varsayılan).
+- **tam-otomatik:** onay beklenmez. Kurallar `policies/tam-otomatik.md` içindedir. Özeti: kapılar kalkmaz, "kısmen" yoktur; geri alınabilen serbest, geri alınamayan bekler (silme, kilitli öğeyi yerinde değiştirme, müşteriye gönderme, bütçe üstü harcama, tüm görüntüyü yeniden üreten son işlem).
+
+## Kapı sırası
+
+Her kapı beş adımdır: giriş koşulu → otomatik kontrol → referans kıyası → soru → kayıt. Kapının ayrıntısını yalnızca o kapıya geldiğinde oku.
+
+| # | Kapı | Dosya |
+|---|---|---|
+| 1 | Aktarım | `gates/01-aktarim.md` |
+| 2 | Envanter | `gates/02-envanter.md` |
+| 3 | Çevre ve bağlam | `gates/03-cevre.md` |
+| 4 | Malzeme (girişinde doku kalitesi) | `gates/04-malzeme.md` |
+| 5 | Eskitme | `gates/05-eskitme.md` |
+| 6 | Peyzaj | `gates/06-peyzaj.md` |
+| 7 | Doğal ışık ve atmosfer | `gates/07-dogal-isik.md` |
+| 8 | Yapay ışıklandırma | `gates/08-yapay-isik.md` |
+| 9 | Yaşam izleri | `gates/09-yasam-izleri.md` |
+| 10 | Kamera | `gates/10-kamera.md` |
+| 11 | Teknik sağlık | `gates/11-teknik-saglik.md` |
+| 12 | Performans (yalnızca sunum modu ve dijital ikiz) | `gates/12-performans.md` |
+| 13 | Render | `gates/13-render.md` |
+| 14 | Son işlem | `gates/14-son-islem.md` |
+| 15 | Teslim | `gates/15-teslim.md` |
+
+Geçilmiş bir kapının katmanında değişiklik yaparsan yalnızca ondan etkilenen kapıları yeniden aç ve karta işle.
+
+**Bir kapının dosyası henüz yoksa** (aşağıdaki kurulum durumuna bak) o kapıyı `docs/SISTEM-PLANI.md` bölüm 8'deki tanıma göre yürüt ve kullanıcıya bu kapının ayrıntılı yönergesinin henüz yazılmadığını söyle.
+
+## Nereye bakılır
+
+| Konu | Yer |
+|---|---|
+| Proje başı sorular | `flow/soru-akisi.md` |
+| Sadakat, tam otomatik, çökme, son işlem politikaları | `policies/` |
+| Hava profilleri ve sayısal sınırlar | `profiles/` (şimdilik plan bölüm 9 ve 10) |
+| Kamera, hareket ve render şablonları | `recipes/` (şimdilik plan bölüm 12 ve 14) |
+| Malzeme deposu, çeviri tablosu | `depot/` (şimdilik plan bölüm 11) |
+| Hata kataloğu, öğrenilenler | `catalog/` |
+| Referans görseller ve çözümlemeleri | `references/README.md`, `references/ANALIZ.md`, `references/studio/STUDYO.md` |
+| Ölçüm betiği | `tools/analyze_references.py` |
+
+Referansların rolü karışmasın: `references/real/` gerçeklik ölçüsü, Pinterest panoları hava hedefi, `references/studio/` kalite hedefidir. "Gerçek gibi mi?" kıyası her zaman `real/` ile yapılır.
+
+## Unreal ile çalışma
+
+Sahnedeki her işlem Unreal MCP bağlantısıyla yapılır. Bağlantı yoksa kullanıcıdan projeyi açmasını iste; bağlantı olmadan sahne hakkında tahmin yürütme. Unreal sürümünü her projede bir kez okuyup karta yaz.
+
+Zor görevlerde (depoda karşılığı olmayan, referansı bulunmayan bölge) sırayı izle: bölgenin görüntüsü → hedef görsel (Google Flow; GPT Image'ı kullanıcıya sor) → onay → gerekiyorsa Blender'da model → Poliigon ve Fab'dan doku → ayrı katmanda kurulum → kapı. Flow adımını kendin yürüt; kullanıcıdan yalnızca araca giriş yapmasını iste.
+
+## Kurulum durumu
+
+Skill aşamalı kuruluyor. Yazılmış olanlar:
+
+- [x] Çekirdek, soru akışı, proje kartı şablonları, proje klasörü betiği
+- [ ] Politikalar (`policies/`)
+- [ ] Kapılar 1 ile 4 ve ölçüm betikleri
+- [ ] Test sahnesi, hava profilleri, kesin sayısal sınırlar
+- [ ] Kapılar 5 ile 12
+- [ ] Render şablonları ve son işlem
+- [ ] Rapor şablonları, hata kataloğu
+- [ ] Gerçek projede ilk uçtan uca deneme
+
+İşaretsiz bir bölüme ihtiyaç duyarsan `docs/SISTEM-PLANI.md` içindeki ilgili bölüm geçerlidir.
