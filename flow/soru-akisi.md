@@ -1,6 +1,6 @@
 # Proje başı soru akışı
 
-Yeni projede, proje klasörü kurulduktan hemen sonra yürütülür. Amaç: sonraki tüm kapıların ihtiyaç duyduğu bilgiyi bir kez almak ve `proje-karti.md` dosyasına yazmak.
+Giriş kapısından (`flow/giris.md`) sonra yürütülür. Hangi turların sorulacağını seçilen yol belirler; tablo `flow/giris.md` içindedir. Aşağıdaki akışın tamamı A yolu (Unreal'e geçir) içindir. Amaç: sonraki tüm kapıların ihtiyaç duyduğu bilgiyi bir kez almak ve `proje-karti.md` dosyasına yazmak.
 
 ## Nasıl sorulur
 
@@ -103,6 +103,7 @@ Kurallar:
 | Ücretli model, doku ya da üretim kredisi için bütçe? | Bütçe | Harcama yok (Önerilen) · Her harcamada sor · Belirli bir üst sınır | Hayır |
 
 - Donanım sorusu yalnızca sunum modu ya da dijital ikiz seçildiyse sorulur.
+- Manipülasyon sorusu giriş kapısında cevaplandıysa sorulmaz.
 - "Belirli bir üst sınır" seçilirse tutarı düz mesajla iste.
 
 ## Akışın sonunda
@@ -113,4 +114,4 @@ Kurallar:
    - Yapay ışıklandırma: "Kurma" seçildiyse ve hiçbir profil gece ya da blue hour değilse hafif geçilir.
    - Son işlem: manipülasyon "Hayır" ise yalnızca ölçüm yapılır.
 3. Unreal sürümünü MCP üzerinden oku ve karta yaz.
-4. İş günlüğüne "Proje kartı tamamlandı" yaz ve Kapı 1'e geç.
+4. İş günlüğüne "Proje kartı tamamlandı" yaz ve seçilen yola gir: A için Kapı 1, B için `flow/analiz.md`, C için `flow/render-yolu.md`.

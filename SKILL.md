@@ -1,6 +1,6 @@
 ---
 name: unreal-reality
-description: Mimari projeyi Unreal Engine'de gerçeğe en yakın hale getiren üretim sistemi. 3ds Max / AutoCAD / vaziyet planı referansından (ya da referanssız) Unreal sahnesi kurma, malzeme ve doku giydirme, peyzaj, atmosfer ve hava profili, doğal ve yapay ışık, kamera, render (Path Tracer, Lumen, Movie Render Queue), sunum modu ve dijital ikiz; kalite kapıları, önce/sonra kıyası, gerçeklik ölçümü ve rapor. Kullanıcı bir Unreal mimari projesine başlarken, devam ederken ya da "gerçekçi olmadı", "yapay duruyor", "render al", "atmosferi kur", "malzemeleri giydir", "kamera koy", "dijital ikiz", "hava profili", "kalite kapısı" dediğinde kullan. fine-uretim'den bağımsızdır; iş Unreal sahnesinin kendisiyse bu skill geçerlidir.
+description: Mimari projeyi Unreal Engine'de gerçeğe en yakın hale getiren üretim sistemi. 3ds Max / AutoCAD / vaziyet planı referansından (ya da referanssız) Unreal sahnesi kurma, malzeme ve doku giydirme, peyzaj, atmosfer ve hava profili, doğal ve yapay ışık, kamera, render (Path Tracer, Lumen, Movie Render Queue), sunum modu ve dijital ikiz; kalite kapıları, önce/sonra kıyası, gerçeklik ölçümü ve rapor. Mevcut Unreal sahnesini denetleyip eksik ve yapılacaklar listesi çıkarma, hazır sahneden en iyi render'ı alma, hazır kareye gerçekçilik manipülasyonu. Kullanıcı bir Unreal mimari projesine başlarken, devam ederken, "projeyi analiz et", "eksikleri çıkar" ya da "gerçekçi olmadı", "yapay duruyor", "render al", "atmosferi kur", "malzemeleri giydir", "kamera koy", "dijital ikiz", "hava profili", "kalite kapısı" dediğinde kullan. fine-uretim'den bağımsızdır; iş Unreal sahnesinin kendisiyse bu skill geçerlidir.
 ---
 
 # unreal-reality
@@ -11,10 +11,11 @@ Kararların tamamı ve gerekçeleri `docs/SISTEM-PLANI.md` içindedir. Bu dosya 
 
 ## Her oturumun ilk adımı
 
-1. **Unreal projesinin klasörünü bul.** Kullanıcı söylemediyse sor.
+1. **Unreal projesinin klasörünü bul.** Kullanıcı söylemediyse sor. (Yalnızca hazır bir kareye manipülasyon isteniyorsa Unreal gerekmez: `flow/yalniz-manipulasyon.md`.)
 2. **Proje kartına bak:** `<proje>/unreal-reality/proje-karti.md`.
    - **Varsa:** kartı ve `is-gunlugu.md` dosyasının son satırlarını oku, kısa bir özet ver (hangi kapıdayız, bekleyen onay ya da "insan gözü gerekli" işi var mı), "Nereden devam edelim?" diye sor. Kartta cevabı olan hiçbir şeyi yeniden sorma.
-   - **Yoksa:** `python tools/init_project.py "<proje klasörü>"` ile proje klasörünü kur, sonra `flow/soru-akisi.md` dosyasındaki akışı yürüt.
+   - **Yoksa:** giriş kapısını sor (`flow/giris.md`): ne yapılacak? Birden fazla yol seçilebilir. Sonra `python tools/init_project.py "<proje klasörü>"` ile proje klasörünü kur ve seçilen yolun ihtiyaç duyduğu soruları `flow/soru-akisi.md` içinden sor.
+   - Kart var ama kullanıcı yeni bir iş istiyorsa (bitmiş projeden yeni render, hazır kareye manipülasyon) giriş kapısını yeniden sor.
 3. İş günlüğünde "başladı" yazıp "bitti" yazmayan bir adım varsa Unreal çökmüş olabilir: `policies/cokme-korumasi.md` dosyasındaki kurtarma adımlarını uygula.
 
 ## Değişmez kurallar
@@ -29,6 +30,17 @@ Kararların tamamı ve gerekçeleri `docs/SISTEM-PLANI.md` içindedir. Bu dosya 
 8. **Her ağır işlemden önce kaydet,** her adımı başlarken ve biterken iş günlüğüne yaz.
 9. **Her biten işte rapor yaz:** `<proje>/unreal-reality/raporlar/`.
 10. **Bu skill'in kurallarını kendin değiştirme.** Daha iyi bir kural gördüysen öner; onaydan sonra işle.
+
+## Dört yol
+
+Giriş kapısında seçilir; birden fazlası ya da hepsi seçilebilir. Sıra her zaman A, B, C'dir.
+
+| Kod | Yol | Ne yapar |
+|---|---|---|
+| A | Unreal'e geçir | Referanstan sahneyi kurar: Kapı 1 ile 12 |
+| B | Projeyi analiz et | Mevcut sahneye dokunmadan denetler; eksikleri ve yapılacakları çıkarır |
+| C | En iyi render'ı al | Kameranın gördüğünü denetler, render alır (Kapı 13 ile 15), gerekirse manipülasyon sorar |
+| D | Yalnızca manipülasyon | Hazır kareye son işlem; Unreal açılmaz |
 
 ## Çalışma biçimi
 
@@ -68,6 +80,10 @@ Geçilmiş bir kapının katmanında değişiklik yaparsan yalnızca ondan etkil
 
 | Konu | Yer |
 |---|---|
+| Giriş kapısı: ne yapılacak | `flow/giris.md` |
+| Mevcut sahneyi denetleme | `flow/analiz.md` |
+| Mevcut sahneden en iyi render | `flow/render-yolu.md` |
+| Hazır kareye manipülasyon | `flow/yalniz-manipulasyon.md` |
 | Proje başı sorular | `flow/soru-akisi.md` |
 | Sadakat, tam otomatik, çökme, son işlem politikaları | `policies/` |
 | Sayısal sınırlar | `profiles/sinirlar.json` (elle düzenlenmez; `tools/calibrate_limits.py` üretir) |
@@ -100,6 +116,7 @@ Skill aşamalı kuruluyor. Yazılmış olanlar:
 - [x] Kapılar 5 ile 15 (`gates/`)
 - [x] Hava profili tanımları, kamera ve hareket reçeteleri, render şablonlarının iskeleti
 - [x] Rapor şablonları, hata kataloğu
+- [x] Giriş kapısı ve dört yol (`flow/giris.md`, `analiz.md`, `render-yolu.md`, `yalniz-manipulasyon.md`)
 - [ ] Test sahnesi: hava profillerinin Unreal ayar değerleri, render şablonlarının ölçülmüş değerleri, titreme tabanı, ürünlerin render yolu uyumu
 - [ ] Gerçek projede ilk uçtan uca deneme
 

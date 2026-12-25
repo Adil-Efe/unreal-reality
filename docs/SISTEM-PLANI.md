@@ -52,6 +52,15 @@ Ayrıca son işlemin üçüncü basamağı (tüm görüntüyü yeniden üretme) 
 
 ## 4. Proje başı soru akışı
 
+**Giriş kapısı (25 Aralık 2026'da eklendi).** İlk soru niyettir ve çoklu seçimlidir: Hepsi (uçtan uca), Unreal'e geçir (A), Projeyi analiz et (B), En iyi render'ı al (C). Aynı çağrıda manipülasyon sorulur; "elimde hazır kare var" cevabı yalnızca manipülasyon yoludur (D). Birden fazla yol seçilince sıra A, B, C'dir.
+
+- **B, analiz:** sahneye dokunmadan on beş kapının kontrol kısmı çalışır; bulgular önem ve emeğe göre sıralanır; kullanıcı neyin uygulanacağını seçer.
+- **C, render:** yalnızca kameranın gördüğü denetlenir; derinlik hızlı, dengeli ya da tam; manipülasyon yöntemi deneme karesinden sonra, gerekiyorsa sorulur.
+- **D:** maske yoksa tüm görüntü manipülasyonuna izin verilir; rapora "geri bindirme yapılamadı" yazılır.
+- **Mevcut sahnede sadakat:** referans dosyası yoksa sahnenin denetim öncesi hali referans olur.
+
+Ayrıntı: `flow/giris.md` ve yol dosyaları.
+
 Her seferinde en fazla dört soru; her soruda önerilen şık işaretli ve "sonra karar veririm" seçeneği var.
 
 | Aşama | Sorular |

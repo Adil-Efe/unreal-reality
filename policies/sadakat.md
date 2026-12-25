@@ -52,6 +52,26 @@ Referansı olmayan projelerde onaylanan hedef görsel ve yazılı tarif referans
 
 Bir şeyin daha iyi olabileceğini görürsen **öner, uygulama.** Raporun "öneriler" başlığına yaz. Kullanıcı isterse yukarıdaki yoldan geçer.
 
+## Mevcut sahne
+
+Mevcut bir Unreal sahnesinde çalışırken (B ve C yolları) referans dosyası (Max, çizim, plan) olmayabilir. O zaman **sahnenin denetim öncesi hali referans olur** ve karta `referans_durumu: sahne-referans` yazılır.
+
+| Öğe | Sınıf |
+|---|---|
+| Yapının geometrisi, konumu, ölçüleri | Kilitli |
+| Her yüzeydeki malzemenin türü ve rengi | Kilitli. Aynı malzemenin kaliteli dokusuyla değiştirmek serbesttir; başka malzemeye ya da başka renge geçmek sorulur |
+| Sahnedeki kameralar | Kilitli; ince ayar (düşey çizgi düzeltmesi, pozlama) sorulur |
+| Peyzajın yerleşimi | Kilitli; tür ve yoğunluk yorumlanan |
+| Işık, atmosfer, eskitme, yaşam izleri, parsel dışı çevre | Serbest; ama mevcut hali silinmez, gizlenir |
+
+Kurallar:
+
+- Denetimden önce kontrol noktası alınır: `KN-00-denetim-oncesi-<tarih>`. "Sahnenin o günkü hali" budur.
+- Sahnedeki mevcut nesneler `REF_` sayılır; taşınmaları gerekmez, ama skill'in eklediği her şey yine `UR_` katmanlarına gider.
+- Her değişiklik yapılacaklar listesinde onaylanmış bir satıra dayanır. Listede olmayan iş yapılmaz.
+- Sahnede açıkça hatalı olan şey (ölçek hatası, ters yüzey) "kilitli" diye korunmaz: bulgu olarak raporlanır, düzeltme sorulur.
+- Referans dosyası sonradan gelirse `referans_durumu: dosya-var` olur ve Kapı 1'in sadakat kontrolleri çalıştırılır.
+
 ## Gerçekçilik ile sadakat çatışırsa
 
 **Tasarım niyeti korunur, fizik düzeltilir.** Referans fiziksel olarak mümkün olmayan bir şey içeriyorsa (saf beyaz cephe, ayna gibi cam, gölgesiz bitki) niyeti koru, değeri gerçek aralığa çek. Beyaz cephe beyaz kalır ama değeri gerçek boyanın aralığına iner.

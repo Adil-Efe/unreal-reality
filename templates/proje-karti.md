@@ -16,6 +16,9 @@ Oluşturulma: {{TARIH}}
 
 ## Niyet
 
+- yollar: -
+- referans_durumu: -
+- derinlik: -
 - ciktilar: -
 - ayar: -
 - format: -
