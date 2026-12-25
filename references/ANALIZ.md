@@ -113,6 +113,10 @@ Bunlar hava profillerinin kalite kapısında kullanılacak ilk sayısal sınırl
 - **materials-extra:** Sıva ve boya yıpranması (dökülme, kabarma, çatlak, altından çıkan tuğla), ferforje korkuluk, eski ahşap doğrama. Modern malzemeler burada eksik.
 - **fog-city:** Sis içinde bina: uzak yapılar silüete dönüyor, doygunluk çok düşük (0,14), zemin ıslak ve yansıtıcı, lambaların çevresinde hale oluşuyor.
 
+## Stüdyo kütüphanesi (`studio/`)
+
+Kalite hedefi olarak seçilen 12 render ve 3 videonun çözümlemesi `studio/STUDYO.md` dosyasındadır. Özet: dış mekân render'larında doygunluk 0,33 (gerçek gündüz fotoğraflarının üst sınırı), renk sıcaklığı 5900 K (gerçek fotoğraftan yaklaşık 600 ile 1000 K daha sıcak), patlama yok. Bu değerler "sunum" ayarının hedefidir.
+
 ## Eksikler
 
 İlk analizdeki eksiklerin çoğu `real/` klasörüyle kapandı. Hâlâ açık olanlar:
@@ -120,5 +124,5 @@ Bunlar hava profillerinin kalite kapısında kullanılacak ilk sayısal sınırl
 1. **Modern malzeme yakın çekimleri:** alüminyum doğrama, seramik ve kompozit cephe kaplaması, kiremit, çim ve toprak.
 2. **Gerçek modern konut projesi çekimleri:** `architecture-real` yalnızca 5 görsel; profesyonel mimari fotoğrafçı işi daha fazla kare gerekiyor.
 3. **Parçalı bulutlu gündüz:** 7 görsel, artırılmalı.
-4. **Gerçek golden hour'da bina:** Pinterest'teki golden hour görselleri aşırı doygun; gerçek alçak güneşte cephe örneği yok.
+4. **Gerçek golden hour'da bina:** Pinterest'teki golden hour görselleri aşırı doygun; gerçek alçak güneşte cephe örneği yok. `studio/render-exterior` içindeki iki golden hour karesi hedef görünümü gösteriyor ama gerçek fotoğraf değil.
 5. **Konya'da profesyonel yer seviyesi çekimleri** ve yerel bitki örtüsü.
