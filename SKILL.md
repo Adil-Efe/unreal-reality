@@ -73,7 +73,7 @@ Geçilmiş bir kapının katmanında değişiklik yaparsan yalnızca ondan etkil
 | Hava profilleri ve sayısal sınırlar | `profiles/` (şimdilik plan bölüm 9 ve 10) |
 | Kamera, hareket ve render şablonları | `recipes/` (şimdilik plan bölüm 12 ve 14) |
 | Malzeme deposu, çeviri tablosu | `depot/` (şimdilik plan bölüm 11) |
-| Hata kataloğu, öğrenilenler | `catalog/` |
+| Hata kataloğu, öğrenilenler | `catalog/hata-katalogu.md` (ilk kayıtta oluşturulur) |
 | Referans görseller ve çözümlemeleri | `references/README.md`, `references/ANALIZ.md`, `references/studio/STUDYO.md` |
 | Ölçüm betiği | `tools/analyze_references.py` |
 
@@ -90,7 +90,7 @@ Zor görevlerde (depoda karşılığı olmayan, referansı bulunmayan bölge) s�
 Skill aşamalı kuruluyor. Yazılmış olanlar:
 
 - [x] Çekirdek, soru akışı, proje kartı şablonları, proje klasörü betiği
-- [ ] Politikalar (`policies/`)
+- [x] Politikalar (`policies/`): sadakat, tam otomatik, çökme koruması, son işlem
 - [ ] Kapılar 1 ile 4 ve ölçüm betikleri
 - [ ] Test sahnesi, hava profilleri, kesin sayısal sınırlar
 - [ ] Kapılar 5 ile 12

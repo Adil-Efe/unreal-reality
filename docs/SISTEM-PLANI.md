@@ -41,7 +41,7 @@ Proje başında sorulur.
 - Birkaç denemede geçilemeyen kapı "insan gözü gerekli" diye işaretlenir; skill bağımsız diğer işlere geçer.
 - Dönüşte tüm otomatik kararlar tek listede, ayrı ayrı geri alınabilir halde sunulur.
 
-**Tam otomatikte bile bekleyen dört şey** (geri alınabilen serbest, geri alınamayan bekler):
+**Tam otomatikte bile bekleyen şeyler** (geri alınabilen serbest, geri alınamayan bekler):
 
 1. Silme yapılmaz; eski hal gizlenir.
 2. Kilitli öğe yerinde değiştirilmez; iyileştirme ayrı katmanda alternatif olarak hazırlanır.
