@@ -71,10 +71,11 @@ Geçilmiş bir kapının katmanında değişiklik yaparsan yalnızca ondan etkil
 | Proje başı sorular | `flow/soru-akisi.md` |
 | Sadakat, tam otomatik, çökme, son işlem politikaları | `policies/` |
 | Sayısal sınırlar | `profiles/sinirlar.json` (elle düzenlenmez; `tools/calibrate_limits.py` üretir) |
-| Hava profilleri | şimdilik plan bölüm 10 |
-| Kamera, hareket ve render şablonları | `recipes/` (şimdilik plan bölüm 12 ve 14) |
+| Hava profilleri | `profiles/hava-profilleri.md` |
+| Kamera, hareket ve render şablonları | `recipes/kamera.md`, `recipes/hareket.md`, `recipes/render.md` |
+| Rapor şablonları | `templates/rapor-kapi.md`, `templates/rapor-ic.md`, `templates/rapor-musteri.md` |
 | Ürün deposu, çeviri tablosu | `depot/urunler.md`, `depot/ceviri-tablosu.md` |
-| Hata kataloğu, öğrenilenler | `catalog/hata-katalogu.md` (ilk kayıtta oluşturulur) |
+| Hata kataloğu, öğrenilenler | `catalog/hata-katalogu.md` |
 | Referans görseller ve çözümlemeleri | `references/README.md`, `references/ANALIZ.md`, `references/studio/STUDYO.md` |
 | Kare ölçümü ve sınır kontrolü | `tools/measure_frame.py <görsel> --aile <aile> --ayar <ayar>` |
 | Doku kalitesi denetimi | `tools/check_texture.py` |
@@ -96,10 +97,12 @@ Skill aşamalı kuruluyor. Yazılmış olanlar:
 - [x] Çekirdek, soru akışı, proje kartı şablonları, proje klasörü betiği
 - [x] Politikalar (`policies/`): sadakat, tam otomatik, çökme koruması, son işlem
 - [x] Kapılar 1 ile 4, ölçüm betikleri (`measure_frame`, `check_texture`, `overlay_check`, `calibrate_limits`), sayısal sınırlar, depo başlangıcı
-- [ ] Test sahnesi, hava profilleri, kesin sayısal sınırlar
-- [ ] Kapılar 5 ile 12
-- [ ] Render şablonları ve son işlem
-- [ ] Rapor şablonları, hata kataloğu
+- [x] Kapılar 5 ile 15 (`gates/`)
+- [x] Hava profili tanımları, kamera ve hareket reçeteleri, render şablonlarının iskeleti
+- [x] Rapor şablonları, hata kataloğu
+- [ ] Test sahnesi: hava profillerinin Unreal ayar değerleri, render şablonlarının ölçülmüş değerleri, titreme tabanı, ürünlerin render yolu uyumu
 - [ ] Gerçek projede ilk uçtan uca deneme
+
+**Ölçülmemiş değerlere dikkat.** `recipes/render.md` içindeki sayılar ve `catalog/hata-katalogu.md` içindeki "doğrulanmadı" kayıtları başlangıç değeridir. Kapı yönergelerindeki sahne içi kontrollerin (yoğunluk, çakışma, titreme farkı) Unreal'de nasıl ölçüleceği ilk projede netleşir; bir kontrolü ölçemiyorsan atlama, ölçemediğini rapora yaz.
 
 İşaretsiz bir bölüme ihtiyaç duyarsan `docs/SISTEM-PLANI.md` içindeki ilgili bölüm geçerlidir.
