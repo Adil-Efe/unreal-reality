@@ -1,0 +1,453 @@
+{
+ "_aciklama": "Bu dosya tools/calibrate_limits.py ile references/stats.json içinden üretilir; elle düzenlenmez. ic = görsellerin yüzde 10 ile 90 dilimi (geçti). dis = görülen en küçük ve en büyük değer (iç bandın dışında ama bunun içinde: sınırda; bunun da dışında: kaldı). durum: kalibre = en az 20 görsele dayanır; gecici = daha azına dayanır ya da ölçüm yok. null = sınır yok, ölçülür ama yargılanmaz.",
+ "tavsiye": [
+  "cct"
+ ],
+ "_tavsiye_aciklama": "Renk sıcaklığı tüm karenin ortalamasından hesaplanır ve gökyüzü ya da bitki oranına göre çok değişir. Kapıyı kapatmaz; aralık dışı değer yalnızca uyarı olarak bildirilir.",
+ "aileler": {
+  "gunduz": {
+   "profiller": [
+    "berrak-ikindi",
+    "parcali-bulutlu-gunduz",
+    "kusluk",
+    "ogle"
+   ],
+   "gercekci": {
+    "sat": {
+     "ic": [
+      0.19,
+      0.39
+     ],
+     "dis": [
+      0.07,
+      0.48
+     ]
+    },
+    "stops": {
+     "ic": [
+      4.2,
+      7.0
+     ],
+     "dis": [
+      2.6,
+      8.5
+     ]
+    },
+    "cct": {
+     "ic": [
+      6000.0,
+      10200.0
+     ],
+     "dis": [
+      4900.0,
+      13700.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.048,
+     "dis_max": 0.114
+    },
+    "clip_hi": {
+     "ic_max": 0.007,
+     "dis_max": 0.024
+    },
+    "ornek": 31,
+    "kaynak": [
+     "daytime-clear",
+     "partly-cloudy",
+     "architecture-real"
+    ],
+    "durum": "kalibre"
+   },
+   "sunum": {
+    "sat": {
+     "ic": [
+      0.26,
+      0.37
+     ],
+     "dis": [
+      0.23,
+      0.37
+     ]
+    },
+    "stops": {
+     "ic": [
+      4.9,
+      7.1
+     ],
+     "dis": [
+      4.8,
+      7.2
+     ]
+    },
+    "cct": {
+     "ic": [
+      5000.0,
+      7600.0
+     ],
+     "dis": [
+      4700.0,
+      8800.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.05,
+     "dis_max": 0.054
+    },
+    "clip_hi": {
+     "ic_max": 0.001,
+     "dis_max": 0.002
+    },
+    "ornek": 6,
+    "kaynak": [
+     "render-exterior"
+    ],
+    "durum": "gecici"
+   }
+  },
+  "kapali": {
+   "profiller": [
+    "kapali-yumusak",
+    "firtina-oncesi"
+   ],
+   "gercekci": {
+    "sat": {
+     "ic": [
+      0.11,
+      0.35
+     ],
+     "dis": [
+      0.1,
+      0.43
+     ]
+    },
+    "stops": {
+     "ic": [
+      4.0,
+      7.5
+     ],
+     "dis": [
+      3.6,
+      9.4
+     ]
+    },
+    "cct": {
+     "ic": [
+      6200.0,
+      7400.0
+     ],
+     "dis": [
+      5600.0,
+      8200.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.088,
+     "dis_max": 0.157
+    },
+    "clip_hi": {
+     "ic_max": 0.03,
+     "dis_max": 0.039
+    },
+    "ornek": 12,
+    "kaynak": [
+     "overcast"
+    ],
+    "durum": "gecici"
+   },
+   "sunum": {
+    "sat": {
+     "ic": [
+      0.11,
+      0.4
+     ],
+     "dis": [
+      0.1,
+      0.48
+     ]
+    },
+    "stops": {
+     "ic": [
+      4.0,
+      7.5
+     ],
+     "dis": [
+      3.6,
+      9.4
+     ]
+    },
+    "cct": {
+     "ic": [
+      6200.0,
+      7400.0
+     ],
+     "dis": [
+      5600.0,
+      8200.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.088,
+     "dis_max": 0.157
+    },
+    "clip_hi": {
+     "ic_max": 0.03,
+     "dis_max": 0.039
+    },
+    "ornek": 12,
+    "kaynak": [
+     "gercekci sınırından türetildi"
+    ],
+    "durum": "gecici"
+   }
+  },
+  "sis": {
+   "profiller": [
+    "sis",
+    "kar"
+   ],
+   "gercekci": {
+    "sat": {
+     "ic": [
+      0.04,
+      0.39
+     ],
+     "dis": [
+      0.02,
+      0.45
+     ]
+    },
+    "stops": {
+     "ic": [
+      3.7,
+      6.4
+     ],
+     "dis": [
+      2.9,
+      6.8
+     ]
+    },
+    "cct": {
+     "ic": [
+      5600.0,
+      7300.0
+     ],
+     "dis": [
+      4800.0,
+      16000.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.029,
+     "dis_max": 0.035
+    },
+    "clip_hi": {
+     "ic_max": 0.002,
+     "dis_max": 0.004
+    },
+    "ornek": 14,
+    "kaynak": [
+     "fog-city"
+    ],
+    "durum": "gecici"
+   },
+   "sunum": {
+    "sat": {
+     "ic": [
+      0.04,
+      0.44
+     ],
+     "dis": [
+      0.02,
+      0.5
+     ]
+    },
+    "stops": {
+     "ic": [
+      3.7,
+      6.4
+     ],
+     "dis": [
+      2.9,
+      6.8
+     ]
+    },
+    "cct": {
+     "ic": [
+      5600.0,
+      7300.0
+     ],
+     "dis": [
+      4800.0,
+      16000.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.029,
+     "dis_max": 0.035
+    },
+    "clip_hi": {
+     "ic_max": 0.002,
+     "dis_max": 0.004
+    },
+    "ornek": 14,
+    "kaynak": [
+     "gercekci sınırından türetildi"
+    ],
+    "durum": "gecici"
+   }
+  },
+  "blue-hour": {
+   "profiller": [
+    "aksam-blue-hour",
+    "blue-hour-islak-zemin"
+   ],
+   "gercekci": {
+    "sat": {
+     "ic": [
+      0.33,
+      0.59
+     ],
+     "dis": [
+      0.31,
+      0.62
+     ]
+    },
+    "stops": {
+     "ic": [
+      4.2,
+      7.3
+     ],
+     "dis": [
+      3.5,
+      7.7
+     ]
+    },
+    "cct": {
+     "ic": [
+      5300.0,
+      16700.0
+     ],
+     "dis": [
+      4000.0,
+      21400.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.105,
+     "dis_max": 0.235
+    },
+    "clip_hi": {
+     "ic_max": 0.015,
+     "dis_max": 0.027
+    },
+    "ornek": 16,
+    "kaynak": [
+     "blue-hour-building"
+    ],
+    "durum": "gecici"
+   },
+   "sunum": {
+    "sat": {
+     "ic": [
+      0.33,
+      0.64
+     ],
+     "dis": [
+      0.31,
+      0.67
+     ]
+    },
+    "stops": {
+     "ic": [
+      4.2,
+      7.3
+     ],
+     "dis": [
+      3.5,
+      7.7
+     ]
+    },
+    "cct": {
+     "ic": [
+      5300.0,
+      16700.0
+     ],
+     "dis": [
+      4000.0,
+      21400.0
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.105,
+     "dis_max": 0.235
+    },
+    "clip_hi": {
+     "ic_max": 0.015,
+     "dis_max": 0.027
+    },
+    "ornek": 16,
+    "kaynak": [
+     "gercekci sınırından türetildi"
+    ],
+    "durum": "gecici"
+   }
+  },
+  "altin-saat": {
+   "profiller": [
+    "aksam-golden-hour",
+    "sabah-golden-hour-pus",
+    "gun-batimi"
+   ],
+   "gercekci": {
+    "sat": null,
+    "stops": null,
+    "cct": null,
+    "clip_lo": null,
+    "clip_hi": null,
+    "ornek": 0,
+    "kaynak": [],
+    "durum": "gecici"
+   },
+   "sunum": {
+    "sat": null,
+    "stops": null,
+    "cct": null,
+    "clip_lo": null,
+    "clip_hi": null,
+    "ornek": 0,
+    "kaynak": [
+     "gercekci sınırından türetildi"
+    ],
+    "durum": "gecici"
+   }
+  },
+  "gece": {
+   "profiller": [
+    "gece"
+   ],
+   "gercekci": {
+    "sat": null,
+    "stops": null,
+    "cct": null,
+    "clip_lo": null,
+    "clip_hi": null,
+    "ornek": 0,
+    "kaynak": [],
+    "durum": "gecici"
+   },
+   "sunum": {
+    "sat": null,
+    "stops": null,
+    "cct": null,
+    "clip_lo": null,
+    "clip_hi": null,
+    "ornek": 0,
+    "kaynak": [
+     "gercekci sınırından türetildi"
+    ],
+    "durum": "gecici"
+   }
+  }
+ }
+}

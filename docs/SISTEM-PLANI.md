@@ -172,19 +172,34 @@ Tekrar görünüyorsa çözüm sırası: daha geniş alan kaplayan doku, varyasy
 
 ## 9. Sayısal sınırlar
 
-Ölçümler `tools/analyze_references.py` ile aynı yöntemle yapılır ve **müşterinin göreceği son karede** uygulanır.
+Sınırlar elle yazılmaz: `tools/calibrate_limits.py`, referans kütüphanesindeki görsellerin tek tek ölçümlerinden `profiles/sinirlar.json` dosyasını üretir. Kütüphane büyüdükçe yeniden çalıştırılır. Ölçüm **müşterinin göreceği son karede** yapılır (`tools/measure_frame.py`).
 
-| Profil ailesi | Ayar | Doygunluk | Renk sıcaklığı | Kontrast | Durum |
+Her ölçü için iki bant vardır:
+
+| Sonuç | Anlamı | Kapıya etkisi |
+|---|---|---|
+| Geçti | Değer, referans görsellerin yüzde 10 ile 90 dilimi içinde | Geçer |
+| Sınırda | Referanslarda görülen ama uç bir değer | Geçer; göz kontrolü istenir, tam otomatikte not düşülür |
+| Kaldı | Hiçbir referans görselde görülmeyen değer | Geçmez |
+
+25 Aralık 2026 itibarıyla iç bantlar:
+
+| Aile | Ayar | Doygunluk | Kontrast (stop) | Kaynak | Durum |
 |---|---|---|---|---|---|
-| Gündüz | Gerçekçi | 0,20 ile 0,40 | 6000 ile 7200 K | 4,5 ile 6,5 stop | Kesin |
-| Gündüz | Sunum | en fazla 0,40 | 5500 ile 6200 K | 4,5 ile 6,5 stop | Kesin |
-| Kapalı | Gerçekçi | 0,15 ile 0,30 | 6000 ile 7500 K | 4 ile 6 stop | Geçici |
-| Sis | Gerçekçi | 0,08 ile 0,20 | ölçülecek | ölçülecek | Geçici |
-| Blue hour | Gerçekçi | 0,35 ile 0,55 | ölçülecek | ölçülecek | Geçici |
-| Golden hour | İkisi | ölçülecek | ölçülecek | ölçülecek | Gerçek fotoğraf eksik |
-| Gece | İkisi | ölçülecek | ölçülecek | ölçülecek | Ölçülecek |
+| Gündüz | Gerçekçi | 0,19 ile 0,39 | 4,2 ile 7,0 | 31 gerçek fotoğraf | Kalibre |
+| Gündüz | Sunum | 0,26 ile 0,37 | 4,9 ile 7,1 | 6 stüdyo render'ı | Geçici |
+| Kapalı | Gerçekçi | 0,11 ile 0,35 | 4,0 ile 7,5 | 12 gerçek fotoğraf | Geçici |
+| Sis | Gerçekçi | 0,04 ile 0,39 | 3,7 ile 6,4 | 14 gerçek fotoğraf | Geçici |
+| Blue hour | Gerçekçi | 0,33 ile 0,59 | 4,2 ile 7,3 | 16 gerçek fotoğraf | Geçici |
+| Golden hour, gece | İkisi | yok | yok | Gerçek fotoğraf eksik | Ölçülecek |
 
-Tüm profillerde: tam siyaha düşen alan %2'nin, patlayan alan %1'in altında (gece ve blue hour için siyah sınırı ayrıca belirlenecek). Geçici sınırlar test sahnesinde ve yeni gerçek fotoğraflarla kesinleştirilir.
+Notlar:
+
+- **İlk önerilen dar aralıklar bırakıldı.** Pano ortancalarından türetilen ilk sınırlar (örneğin gündüz doygunluk 0,20 ile 0,40, renk sıcaklığı 6000 ile 7200 K, siyah alan en fazla %2) denendiğinde gerçek gündüz fotoğraflarının 19'undan yalnızca 4'ü geçti. Sınırlar bu yüzden görsellerin tek tek dağılımına göre yeniden üretildi.
+- **Renk sıcaklığı tavsiye niteliğindedir.** Tüm karenin ortalamasından hesaplandığı için gökyüzü ve bitki oranına göre çok değişir (gerçek gündüz fotoğraflarında 5000 ile 13700 K). Aralık dışı değer uyarı verir, kapıyı kapatmaz.
+- **Ölçüm göz kararının yerini tutmaz.** Bu sınırlar "gerçek fotoğrafta hiç görülmeyen" değerleri yakalar (aşırı doygunluk, patlama, ezilmiş siyah). Sınırı geçen bir kare kötü olabilir; her kapıda referans kıyası ayrıca yapılır.
+- "Geçici" sınırlar az sayıda örneğe dayanır; 20 görselin altındaki her aile böyle işaretlenir.
+- Sunum ayarı için ayrı örnek yoksa gerçekçi sınırın doygunluk üst değeri 0,05 artırılır.
 
 ## 10. Hava profilleri
 

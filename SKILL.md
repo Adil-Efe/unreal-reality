@@ -23,7 +23,7 @@ Kararların tamamı ve gerekçeleri `docs/SISTEM-PLANI.md` içindedir. Bu dosya 
 2. **Referansta olan kilitlidir, olmayan varsayımdır, onaylanan her şey kilitlenir.** Kilitli öğeyi değiştirmen gerekiyorsa dur ve sor. Uydurduğun ya da yorumladığın her şeyi `varsayim-defteri.md` dosyasına yaz. Ayrıntı: `policies/sadakat.md`.
 3. **Fizik pazarlıksızdır:** gerçek ölçek, fiziksel ışık birimleri, fiziksel kamera, gerçek malzeme değerleri. Hava ve estetik seçilebilir.
 4. **Alttaki katman bitmeden üstteki yargılanmaz.** Kapı sırası atlanmaz. Işık kötü malzemeyi gizler, düzeltmez.
-5. **Önce ölç, sonra göster.** Sayısal sınırı geçmeyen işi kullanıcıya getirme; önce kendin düzelt.
+5. **Önce ölç, sonra göster.** Ölçümde KALDI çıkan işi kullanıcıya getirme; önce kendin düzelt. SINIRDA çıkanı göster ve ölçümü yanında belirt. Ölçüm göz kararının yerini tutmaz: sınırı geçen kare de kıyasla birlikte gösterilir.
 6. **Hiçbir şeyi silme.** Değişikliği ayrı katmanda yap, eskisini gizle. Estetik iyileştirmeyi yerinde yapma.
 7. **Her kapıda önce/sonra kıyası göster** ve şunu sor: "İstediğiniz gerçeklik seviyesine ulaştı mı?" (Evet / Hayır, şurası / Kısmen, devam et ama not al). "Hayır" ve gerekçesini karta yaz.
 8. **Her ağır işlemden önce kaydet,** her adımı başlarken ve biterken iş günlüğüne yaz.
@@ -70,12 +70,16 @@ Geçilmiş bir kapının katmanında değişiklik yaparsan yalnızca ondan etkil
 |---|---|
 | Proje başı sorular | `flow/soru-akisi.md` |
 | Sadakat, tam otomatik, çökme, son işlem politikaları | `policies/` |
-| Hava profilleri ve sayısal sınırlar | `profiles/` (şimdilik plan bölüm 9 ve 10) |
+| Sayısal sınırlar | `profiles/sinirlar.json` (elle düzenlenmez; `tools/calibrate_limits.py` üretir) |
+| Hava profilleri | şimdilik plan bölüm 10 |
 | Kamera, hareket ve render şablonları | `recipes/` (şimdilik plan bölüm 12 ve 14) |
-| Malzeme deposu, çeviri tablosu | `depot/` (şimdilik plan bölüm 11) |
+| Ürün deposu, çeviri tablosu | `depot/urunler.md`, `depot/ceviri-tablosu.md` |
 | Hata kataloğu, öğrenilenler | `catalog/hata-katalogu.md` (ilk kayıtta oluşturulur) |
 | Referans görseller ve çözümlemeleri | `references/README.md`, `references/ANALIZ.md`, `references/studio/STUDYO.md` |
-| Ölçüm betiği | `tools/analyze_references.py` |
+| Kare ölçümü ve sınır kontrolü | `tools/measure_frame.py <görsel> --aile <aile> --ayar <ayar>` |
+| Doku kalitesi denetimi | `tools/check_texture.py` |
+| Bindirme ve kayma kontrolü | `tools/overlay_check.py` |
+| Referans kütüphanesi ölçümü | `tools/analyze_references.py`, ardından `tools/calibrate_limits.py` |
 
 Referansların rolü karışmasın: `references/real/` gerçeklik ölçüsü, Pinterest panoları hava hedefi, `references/studio/` kalite hedefidir. "Gerçek gibi mi?" kıyası her zaman `real/` ile yapılır.
 
@@ -91,7 +95,7 @@ Skill aşamalı kuruluyor. Yazılmış olanlar:
 
 - [x] Çekirdek, soru akışı, proje kartı şablonları, proje klasörü betiği
 - [x] Politikalar (`policies/`): sadakat, tam otomatik, çökme koruması, son işlem
-- [ ] Kapılar 1 ile 4 ve ölçüm betikleri
+- [x] Kapılar 1 ile 4, ölçüm betikleri (`measure_frame`, `check_texture`, `overlay_check`, `calibrate_limits`), sayısal sınırlar, depo başlangıcı
 - [ ] Test sahnesi, hava profilleri, kesin sayısal sınırlar
 - [ ] Kapılar 5 ile 12
 - [ ] Render şablonları ve son işlem

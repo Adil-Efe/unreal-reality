@@ -33,7 +33,7 @@ Kaynak: ReRender ile üretilmiş 12 görsel (25 Aralık 2026'da eklendi). Yapay 
 
 ### Bu görsellerden çıkan kurallar
 
-1. **Doygunluk gerçek fotoğrafa yakın, renk sıcaklığı daha sıcak.** Çıta olarak seçilen görünüm, gerçekçi sınırların üst kenarında ve yaklaşık 600 ile 1000 K daha sıcak duruyor. **Karar (25 Aralık 2026): "sunum" ayarının gündüz sınırı doygunluk en fazla 0,40, renk sıcaklığı 5500 ile 6200 K.** "Gerçekçi" ayarda sınır `real/` ölçümleridir: doygunluk 0,20 ile 0,40, renk sıcaklığı 6000 ile 7200 K.
+1. **Doygunluk gerçek fotoğrafa yakın, renk sıcaklığı daha sıcak.** Çıta olarak seçilen görünüm, gerçekçi sınırların üst kenarında ve yaklaşık 600 ile 1000 K daha sıcak duruyor. Sayısal karşılığı `profiles/sinirlar.json` içindedir ve bu klasördeki görsellerin tek tek ölçümlerinden üretilir (gündüz, sunum ayarı).
 2. **Hiçbir karede patlama yok.** Parlak alan oranı sıfıra yakın; gökyüzü ve güneş alan yüzeyler ayrıntısını koruyor.
 3. **Işık hep yandan ve alçaktan geliyor.** Öğle güneşi olan kare yok; cephede uzun gölge ve yaprak gölgesi var.
 4. **Pencerelerin arkası dolu.** Gündüz karelerinde bile iç mekân görünüyor ve sıcak ışık yanıyor; boş, kara cam yok.
