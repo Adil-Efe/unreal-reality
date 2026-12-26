@@ -1,12 +1,13 @@
 # Denetim raporu: <proje adı>
 
-B yolunun (ve C yolunda dar denetimin) çıktısı. `<proje>/unreal-reality/raporlar/denetim-<tarih>.md` olarak yazılır. Denetim sırasında sahnede hiçbir şey değiştirilmedi.
+B yolunun (ve C yolunda dar denetimin) çıktısı. `<veri>/raporlar/denetim-<tarih>.md` olarak yazılır. Denetim sırasında özgün sahnede hiçbir şey değiştirilmedi; muayene ışığı ve denemeler geçici kopyada yapıldı.
 
 - **Tarih:**
 - **Unreal sürümü:**
 - **Kapsam:** tam | dar (yalnızca şu kameralar: )
-- **Referans durumu:** dosya var | sahne referans
-- **Kontrol noktası:** `KN-00-denetim-oncesi-<tarih>`
+- **Referans durumu:** dosya var | sahne referans | tarif referans
+- **Kontrol noktası:** `KN-00-denetim-oncesi-<tarih>-<saat>`
+- **Projede kalan dosyalar:** <!-- geçici kopya kaldırıldı mı, ne kaldı -->
 
 ## Genel durum
 
@@ -38,13 +39,13 @@ Kapı 14 ve 15 denetlenmez; çıktı üretildikten sonra çalışırlar.
 
 ## Gerçeklik kıyası
 
-| Kamera | Mevcut kare | Muayene ışığında | En yakın gerçek fotoğraf | En yakın stüdyo karesi |
-|---|---|---|---|---|
+| Kamera | Mevcut kare | Muayene ışığında | En yakın gerçek fotoğraf |
+|---|---|---|---|
 
 ## Ölçümler
 
-| Kare | Aile | Doygunluk | Kontrast | Koyu | Parlak | Sonuç |
-|---|---|---|---|---|---|---|
+| Kare | Aile | Doygunluk | Kontrast | Parlaklık | Siyah | Patlama | Sonuç |
+|---|---|---|---|---|---|---|---|
 
 ## Yapılacaklar
 
@@ -60,8 +61,12 @@ Sıra: az emekle en çok kazanç. Aynı liste `yapilacaklar.md` içinde durumlar
 
 ## Ölçülemeyenler
 
-<!-- Hangi kontrol, neden ölçülemedi, ölçmek için ne gerekir. -->
+<!-- Kaç kontrol ölçülemedi; hangisi, neden, ölçmek için ne gerekir. -->
 
 ## Bakılmayanlar
 
 <!-- Yalnızca dar denetimde: kameralardan görünmediği için kapsam dışı kalan alanlar. -->
+
+## Kapananlar ve kalanlar
+
+<!-- Yalnızca düzeltme uygulandıysa, iş bitince eklenir: hangi bulgu kapandı, hangisi kullanıcı kararıyla açık kaldı. -->

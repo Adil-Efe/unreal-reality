@@ -1,5 +1,5 @@
 {
- "_aciklama": "Bu dosya tools/calibrate_limits.py ile references/stats.json içinden üretilir; elle düzenlenmez. ic = görsellerin yüzde 10 ile 90 dilimi (geçti). dis = görülen en küçük ve en büyük değer (iç bandın dışında ama bunun içinde: sınırda; bunun da dışında: kaldı). durum: kalibre = en az 20 görsele dayanır; gecici = daha azına dayanır ya da ölçüm yok. null = sınır yok, ölçülür ama yargılanmaz.",
+ "_aciklama": "Bu dosya tools/calibrate_limits.py --yaz ile references/stats.json içinden üretilir; elle düzenlenmez. ic = gerçek fotoğrafların yüzde 10 ile 90 dilimi (geçti). dis = sınırda ile kaldı arasındaki çizgi: sat, stops ve mean için en küçük ve en büyük değer, aradaki farkın %15'i iki yana eklenerek (sıfırın altına inen alt sınır 0); clip_lo ve clip_hi için en büyük değer x 1,15 + 0,003; hepsi dışa doğru yuvarlanır. cct pay almaz. sunum = gercekci sınırının kopyası; yalnızca doygunluğun iç üst sınırı 0,05 yüksektir, gündüzde 0,40'tır (25 Aralık 2026'da onaylandı) ve gündüz sunumunun cct bandı stüdyo karelerinden gelir. durum: kalibre = en az 20 görsele dayanır; gecici = daha azına; yok = o ışığın kendi fotoğrafı yok. odunc = kendi fotoğrafı olmadığı için gunduz, kapali, sis ve blue-hour ailelerinin bütün fotoğraflarından alınan sınırlar. null = sınır yok, ölçülür ama yargılanmaz.",
  "tavsiye": [
   "cct"
  ],
@@ -19,8 +19,8 @@
       0.39
      ],
      "dis": [
-      0.07,
-      0.48
+      0.01,
+      0.54
      ]
     },
     "stops": {
@@ -29,9 +29,27 @@
       7.0
      ],
      "dis": [
-      2.6,
-      8.5
+      1.7,
+      9.4
      ]
+    },
+    "mean": {
+     "ic": [
+      0.2,
+      0.37
+     ],
+     "dis": [
+      0.1,
+      0.5
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.048,
+     "dis_max": 0.134
+    },
+    "clip_hi": {
+     "ic_max": 0.007,
+     "dis_max": 0.031
     },
     "cct": {
      "ic": [
@@ -42,14 +60,6 @@
       4900.0,
       13700.0
      ]
-    },
-    "clip_lo": {
-     "ic_max": 0.048,
-     "dis_max": 0.114
-    },
-    "clip_hi": {
-     "ic_max": 0.007,
-     "dis_max": 0.024
     },
     "ornek": 31,
     "kaynak": [
@@ -62,23 +72,41 @@
    "sunum": {
     "sat": {
      "ic": [
-      0.26,
-      0.37
+      0.19,
+      0.4
      ],
      "dis": [
-      0.23,
-      0.37
+      0.01,
+      0.54
      ]
     },
     "stops": {
      "ic": [
-      4.9,
-      7.1
+      4.2,
+      7.0
      ],
      "dis": [
-      4.8,
-      7.2
+      1.7,
+      9.4
      ]
+    },
+    "mean": {
+     "ic": [
+      0.2,
+      0.37
+     ],
+     "dis": [
+      0.1,
+      0.5
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.048,
+     "dis_max": 0.134
+    },
+    "clip_hi": {
+     "ic_max": 0.007,
+     "dis_max": 0.031
     },
     "cct": {
      "ic": [
@@ -90,19 +118,13 @@
       8800.0
      ]
     },
-    "clip_lo": {
-     "ic_max": 0.05,
-     "dis_max": 0.054
-    },
-    "clip_hi": {
-     "ic_max": 0.001,
-     "dis_max": 0.002
-    },
-    "ornek": 6,
+    "ornek": 31,
     "kaynak": [
-     "render-exterior"
+     "gercekci sınırından türetildi",
+     "doygunluğun iç üst sınırı: kullanıcı kararı, 25 Aralık 2026",
+     "renk sıcaklığı: render-exterior"
     ],
-    "durum": "gecici"
+    "durum": "kalibre"
    }
   },
   "kapali": {
@@ -117,8 +139,8 @@
       0.35
      ],
      "dis": [
-      0.1,
-      0.43
+      0.05,
+      0.48
      ]
     },
     "stops": {
@@ -127,9 +149,27 @@
       7.5
      ],
      "dis": [
-      3.6,
-      9.4
+      2.7,
+      10.3
      ]
+    },
+    "mean": {
+     "ic": [
+      0.18,
+      0.44
+     ],
+     "dis": [
+      0.11,
+      0.52
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.088,
+     "dis_max": 0.183
+    },
+    "clip_hi": {
+     "ic_max": 0.03,
+     "dis_max": 0.048
     },
     "cct": {
      "ic": [
@@ -140,14 +180,6 @@
       5600.0,
       8200.0
      ]
-    },
-    "clip_lo": {
-     "ic_max": 0.088,
-     "dis_max": 0.157
-    },
-    "clip_hi": {
-     "ic_max": 0.03,
-     "dis_max": 0.039
     },
     "ornek": 12,
     "kaynak": [
@@ -162,7 +194,7 @@
       0.4
      ],
      "dis": [
-      0.1,
+      0.05,
       0.48
      ]
     },
@@ -172,9 +204,27 @@
       7.5
      ],
      "dis": [
-      3.6,
-      9.4
+      2.7,
+      10.3
      ]
+    },
+    "mean": {
+     "ic": [
+      0.18,
+      0.44
+     ],
+     "dis": [
+      0.11,
+      0.52
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.088,
+     "dis_max": 0.183
+    },
+    "clip_hi": {
+     "ic_max": 0.03,
+     "dis_max": 0.048
     },
     "cct": {
      "ic": [
@@ -186,14 +236,6 @@
       8200.0
      ]
     },
-    "clip_lo": {
-     "ic_max": 0.088,
-     "dis_max": 0.157
-    },
-    "clip_hi": {
-     "ic_max": 0.03,
-     "dis_max": 0.039
-    },
     "ornek": 12,
     "kaynak": [
      "gercekci sınırından türetildi"
@@ -203,8 +245,7 @@
   },
   "sis": {
    "profiller": [
-    "sis",
-    "kar"
+    "sis"
    ],
    "gercekci": {
     "sat": {
@@ -213,8 +254,8 @@
       0.39
      ],
      "dis": [
-      0.02,
-      0.45
+      0.0,
+      0.51
      ]
     },
     "stops": {
@@ -223,9 +264,27 @@
       6.4
      ],
      "dis": [
-      2.9,
-      6.8
+      2.4,
+      7.4
      ]
+    },
+    "mean": {
+     "ic": [
+      0.16,
+      0.39
+     ],
+     "dis": [
+      0.07,
+      0.48
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.029,
+     "dis_max": 0.043
+    },
+    "clip_hi": {
+     "ic_max": 0.002,
+     "dis_max": 0.007
     },
     "cct": {
      "ic": [
@@ -236,14 +295,6 @@
       4800.0,
       16000.0
      ]
-    },
-    "clip_lo": {
-     "ic_max": 0.029,
-     "dis_max": 0.035
-    },
-    "clip_hi": {
-     "ic_max": 0.002,
-     "dis_max": 0.004
     },
     "ornek": 14,
     "kaynak": [
@@ -258,8 +309,8 @@
       0.44
      ],
      "dis": [
-      0.02,
-      0.5
+      0.0,
+      0.51
      ]
     },
     "stops": {
@@ -268,9 +319,27 @@
       6.4
      ],
      "dis": [
-      2.9,
-      6.8
+      2.4,
+      7.4
      ]
+    },
+    "mean": {
+     "ic": [
+      0.16,
+      0.39
+     ],
+     "dis": [
+      0.07,
+      0.48
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.029,
+     "dis_max": 0.043
+    },
+    "clip_hi": {
+     "ic_max": 0.002,
+     "dis_max": 0.007
     },
     "cct": {
      "ic": [
@@ -281,14 +350,6 @@
       4800.0,
       16000.0
      ]
-    },
-    "clip_lo": {
-     "ic_max": 0.029,
-     "dis_max": 0.035
-    },
-    "clip_hi": {
-     "ic_max": 0.002,
-     "dis_max": 0.004
     },
     "ornek": 14,
     "kaynak": [
@@ -309,8 +370,8 @@
       0.59
      ],
      "dis": [
-      0.31,
-      0.62
+      0.26,
+      0.67
      ]
     },
     "stops": {
@@ -319,9 +380,27 @@
       7.3
      ],
      "dis": [
-      3.5,
-      7.7
+      2.9,
+      8.3
      ]
+    },
+    "mean": {
+     "ic": [
+      0.09,
+      0.3
+     ],
+     "dis": [
+      0.02,
+      0.38
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.105,
+     "dis_max": 0.273
+    },
+    "clip_hi": {
+     "ic_max": 0.015,
+     "dis_max": 0.034
     },
     "cct": {
      "ic": [
@@ -332,14 +411,6 @@
       4000.0,
       21400.0
      ]
-    },
-    "clip_lo": {
-     "ic_max": 0.105,
-     "dis_max": 0.235
-    },
-    "clip_hi": {
-     "ic_max": 0.015,
-     "dis_max": 0.027
     },
     "ornek": 16,
     "kaynak": [
@@ -354,7 +425,7 @@
       0.64
      ],
      "dis": [
-      0.31,
+      0.26,
       0.67
      ]
     },
@@ -364,9 +435,27 @@
       7.3
      ],
      "dis": [
-      3.5,
-      7.7
+      2.9,
+      8.3
      ]
+    },
+    "mean": {
+     "ic": [
+      0.09,
+      0.3
+     ],
+     "dis": [
+      0.02,
+      0.38
+     ]
+    },
+    "clip_lo": {
+     "ic_max": 0.105,
+     "dis_max": 0.273
+    },
+    "clip_hi": {
+     "ic_max": 0.015,
+     "dis_max": 0.034
     },
     "cct": {
      "ic": [
@@ -377,14 +466,6 @@
       4000.0,
       21400.0
      ]
-    },
-    "clip_lo": {
-     "ic_max": 0.105,
-     "dis_max": 0.235
-    },
-    "clip_hi": {
-     "ic_max": 0.015,
-     "dis_max": 0.027
     },
     "ornek": 16,
     "kaynak": [
@@ -402,24 +483,58 @@
    "gercekci": {
     "sat": null,
     "stops": null,
+    "mean": null,
+    "clip_lo": {
+     "ic_max": 0.072,
+     "dis_max": 0.273
+    },
+    "clip_hi": {
+     "ic_max": 0.01,
+     "dis_max": 0.048
+    },
     "cct": null,
-    "clip_lo": null,
-    "clip_hi": null,
     "ornek": 0,
-    "kaynak": [],
-    "durum": "gecici"
+    "kaynak": [
+     "daytime-clear",
+     "partly-cloudy",
+     "architecture-real",
+     "overcast",
+     "fog-city",
+     "blue-hour-building"
+    ],
+    "durum": "yok",
+    "odunc": [
+     "clip_lo",
+     "clip_hi"
+    ]
    },
    "sunum": {
     "sat": null,
     "stops": null,
+    "mean": null,
+    "clip_lo": {
+     "ic_max": 0.072,
+     "dis_max": 0.273
+    },
+    "clip_hi": {
+     "ic_max": 0.01,
+     "dis_max": 0.048
+    },
     "cct": null,
-    "clip_lo": null,
-    "clip_hi": null,
     "ornek": 0,
     "kaynak": [
-     "gercekci sınırından türetildi"
+     "daytime-clear",
+     "partly-cloudy",
+     "architecture-real",
+     "overcast",
+     "fog-city",
+     "blue-hour-building"
     ],
-    "durum": "gecici"
+    "durum": "yok",
+    "odunc": [
+     "clip_lo",
+     "clip_hi"
+    ]
    }
   },
   "gece": {
@@ -429,24 +544,77 @@
    "gercekci": {
     "sat": null,
     "stops": null,
-    "cct": null,
+    "mean": null,
     "clip_lo": null,
-    "clip_hi": null,
+    "clip_hi": {
+     "ic_max": 0.01,
+     "dis_max": 0.048
+    },
+    "cct": null,
     "ornek": 0,
-    "kaynak": [],
-    "durum": "gecici"
+    "kaynak": [
+     "daytime-clear",
+     "partly-cloudy",
+     "architecture-real",
+     "overcast",
+     "fog-city",
+     "blue-hour-building"
+    ],
+    "durum": "yok",
+    "odunc": [
+     "clip_hi"
+    ]
    },
    "sunum": {
     "sat": null,
     "stops": null,
-    "cct": null,
+    "mean": null,
     "clip_lo": null,
-    "clip_hi": null,
+    "clip_hi": {
+     "ic_max": 0.01,
+     "dis_max": 0.048
+    },
+    "cct": null,
     "ornek": 0,
     "kaynak": [
-     "gercekci sınırından türetildi"
+     "daytime-clear",
+     "partly-cloudy",
+     "architecture-real",
+     "overcast",
+     "fog-city",
+     "blue-hour-building"
     ],
-    "durum": "gecici"
+    "durum": "yok",
+    "odunc": [
+     "clip_hi"
+    ]
+   }
+  },
+  "kar": {
+   "profiller": [
+    "kar"
+   ],
+   "gercekci": {
+    "sat": null,
+    "stops": null,
+    "mean": null,
+    "clip_lo": null,
+    "clip_hi": null,
+    "cct": null,
+    "ornek": 0,
+    "kaynak": [],
+    "durum": "yok"
+   },
+   "sunum": {
+    "sat": null,
+    "stops": null,
+    "mean": null,
+    "clip_lo": null,
+    "clip_hi": null,
+    "cct": null,
+    "ornek": 0,
+    "kaynak": [],
+    "durum": "yok"
    }
   }
  }

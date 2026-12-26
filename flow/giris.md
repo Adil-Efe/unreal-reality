@@ -1,15 +1,15 @@
 # Giriş kapısı
 
-Her yeni işin ilk sorusu: **ne yapmak istiyorsun?** Cevap, hangi yolların hangi sırayla yürüneceğini belirler. Proje kartı zaten varsa bu kapı atlanır ve kalınan yerden devam edilir; kullanıcı yeni bir iş isterse (örneğin bitmiş projeden yeni render) kapı yeniden sorulur ve karta yeni bir iş satırı eklenir.
+Her yeni işin ilk sorusu: **ne yapmak istiyorsunuz?** Cevap, hangi yolların hangi sırayla yürüneceğini belirler. Proje kartı zaten varsa bu kapı atlanır ve kalınan yerden devam edilir; kullanıcı yeni bir iş isterse (örneğin bitmiş projeden yeni render) aşağıdaki "Aynı projede yeni iş" bölümü uygulanır.
 
 ## Dört yol
 
 | Kod | Yol | Ne zaman | Ne yapar | Dosya |
 |---|---|---|---|---|
-| A | Unreal'e geçir | Max, AutoCAD ya da tarif var; Unreal sahnesi yok | Sahneyi kurar: Kapı 1 ile 12 | `flow/soru-akisi.md`, `gates/` |
+| A | Unreal'e geçir | Max, AutoCAD ya da tarif var; Unreal sahnesi yok | Sahneyi kurar: Kapı 1 ile 12; sunum modu ya da dijital ikiz isteniyorsa ardından Kapı 15 | `flow/soru-akisi.md`, `gates/` |
 | B | Projeyi analiz et | Unreal sahnesi var | Sahneye dokunmadan denetler; eksikleri ve yapılacakları çıkarır | `flow/analiz.md` |
-| C | En iyi render'ı al | Unreal sahnesi var; amaç kare ya da film | Kameranın gördüğünü denetler, render alır, sonunda manipülasyon sorulur | `flow/render-yolu.md` |
-| D | Yalnızca manipülasyon | Elde hazır kare var | Unreal açılmaz; son işlem tek başına çalışır | `flow/yalniz-manipulasyon.md` |
+| C | En iyi render'ı al | Unreal sahnesi var; amaç kare ya da film | Kameranın gördüğünü denetler, render alır, gerekirse manipülasyon sorar | `flow/render-yolu.md` |
+| D | Yalnızca manipülasyon | Elde hazır kare var | Unreal açılmaz; son işlem tek başına ya da öteki işlerin ardından çalışır | `flow/yalniz-manipulasyon.md` |
 
 ## Soru
 
@@ -17,8 +17,8 @@ AskUserQuestion bir soruda en fazla dört şık kabul eder. Bu yüzden A, B, C v
 
 | Soru | Başlık | Şıklar | Çoklu |
 |---|---|---|---|
-| Ne yapmak istiyorsun? | İş | Hepsi: uçtan uca · Unreal'e geçir · Projeyi analiz et · En iyi render'ı al | **Evet** |
-| Render sonrası manipülasyon? | Manipülasyon | Gerekirse evet; deneme karesinden sonra sor (Önerilen) · Yalnızca renk ve ton · Hayır: Unreal karesi teslim edilir · Elimde hazır kare var: yalnızca manipülasyon | Hayır |
+| Ne yapmak istiyorsunuz? | İş | Hepsi: uçtan uca · Unreal'e geçir · Projeyi analiz et · En iyi render'ı al | Evet |
+| Render'dan sonra karede manipülasyon yapılsın mı? | Manipülasyon | Gerekirse evet; deneme karesinden sonra sorulsun (Önerilen) · Yalnızca renk ve ton · Hayır: Unreal karesi teslim edilir · Elimde hazır kare var: yalnızca manipülasyon | Hayır |
 
 Şık açıklamaları:
 
@@ -27,61 +27,83 @@ AskUserQuestion bir soruda en fazla dört şık kabul eder. Bu yüzden A, B, C v
 - **Projeyi analiz et:** mevcut sahneye dokunmadan eksik ve yapılacaklar listesi çıkarır.
 - **En iyi render'ı al:** mevcut sahneden en iyi kareyi almak için gerekenleri yapar.
 
-Kullanıcı ilk mesajında niyetini açıkça söylediyse ("şu projeden render al") soruyu sorma; karta yaz ve yola gir.
+Kullanıcı ilk mesajında niyetini açıkça söylediyse ("şu projeden render al") birinci soruyu sorma; karta yaz ve yola gir. C varsa manipülasyon yine sorulur.
 
 ## Cevabın yorumu
 
-**"Elimde hazır kare var"** seçildiyse birinci sorunun cevabı dikkate alınmaz: yalnızca D yolu yürür.
+**"Elimde hazır kare var"** tek başına seçildiyse yalnızca D yolu yürür. Birinci soruda bir iş de seçildiyse tek soruyla teyit et; "ek olarak" cevabında D en sona eklenir, öteki işler silinmez:
+
+| Soru | Başlık | Şıklar | Çoklu |
+|---|---|---|---|
+| Elinizdeki hazır kareyi nasıl ele alalım? | Hazır kare | Seçtiğim işlere ek olarak, en sonda (Önerilen) · Yalnızca hazır kare işlensin | Hayır |
 
 **"Hepsi"** seçildiyse yanında başka ne seçilmiş olursa olsun A, B ve C birlikte seçilmiş sayılır.
 
-Birden fazla yol seçildiğinde **sıra her zaman A, B, C'dir** ve her yol bir öncekinin çıktısını kullanır:
+Birden fazla yol seçildiğinde **sıra her zaman A, B, C'dir** ve her yol bir öncekinin çıktısını kullanır; D varsa en sonda yürür:
 
 | Seçim | Ne olur |
 |---|---|
-| A | Kapı 1 ile 12. Render alınmaz; yalnızca kapıların kıyas kareleri. Sonunda çıktı türüne göre sahne hazır |
+| A | Kapı 1 ile 12. Render alınmaz; yalnızca kapıların kıyas kareleri. Sunum modu ya da dijital ikiz isteniyorsa Kapı 15 ile, değilse kısa iç raporla kapanır (`gates/15-teslim.md`, "İşin kapanışı") |
 | B | Denetim raporu ve yapılacaklar listesi; uygulama ayrıca sorulur |
-| C | Dar denetim, derinlik seçimi, Kapı 13 ile 15 |
-| A + B | Sahne kurulur, sonra kuran gözden bağımsız bir denetimden geçer. Denetim, kapılarda "kısmen" ile geçilen ve tam otomatikte not düşülen her şeyi yeniden tartar |
-| A + C | Tam hat: Kapı 1 ile 15 |
-| B + C | Tam denetim, seçilen düzeltmeler, sonra render. C'nin dar denetimi atlanır (B onu kapsar) |
+| C | Render soruları, derinliğe göre dar denetim, Kapı 13 ile 15 |
+| A + B | Sahne kurulur, sonra kurulum notlarını görmeyen ayrı bir göz denetler (`flow/analiz.md`, "Sahneyi az önce biz kurduysak") |
+| A + C | Tam hat: Kapı 1 ile 15. Dar denetim yapılmaz; C, `flow/render-yolu.md` bölüm 5'ten başlar |
+| B + C | Render soruları denetimden önce sorulur; seçilen kameralarla tam denetim, seçilen düzeltmeler, sonra render. C'nin dar denetimi atlanır (B onu kapsar) |
 | A + B + C (Hepsi) | Kapı 1 ile 12, bağımsız denetim ve düzeltmeler, Kapı 13 ile 15 |
 
-Manipülasyon cevabı karta `manipulasyon` alanına yazılır: `evet`, `yalnizca-renk-ton` ya da `hayir`. Bu soru Tur 6'daki manipülasyon izni sorusunun yerini tutar; orada yeniden sorulmaz. "Gerekirse evet" seçildiğinde yöntem şimdi sorulmaz; `flow/render-yolu.md` içindeki manipülasyon sorusu deneme karesinden sonra sorulur. Yalnızca A ya da yalnızca B seçildiyse (render yok) bu soru sorulmaz.
+Manipülasyon cevabı karta `manipulasyon` alanına yazılır: `evet`, `yalnizca-renk-ton` ya da `hayir`. C seçilmediyse cevap kullanılmaz, `-` yazılır; C sonradan eklenirse o zaman sorulur. D varsa `evet` yazılır. Yöntem şimdi sorulmaz; gerekirse deneme karesinden sonra sorulur (`flow/render-yolu.md`, "6. Manipülasyon sorusu").
 
 ## Durum kontrolü
 
-Yola girmeden önce seçimin sahnenin durumuyla uyuştuğunu doğrula:
+Yola girmeden önce seçimin sahnenin durumuyla uyuştuğunu doğrula. Çıktıyla ilgili satırlara Tur 1'den hemen sonra bakılır:
 
 | Durum | Ne yaparsın |
 |---|---|
 | A seçildi ama Unreal projesinde zaten dolu bir sahne var | Sor: mevcut sahnenin üzerine mi devam edilsin (B'ye çevir), yeni seviyede mi kurulsun? Mevcut sahnenin üzerine yazma |
+| A seçildi, Unreal projesi yok | Kullanıcıdan boş bir proje açmasını iste; gerekenlerin tek listesi `gates/01-aktarim.md`, "Hazırlık" |
+| A yarıda, C istendi | Açık kapıları göster ve sor: önce onlar mı bitsin, sahnenin bugünkü haliyle mi render alınsın? |
 | B ya da C seçildi ama Unreal sahnesi yok ya da boş | Söyle: önce sahnenin kurulması gerekir; A'yı eklemeyi öner |
-| B ya da C seçildi ve Unreal bağlantısı yok | Kullanıcıdan projeyi açmasını iste; sahne hakkında tahmin yürütme |
+| Unreal bağlantısı yok (A, B ya da C) | Eksik olanı adıyla söyle (`SKILL.md`, "Unreal ile çalışma"); sahne hakkında tahmin yürütme |
+| Çıktı kare ya da film, ama C seçilmedi | Render alınmayacağını söyle, C'yi eklemeyi öner |
+| Çıktı yalnızca sunum modu ya da dijital ikiz, ama yalnızca C seçildi | Uyar: C yalnızca kare ve film üretir, gezilebilir uygulama Kapı 12'de kurulur. Çıktıyı mı, işi mi değiştireceğini sor |
 | D seçildi ama kare yanında Unreal çıktıları (EXR, maske) da var | Söyle: bunlar varsa sadakat kontrolü tam yapılabilir; yollarını iste |
 
 ## Yola göre sorulacaklar
 
-Giriş sorusundan sonra `flow/soru-akisi.md` içindeki turlardan yalnızca seçilen yolun ihtiyaç duyduğu sorular sorulur:
+Giriş sorusundan sonra `flow/soru-akisi.md` içindeki turlardan yalnızca seçilen yolun ihtiyaç duyduğu sorular sorulur. Birden fazla yolda aynı soru bir kez sorulur; A varsa A sütunu geçerlidir.
 
-| Tur | A | B | C | D |
-|---|---|---|---|---|
-| 0 Kimlik (ad, müşteri, konum) | Evet | Evet | Evet | Yalnızca ad |
-| 1 Çıktı, ayar, format, çalışma biçimi | Evet | Evet | Evet | Yalnızca ayar |
-| 2 Şehir ve dosya envanteri | Evet | Evet (referans dosyası var mı diye) | Yalnızca şehir | Hayır |
-| 3 Referans | Evet | Evet | Evet | Evet |
-| 4 Hava | Evet | Hayır (sahnedeki okunur) | Evet | Hayır |
-| 5 İçerik (eskitme, peyzaj, yapay ışık, yaşam izleri) | Evet | Hayır (sahnedeki okunur) | Yalnızca derinlik "dengeli" ya da "tam" ise | Hayır |
-| 6 Teslim (çözünürlük, süre, bütçe) | Evet | Hayır | Evet | Yalnızca bütçe |
+| Tur | A | B | C |
+|---|---|---|---|
+| 0 Kimlik (ad, müşteri, konum, kuzey, ana cephe) | Evet | Evet | Ad ve müşteri |
+| 1 Çıktı, ayar, çalışma biçimi | Evet | Evet | Evet |
+| Render soruları (`flow/render-yolu.md` bölüm 1), Tur 1'in hemen ardından | C de varsa: render yolu ve süre | C de varsa: derinlik dışında hepsi | Evet |
+| 2 Şehir ve dosya envanteri | Evet | Evet (referans dosyası var mı diye) | Hayır |
+| 3 Referans | Evet | Evet | Evet |
+| 4 Hava | Evet | Hayır (sahnedeki okunur) | Hayır (sahnedeki okunur) |
+| 5 İçerik (eskitme, peyzaj, yapay ışık, yaşam izleri) | Kendi kapısında | Yalnızca hedef: `flow/analiz.md`, "Denetimden önce sor" | Derinlik "dengeli" ya da "tam" ise, düzeltmenin açtığı kapıda |
+| 6 Teslim (ölçü, süre, dış servis izni, rapor) | Evet | Dış servis izni ve rapor; yalnızca düzeltme uygulatılınca | Evet |
+
+- C'de "Yeni profil seç" denirse konum bilgileri ve Tur 4 de sorulur (`flow/render-yolu.md` bölüm 1).
+- Tam otomatikte sonraya bırakılan soruların hepsi başta sorulur.
+- D yolunun bütün sorularını `flow/yalniz-manipulasyon.md` sorar.
 
 B yolunda sahneden okunabilen hiçbir şey sorulmaz; okunan değerler karta `sahneden-okundu` notuyla yazılır.
 
+## Aynı projede yeni iş
+
+Bitmiş işten sonra aynı projede yeni bir şey istenirse (örneğin iki kare daha):
+
+1. Kartın o günkü halini `<veri>/kart-is-<no>.md` olarak sakla (`<no>` biten işin numarası, ilk iş 1); kartın "İşler" tablosunda o işin satırı yoksa ekle.
+2. Giriş sorusunu yeniden sor.
+3. Proje bilgisini (kimlik, konum, dosyalar) yeniden sorma. Kartın Niyet, Teslim, Kameralar, Render ve Manipülasyon bölümleri yeni iş için yeniden doldurulur: her soruda eski değer önerilen şık olur ve bir kez teyit edilir. Kamera kodları işler arasında sürer: son kod `K03` ise yeni kamera `K04` olur. Kıyas kameralarının satırları (`KK1` ile `KK5`) kalır.
+4. Kapı 10, 13, 14 ve 15 yeniden `bekliyor` olur. Öteki kapıların durumu kalır; sahne o günden beri değiştiyse `policies/olcum-ve-onay.md` bölüm 7 uygulanır.
+
 ## Kayıt
 
-Kartın `Niyet` bölümüne:
+Karta:
 
-- `yollar:` seçilen kodlar sırayla (örnek: `A, B, C`)
-- `manipulasyon:` `evet` | `yalnizca-renk-ton` | `hayir` (kartın Teslim bölümünde)
-- `referans_durumu:` `dosya-var` | `sahne-referans` (bkz. `policies/sadakat.md`, "Mevcut sahne")
+- `yollar:` seçilen kodlar sırayla (örnek: `A, B, C`; D en sonda)
+- `manipulasyon:` `evet` | `yalnizca-renk-ton` | `hayir` | `-`
+- `model_kaynagi` ve `referans_durumu` Tur 2'de dosyalar sorulunca yazılır. Tur 2 sorulmayan C işinde `mevcut-sahne` ve `sahne-referans` yazılır (`policies/sadakat.md`, "Mevcut sahne")
 
 İş günlüğüne: "giriş: yollar <kodlar>".

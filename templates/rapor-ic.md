@@ -1,17 +1,18 @@
 # İç rapor: <proje adı>
 
-Teslimde `<proje>/unreal-reality/raporlar/ic-rapor-<tarih>.md` olarak yazılır. Stüdyo içindir; müşteriye gitmez.
+İşin sonunda `<veri>/raporlar/ic-rapor-<tarih>.md` olarak yazılır. Stüdyo içindir; müşteriye gitmez. Render içermeyen işte (yalnızca sahne kurma ya da analiz) boş kalan bölümler çıkarılır.
 
 - **Proje:**
-- **Tarih aralığı:**
+- **İş no ve tarih aralığı:**
 - **Unreal sürümü:**
-- **Çıktılar:** render | film | sunum modu | dijital ikiz
-- **Ayar:** gerçekçi | sunum
+- **Skill sürümü:**
+- **Çıktılar:** durağan kare | film | sunum modu | dijital ikiz
+- **Ayar:** gerçekçi | sunum | ikisi
 - **Çalışma biçimi:**
 
 ## Özet
 
-<!-- Beş cümleyi geçmez: ne teslim edildi, en büyük sorun neydi, manipülasyon oranı. -->
+<!-- Beş cümleyi geçmez: ne teslim edildi, en büyük sorun neydi, manipülasyon oranı, senden beklenen ne. -->
 
 ## Kapılar
 
@@ -25,29 +26,29 @@ Teslimde `<proje>/unreal-reality/raporlar/ic-rapor-<tarih>.md` olarak yazılır.
 
 ## Ölçümler
 
-<!-- Teslim edilen her kare için son ölçüm. -->
+<!-- Teslim edilen her kare için son ölçüm. YARGILANMADI olanların yanına göz kontrolünün sonucu yazılır. -->
 
-| Kare | Aile | Doygunluk | Kontrast | Koyu | Parlak | Renk sıcaklığı | Sonuç |
-|---|---|---|---|---|---|---|---|
+| Kare | Aile | Doygunluk | Kontrast | Parlaklık | Siyah | Patlama | Renk sıcaklığı | Sonuç |
+|---|---|---|---|---|---|---|---|---|
 
 ## Varsayım defteri özeti
 
-| Sınıf | Sayı | Onaylanan | Bekleyen |
-|---|---|---|---|
-| Yorum | | | |
-| Serbest | | | |
-| Teknik düzeltme | | | |
-| Fizik düzeltmesi | | | |
+| Tür | Sayı | Kullanıcı kararı | Otomatik karar | Onay bekleyen |
+|---|---|---|---|---|
+| Yorum | | | | |
+| Serbest | | | | |
+| Teknik düzeltme | | | | |
+| Fizik düzeltmesi | | | | |
 
 Tamamı: `varsayim-defteri.md`.
 
 ## Manipülasyon
 
 - **Oran:** işlenen kare / toplam kare =
-- **Önceki projelerle karşılaştırma:**
+- **Önceki projelerle karşılaştırma:** <!-- catalog/hata-katalogu.md, "Manipülasyon oranı" tablosundan; ilk projede "kayıt yok" -->
 
-| Kare | Basamak | Araç | Neden | Dönülecek kapı | Bindirme puanı |
-|---|---|---|---|---|---|
+| Kare | Basamak | Araç | Neden | Dönülecek kapı | Maske | Bindirme sonucu |
+|---|---|---|---|---|---|---|
 
 ## Teknik sağlık
 
@@ -80,8 +81,17 @@ Tamamı: `varsayim-defteri.md`.
 
 ## Açık kalanlar
 
+## Kontrol noktaları
+
+<!-- Yolları ve boyutları (iş günlüğündeki kontrol-noktasi satırlarından). Skill silmez; arşive taşımayı önerir. -->
+
 ## Ne tuttu, ne tutmadı
 
 ## Skill için öneriler
 
-<!-- Kural, profil, reçete, depo ve katalog önerileri. Uygulanmadı; onay bekler. -->
+<!--
+Kural, profil, reçete önerileri: uygulanmadı; onay bekler.
+Tam otomatikte katalog, depo ve çeviri tablosu kayıtları da burada birikir; onaylananlar işlenir.
+Bu projede yazılan ve işe yarayan ölçüm kodu varsa yolu.
+Skill klasöründe kaydedilmemiş değişiklik varsa listesi.
+-->

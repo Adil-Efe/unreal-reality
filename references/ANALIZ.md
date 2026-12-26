@@ -93,12 +93,12 @@ Bu klasör **gerçeklik ölçüsüdür**: Unreal çıktısı "gerçek gibi mi?" 
 | materials-extra | MZ | 21 | 0,30 | 4,6 | 0,25 | 5440 |
 | fog-city | SS | 14 | 0,28 | 4,9 | 0,14 | 6460 |
 
-### Gerçek fotoğraflardan çıkan hedef aralıklar
+### İlk gözlemler
 
-Bunlar hava profillerinin kalite kapısında kullanılacak ilk sayısal sınırlardır:
+Pano ortancalarından çıkan ilk aralıklardır, yalnızca bağlamdır. Kareler `profiles/sinirlar.json` içindeki sınırlarla yargılanır; o sınırlar görsellerin tek tek dağılımından üretilir ve daha geniştir.
 
-- **Doygunluk:** gerçek gündüz karelerinde 0,20 ile 0,32 arası. Kapalı havada 0,20, siste 0,14. Blue hour'da bile 0,46. Pinterest'teki Golden Hour (0,71) ve Blue Hour (0,74) değerleri gerçeğin yaklaşık iki katı; Unreal çıktısı 0,50'yi geçiyorsa aşırı doygun sayılmalı.
-- **Renk sıcaklığı:** gerçek gündüz kareleri 6500 ile 7200 K arasında, yani nötr ile hafif soğuk. Pinterest'in "Noon" panosu 4550 K idi. Gündüz profili sıcak tona kaymamalı.
+- **Doygunluk:** gerçek gündüz karelerinde 0,20 ile 0,32 arası. Kapalı havada 0,20, siste 0,14. Blue hour'da bile 0,46. Pinterest'teki Golden Hour (0,71) ve Blue Hour (0,74) değerleri gerçeğin yaklaşık iki katı.
+- **Renk sıcaklığı:** gerçek gündüz kareleri 6500 ile 7200 K arasında, yani nötr ile hafif soğuk. Pinterest'in "Noon" panosu 4550 K idi.
 - **Kontrast aralığı:** gerçek karelerde 4,6 ile 6,0 stop. Gölgeler tam siyaha düşmüyor (siyah kırpılması yüzde 2'nin altında), parlak alanlar patlamıyor.
 - **Ortalama parlaklık:** gündüz 0,23 ile 0,30; blue hour 0,15.
 
@@ -115,7 +115,7 @@ Bunlar hava profillerinin kalite kapısında kullanılacak ilk sayısal sınırl
 
 ## Stüdyo kütüphanesi (`studio/`)
 
-Kalite hedefi olarak seçilen 12 render ve 3 videonun çözümlemesi `studio/STUDYO.md` dosyasındadır. Özet: dış mekân render'larında doygunluk 0,33 (gerçek gündüz fotoğraflarının üst sınırı), renk sıcaklığı 5900 K (gerçek fotoğraftan yaklaşık 600 ile 1000 K daha sıcak), patlama yok. Bu değerler "sunum" ayarının hedefidir.
+Kalite hedefi olarak seçilen 12 render ve 3 videonun çözümlemesi `studio/STUDYO.md` dosyasındadır. Özet: dış mekân render'larında doygunluk 0,33 (gerçek gündüz fotoğraflarının üst sınırı), renk sıcaklığı 5900 K (gerçek fotoğraftan yaklaşık 600 ile 1000 K daha sıcak), patlama yok. Bu klasör "sunum" ayarının görünüm hedefidir; sayısal sınırı değildir.
 
 ## Eksikler
 

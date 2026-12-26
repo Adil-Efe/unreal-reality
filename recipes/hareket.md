@@ -14,6 +14,7 @@ Film, sunum modu ve dijital ikiz için. Kurallar stüdyo kütüphanesindeki üç
 6. **Her planda ön plan vardır.** Kamera ile yapı arasında bir öğe derinliği kurar.
 7. **Düşey çizgiler hareket boyunca dik kalır** (kuşbakışı planlar hariç).
 8. **Kesmeler serttir;** geçiş efekti yok. İstenirse yalnızca açılış ve kapanışta kararma.
+9. **Film sessiz teslim edilir.** Müzik istenirse lisanslı dosyayı kullanıcı verir, skill yalnızca ekler (`recipes/render.md`, "Film birleştirme").
 
 ### Hareket türleri
 
@@ -31,28 +32,30 @@ Hareket yumuşak başlar ve yumuşak biter; plan içinde hız değişmez.
 
 ### Plan listesi şablonu
 
-Kapı 10'da `<proje>/unreal-reality/plan-listesi.md` olarak yazılır ve onaylatılır.
+Kapı 10'da `<veri>/plan-listesi.md` olarak yazılır ve onaylatılır. Plan kodu `PL` ile başlar; `P` kodu hava profilinindir.
 
-| No | Plan türü | Durağan reçete | Hareket | Süre | Profil | Not |
+| Kod | Plan türü | Durağan reçete | Hareket | Süre | Profil | Not |
 |---|---|---|---|---|---|---|
-| 1 | Açılış (çevre ya da ayrıntı) | R7 | H3 | 4 sn | | Yapı henüz görünmez ya da bulanık |
-| 2 | Geniş | R4 | H6 | 5 sn | | Yerleşim |
-| 3 | Geniş | R1 | H5 | 6 sn | | Kahraman plan |
-| 4 | Orta | R3 | H1 | 5 sn | | Avlu |
-| 5 | Orta | R6 | H3 | 4 sn | | Sokaktan |
-| 6 | Ayrıntı | R8 | H2 | 4 sn | | Giriş |
-| 7 | Ayrıntı | R8 | H7 | 3 sn | | Malzeme; yaprak gölgesi oynar |
-| 8 | Kapanış (geniş) | R1 | H2 | 6 sn | Blue hour | Işıklar yanmış |
+| PL01 | Açılış (çevre ya da ayrıntı) | R7 | H3 | 4 sn | | Yapı henüz görünmez ya da bulanık |
+| PL02 | Geniş | R4 | H6 | 5 sn | | Yerleşim |
+| PL03 | Geniş | R1 | H5 | 6 sn | | Kahraman plan |
+| PL04 | Orta | R3 | H1 | 5 sn | | Avlu |
+| PL05 | Orta | R6 | H3 | 4 sn | | Sokaktan |
+| PL06 | Ayrıntı | R8 | H2 | 4 sn | | Giriş |
+| PL07 | Ayrıntı | R8 | H7 | 3 sn | | Malzeme; yaprak gölgesi oynar |
+| PL08 | Kapanış (geniş) | R1 | H2 | 6 sn | Blue hour (P05) | Işıklar yanmış |
 
-Bu sekiz plan yaklaşık 37 saniyedir. Süre karttaki hedefe göre plan eklenerek ya da çıkarılarak ayarlanır; plan süreleri uzatılmaz.
+Bu sekiz plan yaklaşık 37 saniyedir. Süre karttaki `film` alanına göre plan eklenerek ya da çıkarılarak ayarlanır; plan süreleri uzatılmaz.
 
 ### Profil ve süreklilik
 
 - Bir film içinde profil değişebilir (gündüzden blue hour'a), ama aynı profildeki planlar art arda gelir.
 - Art arda gelen planlarda güneş yönü ve gölge tutarlıdır.
-- Kare hızı kartta: 24, 25 ya da 30 kare/sn. Sosyal medya için ayrıca dikey sürüm isteniyorsa planlar dikey kadrajla **yeniden** render edilir.
+- Kare hızı karttaki `film` alanındadır: 25 kare/sn, kullanıcı isterse 24 ya da 30. Sosyal medya için ayrıca dikey sürüm isteniyorsa planlar dikey kadrajla **yeniden** render edilir.
 
 ## Sunum modu ve dijital ikiz
+
+Burada uygulamanın nasıl davranacağı yazar; kurulması ve paketlenmesi `gates/12-performans.md`, "Uygulamayı kur ve paketle" bölümündedir.
 
 ### Gezinti
 
@@ -65,14 +68,14 @@ Bu sekiz plan yaklaşık 37 saniyedir. Süre karttaki hedefe göre plan eklenere
 
 Her durak bir durağan reçeteye karşılık gelen hazır bakış noktasıdır. Kullanıcı tek tuşla durağa gider; geçiş yumuşak bir kamera hareketidir ya da kısa bir kararmadır (yüzeylerin içinden uçarak geçmez).
 
-En az: kahraman bakış (R1), avlu (R3), kuşbakışı (R4), giriş (R8), bir balkon (R9).
+En az, projede varsa: kahraman bakış (R1), avlu (R3), kuşbakışı (R4), giriş (R8), bir balkon (R9).
 
 ### Zaman ve hava
 
-Gün eğrisi `profiles/hava-profilleri.md` içindeki duraklarla. Kullanıcı saati kaydırabilir ya da hazır duraklardan seçer; hava seçenekleri ayrı düğmelerdir.
+Gün eğrisi `profiles/hava-profilleri.md` içindeki duraklarla. İlk sürümde kullanıcı hazır duraklardan seçer, hava seçenekleri ayrı düğmelerdir; saatin serbestçe kaydırılması sonraki sürümün işidir.
 
 ### Dijital ikiz ek kuralları
 
 - Ölçü doğruluğu Kapı 1'deki sınırla korunur; hiçbir görsel iyileştirme ölçüyü değiştirmez.
-- Veri katmanı (daire bilgisi, alan, durum) görsel katmandan ayrıdır; kapsamı kartta tanımlanır.
+- Veri katmanı (daire bilgisi, alan, durum) görsel katmandan ayrıdır; ilk sürümde yoktur.
 - Performans hedefi Kapı 12'de ölçülür.

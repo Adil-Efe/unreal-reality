@@ -28,7 +28,7 @@ Sessizce karar verme. İki değeri yan yana göster ve sor. Soruda önerilen ş�
 
 ## Varsayım defteri
 
-`<proje>/unreal-reality/varsayim-defteri.md`. Her yorum, serbest seçim, otomatik karar ve düzeltme tek satırdır: ne, neden, hangi kaynaktan, durumu.
+`<veri>/varsayim-defteri.md`. Her yorum, serbest seçim ve düzeltme tek satırdır: ne, nerede, önceki hali, neden, hangi kaynaktan, kararı kim verdi, durumu. Tam otomatikte verilen karar da kendi türüyle yazılır; "Kararı veren" sütununa `otomatik` girer.
 
 - Yorumlanan seçimleri **stüdyo** onaylar; müşteriye toplu olarak raporla sunulur. Her seçim için müşteriye dönülmez.
 - Onaylanan satırın durumu `onaylandi` olur ve o öğe kilitli sınıfa geçer.
@@ -38,15 +38,37 @@ Sessizce karar verme. İki değeri yan yana göster ve sor. Soruda önerilen ş�
 
 Estetik gerekçeyle bir yeri değiştirmek kilitli öğeye dokunmak demektir. Yol:
 
-1. Hedef görsel üret (zor görev protokolü: Google Flow, isteğe bağlı GPT Image).
+1. Hedef görsel üret ("Zor görev" bölümü).
 2. Onay al.
-3. Yeni hali **ayrı katmanda ya da alt seviyede** kur. Eskisini silme, gizle.
+3. Yeni hali **ayrı katmanda ya da alt seviyede** kur. Eskisini silme, gizle ("Gizleme" bölümü).
 4. Aynı kameralardan önce/sonra kıyası yap.
-5. Onaylanan yeni hal kilitli sınıfa geçer; eski hal kontrol noktasında kalır.
+5. Onaylanan yeni hal kilitli sınıfa geçer; eski hal `UR_Arsiv` katmanında ve kontrol noktasında kalır.
 
 Referansı olmayan projelerde onaylanan hedef görsel ve yazılı tarif referans sayılır; aynı kurallar işler.
 
 **Kapsam kilidi:** bir bölgeyi değiştirirken yalnızca o bölgeye dokun. Başlamadan önce neye dokunacağını listele; bitince aynı kameralardan çevresini de kıyasla. Listede olmayan bir şey değiştiyse geri al.
+
+## Gizleme
+
+Gizlenen nesne `UR_Arsiv` katmanına alınır ve hem editörde hem oyunda ve render'da kapatılır; yalnızca editörde kapatmak yetmez. Sonra aynı kameradan bak: nesne görünmemeli, gölge düşürmemeli, ışık vermemeli; gezilebilir çıktıda çarpışma da bırakmamalı. Süren etki varsa onu ayrıca kapat.
+
+## Zor görev
+
+Şu durumlarda önce hedef görsel üretilip onaylatılır, sahnedeki iş ondan sonra başlar:
+
+- Öğenin depoda karşılığı yok (özel cephe paneli, heykel, özel korkuluk).
+- Yapıda ya da parselde bir bölgenin referansı yok (serbest sınıftaki öğeler buraya girmez).
+- Kilitli bir öğe için iyileştirme isteniyor (yukarıdaki yol).
+- Aynı konuda ikinci "hayır" geldi (`policies/olcum-ve-onay.md` bölüm 5).
+
+1. **Girdi:** bölgenin sahneden alınmış karesi ve varsa referansı; kare yoksa kullanıcının onayladığı yazılı tarif.
+2. **İzin:** kare yalnızca kartta izin verilen servise yüklenir (`policies/son-islem.md`, "Dış servise yükleme"). İzin yoksa kare yüklenmez; görsel onaylı tariften, yalnızca yazıyla üretilir, isteme proje ve müşteri adı yazılmaz.
+3. **Üretim:** Google Flow; kullanıcı isterse GPT Image. Her turda üç seçenek üret, numaralı tek levhada göster (`tools/compare_sheet.py`, `--levha`). Kilitli olanı isteme yaz: kadraj, ölçü ve çevredeki malzemeler aynı kalır.
+4. **Sınır:** en çok iki tur. Tutmazsa dur ve sor: "Hedef görsel tutmadı, nasıl ilerleyelim?" (Tarifi değiştirelim · Örnek görsel vereceğim · Bugünkü haliyle kalsın)
+5. **Kayıt:** görseller `<veri>/referanslar/hedef/` altında durur; onaylanan, kartın Referans tablosuna yazılır ve kilitli sınıfa girer.
+6. **Model:** önce Fab'da hazır model ara, yoksa Blender'da kur. İkisi de Kapı 1'in ölçü ve Kapı 4'ün doku denetiminden geçer; ücretli model fiyatıyla onaya gelir.
+
+Tam otomatikte hedef görsel üretilir ve onay bekler; asıl sahneye uygulanmaz. Yükleme izni yoksa kalem bekler.
 
 ## İyileştirme önerisi
 
@@ -60,15 +82,19 @@ Mevcut bir Unreal sahnesinde çalışırken (B ve C yolları) referans dosyası 
 |---|---|
 | Yapının geometrisi, konumu, ölçüleri | Kilitli |
 | Her yüzeydeki malzemenin türü ve rengi | Kilitli. Aynı malzemenin kaliteli dokusuyla değiştirmek serbesttir; başka malzemeye ya da başka renge geçmek sorulur |
-| Sahnedeki kameralar | Kilitli; ince ayar (düşey çizgi düzeltmesi, pozlama) sorulur |
+| Sahnedeki kameralar | Kadrajı kilitli; özgün kamera değiştirilmez, düzeltme kopya kamerada yapılır (aşağıda) |
 | Peyzajın yerleşimi | Kilitli; tür ve yoğunluk yorumlanan |
+| Gökyüzü sistemi ve zemin bitkisi ürünü | Korunur, ayarları serbesttir. Zorunlu ürüne (örneğin Ultra Dynamic Sky) geçiş emeği büyük, ayrı bir iştir ve her zaman sorulur; tam otomatikte bekler |
 | Işık, atmosfer, eskitme, yaşam izleri, parsel dışı çevre | Serbest; ama mevcut hali silinmez, gizlenir |
 
 Kurallar:
 
-- Denetimden önce kontrol noktası alınır: `KN-00-denetim-oncesi-<tarih>`. "Sahnenin o günkü hali" budur.
-- Sahnedeki mevcut nesneler `REF_` sayılır; taşınmaları gerekmez, ama skill'in eklediği her şey yine `UR_` katmanlarına gider.
-- Her değişiklik yapılacaklar listesinde onaylanmış bir satıra dayanır. Listede olmayan iş yapılmaz.
+- Hangi yol seçilirse seçilsin, işe başlarken sahnede kaydedilmemiş değişiklik var mı bak. Varsa bir kez sor: "Sahnenizde kaydedilmemiş değişiklik var, ne yapalım?" (Kaydedip başlayalım · Bekleyelim, önce ben bakacağım). Tam otomatikte kaydetme, özgün sahneye dokunma, özete yaz.
+- Ardından kontrol noktası alınır: `KN-00-denetim-oncesi-<tarih>-<saat>`. "Sahnenin o günkü hali" budur; yapının ilk hali de aynı anda kaydedilir ("Doğrulama", madde 4).
+- Denetimde muayene ışığı ve denemeler yalnızca `UR_Denetim_<tarih>` adlı geçici seviye kopyasında yapılır. Onaylanan düzeltmeler başlayınca, `UR_Isik_mevcut` saklandıktan sonra, muayene ışığı özgün seviyede ön ayar olarak çağrılabilir; kareden sonra eski ışığa dönülür.
+- Sahnedeki mevcut nesnelerin taşınması gerekmez: yapı gövdesi, cephe, doğrama ve korkuluk `REF_Mimari`, gerisi `REF_Diger` sayılır. Mimari nesnelerin listesi işin başında bir kez onaylatılır (`flow/analiz.md`, "1. Oku"). Skill'in eklediği her şey yine `UR_` katmanlarına gider.
+- **Kamera düzeltmesi** (düşey çizgi, pozlama) `UR_Kamera` altındaki kopyada yapılır ve sorulur; "Hızlı" derinlikte o seçim onaydır (`flow/render-yolu.md`, "2. Derinlik"). Eğik kamerada iki kare de alınır: özgün kadraj teslim edilir, düzeltilmişi yanında seçenek olarak sunulur (tam otomatikte dönüş özetinde). Düzeltilmiş kopya kendi satırında `E` ekli kod alır (`K02E`); pakete hangisinin gireceği Kapı 13'teki deneme karesinde sorulur. Düşey çizgi kontrolü bu kamerada kapıyı kapatmaz.
+- Her değişiklik yapılacaklar listesinde onaylanmış bir satıra dayanır; "Hızlı" derinlikte listenin yerini o seçim tutar. Listede olmayan iş yapılmaz. Tam otomatikte kritik olan ve kilitliye dokunmayan satırlar onaylı sayılır.
 - Sahnede açıkça hatalı olan şey (ölçek hatası, ters yüzey) "kilitli" diye korunmaz: bulgu olarak raporlanır, düzeltme sorulur.
 - Referans dosyası sonradan gelirse `referans_durumu: dosya-var` olur ve Kapı 1'in sadakat kontrolleri çalıştırılır.
 
@@ -85,14 +111,17 @@ Kusur gidermek için (çakışan yüzey, havada kalan nesne) kilitli bir öğeyi
 - **1 cm'nin altı:** otomatik yap, `teknik-duzeltme` olarak yaz.
 - **1 cm ve üstü:** tasarımı değiştirir sayılır; sor.
 
+Kayma, yapının ilk haline göre **toplam** ölçülür (`<veri>/ref-dokum.json`): art arda küçük kaydırmalar 1 cm'yi bulursa sorulur.
+
 ## Doğrulama
 
-Göz kararı yerine üç somut kontrol (Kapı 1'de ve kilitli bir öğeye dokunan her işten sonra):
+"Doğru duruyor" demek yetmez; dört somut kontrol yapılır (Kapı 1'de ve kilitli bir öğeye dokunan her işten sonra):
 
-1. **Üstten bindirme:** sahnenin tam tepeden görüntüsünü vaziyet planının üzerine bindir. Kayma varsa geçmez.
+1. **Köşe ölçümü:** planda yeri bilinen en az dört yapı köşesini sahnedeki yerleriyle ölç; komut ve tolerans Kapı 1'dedir (`gates/01-aktarim.md`). Tolerans dışında köşe varsa geçmez. Planın üstten bindirme görseli yalnızca gözle bakmak içindir, puanı karar vermez.
 2. **Sayım:** kat, pencere, kapı ve blok sayılarını referansla karşılaştır.
-3. **Kamera eşleme:** müşterinin elinde eski bir render varsa aynı açıdan kare al, yan yana koy.
+3. **Kamera eşleme:** müşterinin elinde eski bir render varsa aynı açıdan kare al, yan yana koy ve gözle karşılaştır.
+4. **Yapının ilk hali:** `REF_` nesnelerinin adı, konumu, dönüşü, ölçeği ve sınır kutusu `<veri>/ref-dokum.json` dosyasında durur; Kapı 1'de, mevcut sahnede ilk kontrol noktasıyla birlikte yazılır. Bu nesnelere toplu işlem yapan her adımdan sonra ve Kapı 15'te sahneyle karşılaştır. Her farkın varsayım defterinde karşılığı olmalı (malzeme değişikliğinin `envanter.md` içinde); yoksa geri al ve bildir.
 
 ## Render sonrası
 
-Sadakat son görüntüde de geçerlidir. Manipülasyon uygulanan her kare Unreal çıktısının üzerine bindirilerek kontrol edilir; ayrıntı `policies/son-islem.md`.
+Sadakat son görüntüde de geçerlidir: manipülasyondan sonra yapı Unreal karesinden geri konur ve aynı kaldığı ölçülür (`policies/son-islem.md`, "Binayı geri koyma").

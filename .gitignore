@@ -1,0 +1,23 @@
+# Proje verisi skill deposuna girmez; yeri <proje>/unreal-reality klasörüdür.
+/kiyas/
+/render/
+/teslim/
+/son-islem/
+/raporlar/
+/referanslar/
+/proje-karti.md
+/varsayim-defteri.md
+/is-gunlugu.md
+/envanter.md
+/yapilacaklar.md
+/dokular/
+/ref-dokum.json
+/plan-listesi.md
+/kart-is-*.md
+/film_birlestir.py
+
+# analyze_references.py'nin ürettiği bakış levhaları
+/references/sheets/
+
+__pycache__/
+*.pyc

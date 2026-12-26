@@ -2,7 +2,7 @@
 
 Bu klasör "bizim çıtamız bu" diye seçilmiş örnekleri tutar. `real/` gerçeklik ölçüsüdür, Pinterest panoları hava hedefidir; buradakiler **ulaşılmak istenen bitmiş iş kalitesidir.**
 
-Proje başında sorulur: "Referans olarak kütüphanedekileri mi kullanayım, eklemek istediğin var mı?" Müşterinin verdiği referanslar buraya girmez, projenin kendi klasöründe kalır.
+Proje başında sorulur: "Referans olarak kütüphanedekileri mi kullanayım, eklemek istediğin var mı?" Müşterinin verdiği referanslar projenin kendi klasöründe kalır; kullanıcı isterse proje sonunda buraya eklenir (Kapı 15). Skill'in ürettiği ve kullanıcının beğendiği kareler de aynı yolla eklenebilir.
 
 ## Render görselleri
 
@@ -31,9 +31,11 @@ Kaynak: ReRender ile üretilmiş 12 görsel (25 Aralık 2026'da eklendi). Yapay 
 | `render-interior` | 0,20 | 5,5 | 0,37 | 4960 K |
 | `real/daytime-clear` ile kıyas | 0,23 ile 0,30 | 4,6 ile 6,0 | 0,20 ile 0,32 | 6500 ile 7200 K |
 
+Bunlar ilk ölçümdür, yalnızca bağlamdır; kare yargılanırken `profiles/sinirlar.json` kullanılır.
+
 ### Bu görsellerden çıkan kurallar
 
-1. **Doygunluk gerçek fotoğrafa yakın, renk sıcaklığı daha sıcak.** Çıta olarak seçilen görünüm, gerçekçi sınırların üst kenarında ve yaklaşık 600 ile 1000 K daha sıcak duruyor. Sayısal karşılığı `profiles/sinirlar.json` içindedir ve bu klasördeki görsellerin tek tek ölçümlerinden üretilir (gündüz, sunum ayarı).
+1. **Doygunluk gerçek fotoğrafa yakın, renk sıcaklığı daha sıcak.** Çıta olarak seçilen görünüm, gerçekçi sınırların üst kenarında ve yaklaşık 600 ile 1000 K daha sıcak duruyor. Sunum ayarının sınırı `profiles/sinirlar.json` içindedir ve gerçek fotoğraflardan türetilir (gerçekçi sınır, biraz daha yüksek doygunluk payıyla); bu klasördeki görseller sınır hesabına girmez.
 2. **Hiçbir karede patlama yok.** Parlak alan oranı sıfıra yakın; gökyüzü ve güneş alan yüzeyler ayrıntısını koruyor.
 3. **Işık hep yandan ve alçaktan geliyor.** Öğle güneşi olan kare yok; cephede uzun gölge ve yaprak gölgesi var.
 4. **Pencerelerin arkası dolu.** Gündüz karelerinde bile iç mekân görünüyor ve sıcak ışık yanıyor; boş, kara cam yok.

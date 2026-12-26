@@ -1,0 +1,3 @@
+# İki bilgisayarda birden satır eklenen tablolar: birleşmede iki tarafın satırları da korunur.
+depot/ceviri-tablosu.md merge=union
+catalog/hata-katalogu.md merge=union
