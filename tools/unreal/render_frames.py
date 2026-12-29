@@ -82,7 +82,7 @@ class Job:
 
     def inside(self, script, **arg):
         return ue.run(self.data["proje"], [ue.INSIDE / "common.py", ue.INSIDE / script],
-                      {"seviye": self.data["seviye"], **arg}, wait=60)
+                      {"seviye": self.data["seviye"], **({"kit": self.data["kit"]} if "kit" in self.data else {}), **arg}, wait=60)
 
     def set_light(self, group, item):
         light, state = dict(group["isik"]), STATES[group["durum"]]

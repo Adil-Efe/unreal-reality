@@ -58,6 +58,7 @@ Tam liste `policies/tam-otomatik.md`, "Bekleyenler" bölümündedir.
 
 - **B, analiz:** özgün sahneye dokunmadan ilk on üç kapının kontrol kısmı çalışır; bulgular önem ve emeğe göre sıralanır; kullanıcı neyin uygulanacağını seçer.
 - **C, render:** yalnızca kameranın gördüğü denetlenir; derinlik hızlı, dengeli ya da tam; manipülasyon yöntemi deneme karesinden sonra, gerekiyorsa sorulur.
+- **E, ayar yolu (29 Aralık 2026'da eklendi):** bitmiş projede doku, model ve renk değişmeden yalnızca ışık, malzeme, lamba ve render ayarları deneme sahnesinin değerlerine getirilir. Her malzemenin kopyasına aynı ayar katmanı eklenir, renk ölçülerek korunur, tek komutla geri alınır.
 - **D:** maske yoksa tüm görüntü manipülasyonuna izin verilir; sonuç gözle kontrol edilir, kararı kullanıcı verir.
 - **Mevcut sahnede sadakat:** referans dosyası yoksa sahnenin denetim öncesi hali referans olur. Hazır sahnenin gökyüzü sistemi ve zemin bitkisi ürünü korunur; geçiş ayrı bir iş olarak sorulur.
 
@@ -376,7 +377,7 @@ Başlıklar: ne yapıldı; önce ve sonra; ölçümler ve sınırlar; varsayıml
 
 ```
 SKILL.md                 çekirdek: akış ve yönlendirme (kısa)
-flow/                    giriş kapısı, soru akışı, dört yolun dosyaları
+flow/                    giriş kapısı, soru akışı, beş yolun dosyaları
 policies/                ölçüm ve onay, sadakat, tam otomatik, son işlem, çökme koruması
 gates/                   her kapı için bir dosya
 profiles/                hava profilleri ve sayısal sınırlar

@@ -1,7 +1,8 @@
 # Işık durumunu kurar ya da çağırır. common.py'den sonra.
 # ARG: seviye, durum (light_states.json içindeki sözlük), enlem, boylam, saat_dilimi, tarih [yıl, ay, gün],
 #      saat (ondalık yerel saat), kuzey (kuzeyin yaw açısı), poz (yoksa durumdaki),
-#      lamba_klasoru (Outliner klasörü; verilirse lambaları durum açar, kapatır), lamba_kati, kaydet
+#      gok_koru (true: sahnenin kendi göğü ve güneşi kalır, yalnızca poz ve film ayarı kurulur),
+#      lamba_klasoru (Outliner klasörü; verilirse lambaları durum açar, kapatır), lamba_kati (sayı ya da {Outliner klasörü: kat}; oda ve cephe ayrı kısılabilir), kaydet
 # Eski ışıklar silinmez: aynı işi yapan aktörler UR_ESKI etiketi alıp gizlenir.
 GOK0 = {"Randomize Cloud Formation on Run": False, "Light Pollution Intensity": 0., "Light Pollution Color": (.63, .481, .378),
         "Night Sky Glow": .6, "Saturation": 1., "Contrast": .1, "Twilight Color (Absorption)": (.03, .181, 1.),
@@ -9,6 +10,14 @@ GOK0 = {"Randomize Cloud Formation on Run": False, "Light Pollution Intensity": 
         "Rayleigh Scattering Color (Day)": (.169, .408, 1.), "Rayleigh Scattering Color (Night)": (.241, .347, .609),
         "Mie Scattering Scale Multiplier": 1., "Cloud Phase": 0., "Cloud Speed": 0.}
 UDS = "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky.Ultra_Dynamic_Sky_C"
+
+
+def lamba_kati(klasor):
+    k = ARG.get("lamba_kati", 1)
+    if not isinstance(k, dict):
+        return float(k)
+    uygun = [x for x in k if klasor.startswith(x)]
+    return float(k[max(uygun, key=len)]) if uygun else 1.
 
 
 def kur(sinif, ad):
@@ -20,7 +29,7 @@ def kur(sinif, ad):
     return x
 
 
-def eskiyi_gizle(gok, poz, muayene):
+def eskiyi_gizle(gok, poz, muayene, gok_koru=False):
     n = 0
     for x in AKTOR.get_all_level_actors():
         if x in (gok, poz, muayene):
@@ -29,9 +38,9 @@ def eskiyi_gizle(gok, poz, muayene):
             x.set_is_temporarily_hidden_in_editor(True)  # editör gizliliği seviyeye yazılmaz, her açılışta yenilenir
             continue
         gokmu = isinstance(x, (unreal.DirectionalLight, unreal.SkyLight, unreal.SkyAtmosphere, unreal.VolumetricCloud,
-                               unreal.ExponentialHeightFog)) or type(x).__name__.startswith("Ultra_Dynamic_")
+                               unreal.ExponentialHeightFog)) or x.get_class().get_name().startswith("Ultra_Dynamic_")
         pozmu = isinstance(x, unreal.PostProcessVolume) and x.get_editor_property("unbound")
-        if gokmu or pozmu:
+        if gokmu and not gok_koru or pozmu:
             x.tags = list(x.tags) + [unreal.Name("UR_ESKI")]
             x.set_actor_hidden_in_game(True)
             x.set_is_temporarily_hidden_in_editor(True)
@@ -45,10 +54,11 @@ def isik():
     sinir()
     d = ARG["durum"]
     muayene = d.get("muayene", False)
-    sinif = unreal.load_object(None, UDS)
-    assert sinif, "Ultra Dynamic Sky bu projede yok (/Game/UltraDynamicSky)"
-    gok, poz, mua = kur(sinif, "UR_Gokyuzu"), kur(unreal.PostProcessVolume, "UR_Pozlama"), kur(unreal.SkyLight, "UR_MuayeneGok")
-    gizlenen = eskiyi_gizle(gok, poz, mua)
+    koru = ARG.get("gok_koru", False) and not muayene
+    sinif = None if koru else unreal.load_object(None, UDS)
+    assert koru or sinif, "Ultra Dynamic Sky bu projede yok (/Game/UltraDynamicSky)"
+    gok, poz, mua = None if koru else kur(sinif, "UR_Gokyuzu"), kur(unreal.PostProcessVolume, "UR_Pozlama"), kur(unreal.SkyLight, "UR_MuayeneGok")
+    gizlenen = eskiyi_gizle(gok, poz, mua, koru)
     eksik = []
 
     def s(n, v):
@@ -56,19 +66,20 @@ def isik():
             gok.set_editor_property(n, renk(v) if isinstance(v, (list, tuple)) else v)
         except Exception:
             eksik.append(n)
-    s("Sky Mode", getattr(type(gok.get_editor_property("Sky Mode")), "2D_DYNAMIC_CLOUDS"))
-    yil, ay, gun = ARG["tarih"]
     saat = ARG.get("saat", 12.)
-    assert muayene or "saat" in ARG, "saat verilmedi"
-    for n, v in {"Adjust for Path Tracer": True, "Simulate Real Sun": True, "Latitude": float(ARG["enlem"]),
-                 "Longitude": float(ARG["boylam"]), "Time Zone": float(ARG.get("saat_dilimi", 3)),
-                 "Apply Daylight Savings Time": False, "Year": yil, "Month": ay, "Day": gun, "North Yaw": float(ARG["kuzey"]),
-                 "Apply Exposure Settings": False, **GOK0, **d.get("gok", {}), "Cloud Coverage": float(d.get("bulut", 0)),
-                 "Fog": float(d.get("pus", 0)), "Time of Day": float(saat) * 100.,
-                 "Fade Down High Sun Light Intensity Below Horizon": False,
-                 "Sun Light Intensity": float(d.get("gunes", 0))}.items():
-        s(n, v)
-    gok.set_actor_hidden_in_game(muayene)
+    if gok:
+        s("Sky Mode", getattr(type(gok.get_editor_property("Sky Mode")), "2D_DYNAMIC_CLOUDS"))
+        yil, ay, gun = ARG["tarih"]
+        assert muayene or "saat" in ARG, "saat verilmedi"
+        for n, v in {"Adjust for Path Tracer": True, "Simulate Real Sun": True, "Latitude": float(ARG["enlem"]),
+                     "Longitude": float(ARG["boylam"]), "Time Zone": float(ARG.get("saat_dilimi", 3)),
+                     "Apply Daylight Savings Time": False, "Year": yil, "Month": ay, "Day": gun, "North Yaw": float(ARG["kuzey"]),
+                     "Apply Exposure Settings": False, **GOK0, **d.get("gok", {}), "Cloud Coverage": float(d.get("bulut", 0)),
+                     "Fog": float(d.get("pus", 0)), "Time of Day": float(saat) * 100.,
+                     "Fade Down High Sun Light Intensity Below Horizon": False,
+                     "Sun Light Intensity": float(d.get("gunes", 0))}.items():
+            s(n, v)
+        gok.set_actor_hidden_in_game(muayene)
     poz.set_editor_property("unbound", True)
     poz.set_editor_property("priority", 1000.)
     p = poz.get_editor_property("settings")
@@ -102,7 +113,7 @@ def isik():
             if not ilk:
                 ilk = [unreal.Name("ur_ilk=%r" % q.get_editor_property("intensity"))]
                 x.tags = list(x.tags) + ilk
-            q.set_editor_property("intensity", float(str(ilk[0])[7:]) * float(ARG.get("lamba_kati", 1)))
+            q.set_editor_property("intensity", float(str(ilk[0])[7:]) * lamba_kati(str(x.get_folder_path())))
             x.set_actor_hidden_in_game(not d["lambalar"])
             lamba += 1
     for x in AKTOR.get_all_level_actors():  # sahnedeki sunum sekansı render sırasında kamerayı ele geçirmesin
@@ -112,7 +123,7 @@ def isik():
                 q.set_editor_property("disable_camera_cuts", True)
                 x.set_editor_property("playback_settings", q)
                 print("kamera kesmesi kapatildi:", x.get_actor_label())
-    g = [k for k in gok.get_components_by_class(unreal.DirectionalLightComponent) if "Sun" in k.get_name()]
+    g = [k for k in gok.get_components_by_class(unreal.DirectionalLightComponent) if "Sun" in k.get_name()] if gok else []
     if g:
         r = g[0].get_world_rotation()
         print("gunes yukseklik %.1f yon %.1f" % (-r.pitch, (r.yaw + 180) % 360))

@@ -51,7 +51,7 @@ Cevaba göre iki alanı karta yaz:
 | 3ds Max sahnesi | `max` | `dosya-var` |
 | Çizim ya da plan var, model yok | `cizimden` | `dosya-var` |
 | Yalnızca görsel, fotoğraf ya da tarif | `tariften` | `tarif-referans` |
-| Hazır Unreal sahnesi (B, C) | `mevcut-sahne` | Dosya varsa `dosya-var`, yoksa `sahne-referans` |
+| Hazır Unreal sahnesi (B, C, E) | `mevcut-sahne` | Dosya varsa `dosya-var`, yoksa `sahne-referans` |
 
 `cizimden` ve `tariften` işlerinde yapının nasıl kurulacağı `gates/01-aktarim.md`, "Model yoksa" bölümündedir.
 

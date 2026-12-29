@@ -76,12 +76,13 @@ Bir şeyin daha iyi olabileceğini görürsen **öner, uygulama.** Raporun "öne
 
 ## Mevcut sahne
 
-Mevcut bir Unreal sahnesinde çalışırken (B ve C yolları) referans dosyası (Max, çizim, plan) olmayabilir. O zaman **sahnenin denetim öncesi hali referans olur** ve karta `referans_durumu: sahne-referans` yazılır.
+Mevcut bir Unreal sahnesinde çalışırken (B, C ve E yolları) referans dosyası (Max, çizim, plan) olmayabilir. O zaman **sahnenin denetim öncesi hali referans olur** ve karta `referans_durumu: sahne-referans` yazılır.
 
 | Öğe | Sınıf |
 |---|---|
 | Yapının geometrisi, konumu, ölçüleri | Kilitli |
 | Her yüzeydeki malzemenin türü ve rengi | Kilitli. Aynı malzemenin kaliteli dokusuyla değiştirmek serbesttir; başka malzemeye ya da başka renge geçmek sorulur |
+| Yüzeyin pürüz, parlama, kabartma ve kontrast ayarı (E yolu) | Serbest; türev malzemede yapılır, ana renk ölçülerek korunur. Bitki yeşili ayrıca sorulur |
 | Sahnedeki kameralar | Kadrajı kilitli; özgün kamera değiştirilmez, düzeltme kopya kamerada yapılır (aşağıda) |
 | Peyzajın yerleşimi | Kilitli; tür ve yoğunluk yorumlanan |
 | Gökyüzü sistemi ve zemin bitkisi ürünü | Korunur, ayarları serbesttir. Zorunlu ürüne (örneğin Ultra Dynamic Sky) geçiş emeği büyük, ayrı bir iştir ve her zaman sorulur; tam otomatikte bekler |

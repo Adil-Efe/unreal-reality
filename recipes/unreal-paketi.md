@@ -34,7 +34,7 @@ Yalnızca ışık ve render istenen işte 2 ile 5 atlanır. Her betiğin başın
 - Güneş saatle değil **yükseklikle** tanımlıdır; saati betik projenin konumundan ve tarihinden bulur. Akşam ışığı Konya'da 20.46'ya, İstanbul'da 21.11'e denk gelir (15 Temmuz).
 - `kuzey`, kuzeyin Unreal'deki yaw açısıdır; karttan alınır, tahmin edilmez.
 - Sahnedeki eski gökyüzü, güneş ve sınırsız pozlama hacimleri silinmez: `UR_ESKI` etiketi alıp gizlenir.
-- `lamba_klasoru` verilirse o Outliner klasöründeki lambalar gündüz kapanır, akşam açılır. Lambanın ilk şiddeti etikete yazılır, `lamba_kati` hep o ilk değerin katıdır.
+- `lamba_klasoru` verilirse o Outliner klasöründeki lambalar gündüz kapanır, akşam açılır. Lambanın ilk şiddeti etikete yazılır, `lamba_kati` hep o ilk değerin katıdır; klasör klasör de verilebilir: `{"UR/Lamba/Oda": 0.3, "UR/Lamba": 0.8}`. `gok_koru` verilirse sahnenin göğü ve güneşi kalır, yalnızca poz ve film ayarı kurulur.
 - Sahnedeki sunum sekanslarının kamera kesmesi kapatılır; açık kalırsa render başka kameradan çıkar.
 
 ## Render
@@ -64,3 +64,5 @@ Yalnızca ışık ve render istenen işte 2 ile 5 atlanır. Her betiğin başın
 | 4K final (ham ve temiz birleştirme) | Geçti; tek Unreal ile tam örnek (2048 ve 768): gündüz 135 sn, akşam 139 sn. Ölçüm ikisinde de SINIRDA (geçmiş sayılır): kontrast düşük | Denenmedi |
 | Final zinciri, gündüz ve akşam (1280 piksel) | Geçti; ölçüm iki karede de GEÇTİ | Denenmedi |
 | Lumen yöntemi, film (çok kareli) | Denenmedi | Denenmedi |
+| Ayar yolu (`tune_project.py`): tarama, uygulama, geri alma | Geçti: 34 malzemeden 21'i ayarlandı, 13'ünün sınıfı belirsiz kaldı ve dokunulmadı; geri alma birebir | Müşteri projesinde denenmedi. Deneme sahnesinin 1. aşama kopyasında geçti: 80 malzeme, 628 yüzey, 12 lamba; geri alınca 543 bileşenin ataması birebir ilk haline döndü |
+| `gok_koru` (sahnenin kendi göğüyle) | Kurulumu hatasız çalıştı, kare alınmadı | Denenmedi |

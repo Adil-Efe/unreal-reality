@@ -35,7 +35,7 @@ calisma_seviyesi: üzerinde çalışılan seviyenin içerik yolu. Kontrol noktas
 - render_yolu: -
 
 <!--
-yollar: A, B, C, D · derinlik: hizli | dengeli | tam
+yollar: A, B, E, C, D · derinlik: hizli | dengeli | tam
 ciktilar: duragan-kare, film, sunum-modu, dijital-ikiz (birden çok olabilir)
 ayar: gercekci | sunum | ikisi · calisma_bicimi: adim-adim | kapi-onayli | tam-otomatik
 render_yolu: path-tracer | lumen | karsilastir

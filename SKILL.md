@@ -55,15 +55,16 @@ Konuşma özetlendiyse kartı, günlüğün son satırlarını ve üzerinde çal
 9. **Her biten işte rapor yaz:** `<veri>/raporlar/`. Var olan raporun, karenin ya da kıyasın üzerine yazılmaz; yenisi `-2`, `-3` ekini alır.
 10. **Bu skill'in kurallarını kendin değiştirme.** Veri satırı (hata kaydı, onaylı malzeme eşleşmesi, ölçülmüş değer, kullanıldı notu) eklemek serbesttir ve özetlenir; kapı, politika ve akış metni, sayısal sınırlar, reçete ve profil tanımı, ürün sınıfı yalnızca onayla değişir.
 
-## Dört yol
+## Beş yol
 
-Giriş kapısında seçilir; birden fazlası ya da hepsi seçilebilir. Sıra her zaman A, B, C'dir; D tek başına ya da en sonda yürür.
+Giriş kapısında seçilir; birden fazlası ya da hepsi seçilebilir. Sıra her zaman A, B, E, C'dir; D tek başına ya da en sonda yürür.
 
 | Kod | Yol | Ne yapar |
 |---|---|---|
 | A | Unreal'e geçir | Referanstan sahneyi kurar: Kapı 1 ile 12; sunum modu ya da dijital ikiz isteniyorsa ardından Kapı 15 |
 | B | Projeyi analiz et | Mevcut sahneye dokunmadan denetler; eksikleri ve yapılacakları çıkarır |
 | C | En iyi render'ı al | Kameranın gördüğünü denetler, render alır (Kapı 13 ile 15), gerekirse manipülasyon sorar |
+| E | Yalnızca ayarla gerçekçi yap | Bitmiş sahnede doku ve modele dokunmadan ışık, malzeme, lamba ve render ayarlarını değiştirir; geri alınabilir |
 | D | Yalnızca manipülasyon | Hazır kareye son işlem; Unreal açılmaz |
 
 ## Çalışma biçimi
@@ -96,7 +97,7 @@ Her kapı aynı sırayla yürür: **giriş koşulu → önce karesi → iş → 
 | 14 | Son işlem | `gates/14-son-islem.md` |
 | 15 | Teslim | `gates/15-teslim.md` |
 
-- **B ve C yollarında** hangi kapıların yürüyeceğini yol dosyası belirler. Giriş koşulundaki "Kapı N geçildi" orada "Kapı N bu işte ele alındı ya da atlandı" diye okunur. Yalnızca kontrol edilen kapı `denetlendi`, hiç yürümeyen kapı nedeni notta olmak üzere `atlandi` yazılır.
+- **B, C ve E yollarında** hangi kapıların yürüyeceğini yol dosyası belirler. Giriş koşulundaki "Kapı N geçildi" orada "Kapı N bu işte ele alındı ya da atlandı" diye okunur. Yalnızca kontrol edilen kapı `denetlendi`, hiç yürümeyen kapı nedeni notta olmak üzere `atlandi` yazılır.
 - **Geçilmiş bir kapının katmanı değişirse** yalnızca ondan etkilenen kapılar yeniden açılır: `policies/olcum-ve-onay.md` bölüm 7.
 
 ## Nereye bakılır
@@ -107,6 +108,7 @@ Her kapı aynı sırayla yürür: **giriş koşulu → önce karesi → iş → 
 | Proje başı sorular | `flow/soru-akisi.md` |
 | Mevcut sahneyi denetleme | `flow/analiz.md` |
 | Mevcut sahneden en iyi render | `flow/render-yolu.md` |
+| Hazır projeyi yalnızca ayarlarla gerçekçi yapma | `flow/ayar-yolu.md` |
 | Hazır kareye manipülasyon | `flow/yalniz-manipulasyon.md` |
 | Ölçüm sonucu, deneme sayısı, kıyas, "hayır" cevabı | `policies/olcum-ve-onay.md` (ilk kapıdan önce) |
 | Kilitli, yorumlanan, serbest; zor görev | `policies/sadakat.md` (ilk yorumdan önce) |
@@ -131,6 +133,7 @@ Her kapı aynı sırayla yürür: **giriş koşulu → önce karesi → iş → 
 | `tools/overlay_check.py` | Vaziyet planı köşe ölçümü; işlenmiş karede kadraj kontrolü ve binayı geri koyma |
 | `tools/sun_position.py` | Tarih, saat ve cepheye göre güneş; profilin o gün tutup tutmadığı |
 | `tools/analyze_references.py`, `tools/calibrate_limits.py` | Referans kütüphanesinden sayısal sınırları üretir |
+| `tools/unreal/tune_project.py` | Hazır projeyi yalnızca ayarlarla düzeltir, geri alır (`flow/ayar-yolu.md`) |
 | `tools/unreal/` | Unreal'de çalışan betikler; kullanımı `recipes/unreal-paketi.md` |
 | `tools/self_check.py` | Skill deposunun iç tutarlılığını denetler |
 
