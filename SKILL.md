@@ -116,6 +116,7 @@ Her kapı aynı sırayla yürür: **giriş koşulu → önce karesi → iş → 
 | Sayısal sınırlar | `profiles/sinirlar.json` (elle düzenlenmez) |
 | Hava profilleri | `profiles/hava-profilleri.md` |
 | Kamera, hareket ve render şablonları | `recipes/kamera.md`, `recipes/hareket.md`, `recipes/render.md` |
+| Hazır betikler: ışık durumu, toplu render, malzeme, bitki, cephe (aday) | `recipes/unreal-paketi.md` (Kapı 4, 6, 7, 8, 10 ve 13'te Unreal'de betik yazmadan önce) |
 | Rapor şablonları | `templates/rapor-kapi.md`, `templates/rapor-ic.md`, `templates/rapor-musteri.md`, `templates/rapor-denetim.md` |
 | Ürün deposu, çeviri tablosu | `depot/urunler.md`, `depot/ceviri-tablosu.md` |
 | Hata kataloğu, öğrenilenler | `catalog/hata-katalogu.md` |
@@ -130,6 +131,7 @@ Her kapı aynı sırayla yürür: **giriş koşulu → önce karesi → iş → 
 | `tools/overlay_check.py` | Vaziyet planı köşe ölçümü; işlenmiş karede kadraj kontrolü ve binayı geri koyma |
 | `tools/sun_position.py` | Tarih, saat ve cepheye göre güneş; profilin o gün tutup tutmadığı |
 | `tools/analyze_references.py`, `tools/calibrate_limits.py` | Referans kütüphanesinden sayısal sınırları üretir |
+| `tools/unreal/` | Unreal'de çalışan betikler; kullanımı `recipes/unreal-paketi.md` |
 | `tools/self_check.py` | Skill deposunun iç tutarlılığını denetler |
 
 Referansların rolü karışmasın: `references/real/` gerçeklik ölçüsü, Pinterest panoları hava hedefi, `references/studio/` kalite hedefidir. "Gerçek gibi mi?" kıyası her zaman `real/` ile yapılır; kıyas fotoğrafının nasıl seçileceği `references/README.md` içindedir. Sayısal yargı yalnızca `profiles/sinirlar.json` dosyasından gelir, belgelerdeki sayılar bağlamdır.

@@ -20,7 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ["references/real/CREDITS.tsv", "references/manifest.tsv"]
 REMOVED = {"otomatik-karar", "senaryo", "butce", "kontrol_noktasi_yontemi"}
-ALLOWED = {"fineproject_tr", "icc_profile", "audio_codec"}  # sistem adları; araç adları tools/ klasöründen okunur
+ALLOWED = {"fineproject_tr", "icc_profile", "audio_codec",
+           "lamba_kati", "lamba_klasoru", "ham_ornek", "temiz_ornek", "asiliyi_kapat", "kare_siniri", "tasan_gb"}  # sistem adları; araç adları tools/ klasöründen okunur
 
 FOLDERS = "gates|flow|policies|templates|tools|recipes|profiles|depot|catalog|references|docs"
 # Başında yalnızca <skill>/, ${CLAUDE_SKILL_DIR}/ ya da ../ olabilir; <veri>/... ve başka yolların içi sayılmaz.

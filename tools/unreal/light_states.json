@@ -1,0 +1,17 @@
+{
+ "_": "ADAY değerler: deneme sahnesinin 12. turundan, kullanıcı onayı bekliyor. Güneş saatle değil yükseklikle tanımlıdır: aynı saatte her şehirde güneş başka yüksekliktedir. Saati render_frames.py projenin konumundan hesaplar. poz ve lamba katı sahneye göre yeniden ayarlanır.",
+ "UR_Isik_P01": {
+  "gunes_yukseklik": 32.6, "dilim": "aksam", "bulut": 3.9, "pus": 1.0, "gunes": 100000, "poz": 13.0, "beyaz": 5600, "ton": 0, "parlama": 0.2,
+  "film_toe": 0.38, "golge": 0.75, "golge_doygunluk": 1.0, "lambalar": false
+ },
+ "UR_Isik_P05": {
+  "gunes_yukseklik": -6.5, "dilim": "aksam", "bulut": 2.4, "pus": 3.0, "gunes": 100000, "poz": 2.3, "beyaz": 6800, "ton": -0.08, "parlama": 0.45, "parlama_fft": true,
+  "film_toe": 0.37, "golge": 0.72, "golge_doygunluk": 0.88, "lambalar": true,
+  "gok": {
+   "Twilight Color (Absorption)": [0.05, 0.68, 1, 1], "Twilight Color Intensity (Absorption Scale)": 0.006,
+   "Stars Intensity": 0, "Night Sky Glow": 0, "Saturation": 1.65, "Mie Scattering Scale Multiplier": 9,
+   "Light Pollution Color": [0.47, 0.57, 0.55, 1], "Light Pollution Intensity": 330
+  }
+ },
+ "UR_Muayene": {"muayene": true, "poz": 0, "beyaz": 6500, "gok_siddeti": 2.3, "lambalar": false}
+}

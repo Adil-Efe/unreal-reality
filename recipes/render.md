@@ -185,3 +185,6 @@ Eksik, siyah ya da bozuk kareyi, parlaklık sıçramasını ve bu farkı bulan b
 
 | Tarih | Sürüm | Şablon | Sahne | Çözünürlük | Süre | Sonuç |
 |---|---|---|---|---|---|---|
+| 26.12.2026 | 5.8.4 | Path Tracer, 2048 örnek, giderici kapalı | Dış mekân, akşam | 3840x2160 | 135 sn | Ham kare; RK12 birleştirmesinin doku kaynağı |
+| 26.12.2026 | 5.8.4 | Path Tracer, 768 örnek, giderici açık | Dış mekân, akşam | 3840x2160 | 58 sn | Temiz kare; düz yüzeyler |
+| 26.12.2026 | 5.8.4 | Path Tracer, 768 örnek, giderici açık | Dış mekân, gündüz | 3840x2160 | 42 sn | Temiz kare |

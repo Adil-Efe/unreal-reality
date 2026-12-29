@@ -60,6 +60,7 @@ Bunlar işi durdurmaz; yalnızca o kalem kullanıcının dönüşünü bekler.
 10. **Zor görevde hedef görselin onayı.**
 11. **Mevcut sahnede gökyüzü sistemi geçişi.**
 12. **Skill klasörüne yazma ve kural değişikliği.** Katalog, depo ve çeviri tablosu kayıtlarını iç raporun "Skill için öneriler" bölümünde biriktir.
+13. **İzin penceresi ve onay isteyen her adım.** Pencereyi kullanıcının yerine onaylama; bilgisayar kontrolü izni bunun için kullanılmaz. O kalemi atla, ne istediğini özete yaz, ona bağlı olmayan işi sürdür. Aynı izni başka yoldan elde etmeye çalışma. Böyle takılmayı azaltmak için kip başlamadan, kullanıcı başındayken, gece yapılacak her tür işin birer küçük örneği provada çalıştırılır; çıkan izinleri kullanıcı verir.
 
 ## Takılan iş
 

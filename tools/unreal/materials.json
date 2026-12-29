@@ -1,0 +1,8026 @@
+{
+ "_": "ADAY: deneme sahnesinin 12. turundan, kullanici onayi bekliyor. Kurucu: inside/build_materials.py. {DOKU}: kitin doku klasoru.",
+ "malzeme": {
+  "Cim": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_TWO_SIDED_FOLIAGE"
+     ]
+    },
+    "two_sided": true,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_12": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float id=floor(uv.x); float u=frac(uv.x); float v=uv.y; float h=frac(sin(id*12.9898+rs*37.3+1.7)*43758.5453); float h2=frac(h*71.31); float3 c=lerp(Koyu,Acik,saturate(h*.75+(n1-.5)*.9*Leke+.12)); c=lerp(c,Mavi,saturate((h2-.62)*2.2)*.6);\nc=lerp(Dip,c,smoothstep(.02,.34,v)); c*=lerp(.92,1.16,smoothstep(.3,1.,v)); c=lerp(c,Uc,smoothstep(.76,.80,v)*step(v,.83)*step(.35,h2)*.55);\nfloat s=step(.5,frac((wp.x+800.)/106.)); c*=lerp(1-Serit,1+Serit,s); c*=lerp(.86,1.12,n2);\nfloat d=1-smoothstep(.0,.13,abs(u-.5)); c*=1+d*.14; float sar=step(1-Sari*(.5+n1),frac(h*17.7)); c=lerp(c,Kuru,sar*smoothstep(.15,.7,v)); return min(c,.6);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "rs": [
+       "PerInstanceRandom_3",
+       ""
+      ],
+      "wp": [
+       "TruncateLWC_3",
+       ""
+      ],
+      "n1": [
+       "Noise_6",
+       ""
+      ],
+      "n2": [
+       "Noise_7",
+       ""
+      ],
+      "Koyu": [
+       "VectorParameter_21",
+       "RGB"
+      ],
+      "Acik": [
+       "VectorParameter_22",
+       "RGB"
+      ],
+      "Mavi": [
+       "VectorParameter_23",
+       "RGB"
+      ],
+      "Dip": [
+       "VectorParameter_24",
+       "RGB"
+      ],
+      "Uc": [
+       "VectorParameter_25",
+       "RGB"
+      ],
+      "Kuru": [
+       "VectorParameter_26",
+       "RGB"
+      ],
+      "Leke": [
+       "ScalarParameter_18",
+       ""
+      ],
+      "Serit": [
+       "ScalarParameter_19",
+       ""
+      ],
+      "Sari": [
+       "ScalarParameter_20",
+       ""
+      ]
+     },
+     "adlar": [
+      "uv",
+      "rs",
+      "wp",
+      "n1",
+      "n2",
+      "Koyu",
+      "Acik",
+      "Mavi",
+      "Dip",
+      "Uc",
+      "Kuru",
+      "Leke",
+      "Serit",
+      "Sari"
+     ]
+    },
+    "TextureCoordinate_3": {
+     "tip": "TextureCoordinate",
+     "oz": {
+      "coordinate_index": 0,
+      "u_tiling": 1.0,
+      "v_tiling": 1.0
+     },
+     "gir": {}
+    },
+    "PerInstanceRandom_3": {
+     "tip": "PerInstanceRandom",
+     "oz": {},
+     "gir": {}
+    },
+    "TruncateLWC_3": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_3",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_3": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "Noise_6": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 1.0,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 2,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "Multiply_6",
+       ""
+      ]
+     }
+    },
+    "Multiply_6": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.0085
+     },
+     "gir": {
+      "A": [
+       "TruncateLWC_3",
+       ""
+      ]
+     }
+    },
+    "Noise_7": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 1.0,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 2,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "Multiply_7",
+       ""
+      ]
+     }
+    },
+    "Multiply_7": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.045
+     },
+     "gir": {
+      "A": [
+       "TruncateLWC_3",
+       ""
+      ]
+     }
+    },
+    "VectorParameter_21": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Koyu",
+      "default_value": [
+       0.046,
+       0.087,
+       0.003,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_22": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Acik",
+      "default_value": [
+       0.108,
+       0.17,
+       0.0045,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_23": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "MaviYesil",
+      "default_value": [
+       0.046,
+       0.1,
+       0.007,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_24": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Dip",
+      "default_value": [
+       0.12,
+       0.135,
+       0.03,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_25": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Uc",
+      "default_value": [
+       0.17,
+       0.2,
+       0.05,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_26": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Kuru",
+      "default_value": [
+       0.21,
+       0.175,
+       0.055,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_18": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Leke",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_19": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Serit",
+      "default_value": 0.06
+     },
+     "gir": {}
+    },
+    "ScalarParameter_20": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Sari",
+      "default_value": 0.03
+     },
+     "gir": {}
+    },
+    "ScalarParameter_22": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Ozgul",
+      "default_value": 0.3
+     },
+     "gir": {}
+    },
+    "Custom_14": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float id=floor(uv.x); float u=frac(uv.x); float v=uv.y; float h=frac(sin(id*12.9898+rs*37.3+1.7)*43758.5453); float h2=frac(h*71.31); return clamp(P+(h-.5)*.16-smoothstep(.2,.8,v)*.05,.18,.9);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "rs": [
+       "PerInstanceRandom_3",
+       ""
+      ],
+      "P": [
+       "ScalarParameter_21",
+       ""
+      ]
+     },
+     "adlar": [
+      "uv",
+      "rs",
+      "P"
+     ]
+    },
+    "ScalarParameter_21": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Puruz",
+      "default_value": 0.42
+     },
+     "gir": {}
+    },
+    "Custom_15": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float u=frac(uv.x); float r=sin(u*75.4); return normalize(float3((u-.5)*.5+r*.13*Da,0,1));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "Da": [
+       "ScalarParameter_23",
+       ""
+      ]
+     },
+     "adlar": [
+      "uv",
+      "Da"
+     ]
+    },
+    "ScalarParameter_23": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Damar",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "Custom_13": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float id=floor(uv.x); float u=frac(uv.x); float v=uv.y; float h=frac(sin(id*12.9898+rs*37.3+1.7)*43758.5453); float h2=frac(h*71.31); return min(C*G*lerp(.75,1.3,h)*smoothstep(-.1,.5,v),.7);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "rs": [
+       "PerInstanceRandom_3",
+       ""
+      ],
+      "C": [
+       "Custom_12",
+       ""
+      ],
+      "G": [
+       "VectorParameter_27",
+       "RGB"
+      ]
+     },
+     "adlar": [
+      "uv",
+      "rs",
+      "C",
+      "G"
+     ]
+    },
+    "VectorParameter_27": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Gecirgen",
+      "default_value": [
+       1.4,
+       1.35,
+       0.2,
+       1.0
+      ]
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_12",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_22",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_14",
+     ""
+    ],
+    "NORMAL": [
+     "Custom_15",
+     ""
+    ],
+    "SUBSURFACE_COLOR": [
+     "Custom_13",
+     ""
+    ]
+   }
+  },
+  "Mazi": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_TWO_SIDED_FOLIAGE"
+     ]
+    },
+    "two_sided": true,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_9": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float id=floor(uv.x); float u=frac(uv.x); float v=uv.y; float h=frac(sin(id*12.9898+rs*37.3+1.7)*43758.5453); float h2=frac(h*71.31); float3 c=lerp(Ic,Orta,smoothstep(.02,.22,v)); c=lerp(c,Uc,smoothstep(.42,.95,v)*lerp(.5,1.,h)); c*=lerp(.78,1.22,n1)*lerp(.85,1.15,n2)*lerp(.88,1.12,rs);\nc=lerp(c,Mavi,h2*.35*smoothstep(.2,.6,v)); c*=1+.22*(1-smoothstep(0.,.2,abs(u-.5))); float k=step(1-Kahve,frac(h*17.7))*step(v,.75); return min(lerp(c,Pas,k*.8),.5);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "rs": [
+       "PerInstanceRandom_3",
+       ""
+      ],
+      "n1": [
+       "Noise_6",
+       ""
+      ],
+      "n2": [
+       "Noise_7",
+       ""
+      ],
+      "Ic": [
+       "VectorParameter_18",
+       "RGB"
+      ],
+      "Orta": [
+       "VectorParameter_19",
+       "RGB"
+      ],
+      "Uc": [
+       "VectorParameter_20",
+       "RGB"
+      ],
+      "Mavi": [
+       "VectorParameter_21",
+       "RGB"
+      ],
+      "Pas": [
+       "VectorParameter_22",
+       "RGB"
+      ],
+      "Kahve": [
+       "ScalarParameter_9",
+       ""
+      ]
+     },
+     "adlar": [
+      "uv",
+      "rs",
+      "n1",
+      "n2",
+      "Ic",
+      "Orta",
+      "Uc",
+      "Mavi",
+      "Pas",
+      "Kahve"
+     ]
+    },
+    "TextureCoordinate_3": {
+     "tip": "TextureCoordinate",
+     "oz": {
+      "coordinate_index": 0,
+      "u_tiling": 1.0,
+      "v_tiling": 1.0
+     },
+     "gir": {}
+    },
+    "PerInstanceRandom_3": {
+     "tip": "PerInstanceRandom",
+     "oz": {},
+     "gir": {}
+    },
+    "Noise_6": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 1.0,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 2,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "Multiply_6",
+       ""
+      ]
+     }
+    },
+    "Multiply_6": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.03
+     },
+     "gir": {
+      "A": [
+       "TruncateLWC_3",
+       ""
+      ]
+     }
+    },
+    "TruncateLWC_3": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_3",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_3": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "Noise_7": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 1.0,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 2,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "Multiply_7",
+       ""
+      ]
+     }
+    },
+    "Multiply_7": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.35
+     },
+     "gir": {
+      "A": [
+       "TruncateLWC_3",
+       ""
+      ]
+     }
+    },
+    "VectorParameter_18": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Ic",
+      "default_value": [
+       0.05,
+       0.04,
+       0.02,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_19": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Orta",
+      "default_value": [
+       0.046,
+       0.092,
+       0.017,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_20": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Uc",
+      "default_value": [
+       0.105,
+       0.172,
+       0.026,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_21": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "MaviYesil",
+      "default_value": [
+       0.04,
+       0.088,
+       0.04,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_22": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Pas",
+      "default_value": [
+       0.12,
+       0.065,
+       0.025,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_9": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Kahve",
+      "default_value": 0.02
+     },
+     "gir": {}
+    },
+    "ScalarParameter_11": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Ozgul",
+      "default_value": 0.42
+     },
+     "gir": {}
+    },
+    "Custom_11": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float id=floor(uv.x); float u=frac(uv.x); float v=uv.y; float h=frac(sin(id*12.9898+rs*37.3+1.7)*43758.5453); float h2=frac(h*71.31); return clamp(P+(h-.5)*.18,.25,.9);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "rs": [
+       "PerInstanceRandom_3",
+       ""
+      ],
+      "P": [
+       "ScalarParameter_10",
+       ""
+      ]
+     },
+     "adlar": [
+      "uv",
+      "rs",
+      "P"
+     ]
+    },
+    "ScalarParameter_10": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Puruz",
+      "default_value": 0.48
+     },
+     "gir": {}
+    },
+    "Custom_10": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return min(C*G*smoothstep(.1,.6,uv.y),.5);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "uv": [
+       "TextureCoordinate_3",
+       ""
+      ],
+      "C": [
+       "Custom_9",
+       ""
+      ],
+      "G": [
+       "VectorParameter_23",
+       "RGB"
+      ]
+     },
+     "adlar": [
+      "uv",
+      "C",
+      "G"
+     ]
+    },
+    "VectorParameter_23": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Gecirgen",
+      "default_value": [
+       0.75,
+       0.8,
+       0.35,
+       1.0
+      ]
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_9",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_11",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_11",
+     ""
+    ],
+    "SUBSURFACE_COLOR": [
+     "Custom_10",
+     ""
+    ]
+   }
+  },
+  "OtoBoya": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_CLEAR_COAT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": false,
+    "use_material_attributes": true,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": true
+   },
+   "dugum": {
+    "MakeMaterialAttributes_2": {
+     "tip": "MakeMaterialAttributes",
+     "oz": {},
+     "gir": {
+      "BaseColor": [
+       "LinearInterpolate_14",
+       ""
+      ],
+      "Metallic": [
+       "LinearInterpolate_15",
+       ""
+      ],
+      "Roughness": [
+       "LinearInterpolate_16",
+       ""
+      ],
+      "Normal": [
+       "Custom_7",
+       ""
+      ],
+      "ClearCoat": [
+       "LinearInterpolate_17",
+       ""
+      ],
+      "ClearCoatRoughness": [
+       "LinearInterpolate_18",
+       ""
+      ]
+     }
+    },
+    "LinearInterpolate_14": {
+     "tip": "LinearInterpolate",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 1.0,
+      "const_alpha": 0.5
+     },
+     "gir": {
+      "A": [
+       "VectorParameter_6",
+       "RGB"
+      ],
+      "B": [
+       "VectorParameter_7",
+       "RGB"
+      ],
+      "Alpha": [
+       "Custom_6",
+       ""
+      ]
+     }
+    },
+    "VectorParameter_6": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       0.75,
+       0.75,
+       0.735,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_7": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "TozRenk",
+      "default_value": [
+       0.27,
+       0.235,
+       0.19,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "Custom_6": {
+     "tip": "Custom",
+     "oz": {
+      "code": "struct S{float h(float3 p){return frac(sin(dot(p,float3(12.9898,78.233,37.719)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+float3(1,1,1)),f.x),f.y),f.z);}} s;float z=P.z+12; float a=s.n(P*.09)*.5+s.n(P*.33)*.3+s.n(P*1.3)*.2; float k=s.n(P*float3(.4,.4,.025)); float alt=pow(saturate((62-z)/52),1.5);\nreturn saturate((alt*(.25+1.1*a)+.12*k*a+.07*saturate(N.z)*a)*T);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_3",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_3",
+       ""
+      ],
+      "T": [
+       "ScalarParameter_18",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "T"
+     ]
+    },
+    "TruncateLWC_3": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_3",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_3": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "VertexNormalWS_3": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_18": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Toz",
+      "default_value": 0.8
+     },
+     "gir": {}
+    },
+    "LinearInterpolate_15": {
+     "tip": "LinearInterpolate",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.0,
+      "const_alpha": 0.5
+     },
+     "gir": {
+      "A": [
+       "ScalarParameter_21",
+       ""
+      ],
+      "Alpha": [
+       "Custom_6",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_21": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Metal",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "LinearInterpolate_16": {
+     "tip": "LinearInterpolate",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.92,
+      "const_alpha": 0.5
+     },
+     "gir": {
+      "A": [
+       "ScalarParameter_20",
+       ""
+      ],
+      "Alpha": [
+       "Custom_6",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_20": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Puruz",
+      "default_value": 0.38
+     },
+     "gir": {}
+    },
+    "Custom_7": {
+     "tip": "Custom",
+     "oz": {
+      "code": "struct S{float h(float3 p){return frac(sin(dot(p,float3(12.9898,78.233,37.719)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+float3(1,1,1)),f.x),f.y),f.z);}} s;float3 g=float3(s.n(P*.45+7),s.n(P*.45+31),s.n(P*.45+59))-.5+.5*(float3(s.n(P*1.7+3),s.n(P*1.7+17),s.n(P*1.7+41))-.5); return normalize(N+g*2*D);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_3",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_3",
+       ""
+      ],
+      "D": [
+       "ScalarParameter_19",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "D"
+     ]
+    },
+    "ScalarParameter_19": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Dalga",
+      "default_value": 0.005
+     },
+     "gir": {}
+    },
+    "LinearInterpolate_17": {
+     "tip": "LinearInterpolate",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.0,
+      "const_alpha": 0.5
+     },
+     "gir": {
+      "A": [
+       "ScalarParameter_22",
+       ""
+      ],
+      "Alpha": [
+       "Custom_6",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_22": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Kat",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "LinearInterpolate_18": {
+     "tip": "LinearInterpolate",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.6,
+      "const_alpha": 0.5
+     },
+     "gir": {
+      "A": [
+       "ScalarParameter_23",
+       ""
+      ],
+      "Alpha": [
+       "Custom_6",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_23": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatPuruz",
+      "default_value": 0.025
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "MATERIAL_ATTRIBUTES": [
+     "MakeMaterialAttributes_2",
+     ""
+    ]
+   }
+  },
+  "Cam": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_TRANSLUCENT"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_THIN_TRANSLUCENT"
+     ]
+    },
+    "two_sided": true,
+    "tangent_space_normal": false,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_SURFACE_PER_PIXEL_LIGHTING"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "ScalarParameter_2": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Opaklik",
+      "default_value": 0.006
+     },
+     "gir": {}
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Ton",
+      "default_value": [
+       0.93,
+       0.955,
+       0.94,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Specular",
+      "default_value": 0.5
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Puruz",
+      "default_value": 0.004
+     },
+     "gir": {}
+    },
+    "Custom_0": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float3 t=a.x>.6?float3(0,1,0):float3(1,0,0); float h=a.x>.6?P.y:P.x; float2 r=frac(sin(float2(dot(O,float3(12.98,78.23,37.71)),dot(O,float3(39.34,11.13,83.15))))*43758.5453); float2 q=float2(h,P.z)+r*400;\nfloat2 g=float2(sin(q.x*.081+1.7*sin(q.y*.031))+.6*sin(q.x*.163+q.y*.047),sin(q.y*.067+1.4*sin(q.x*.041))+.5*sin(q.y*.139-q.x*.03)); float2 s=(r-.5)*2*E+g*D; return normalize(N+t*s.x+float3(0,0,1)*s.y);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "O": [
+       "TruncateLWC_1",
+       ""
+      ],
+      "D": [
+       "ScalarParameter_0",
+       ""
+      ],
+      "E": [
+       "ScalarParameter_1",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "O",
+      "D",
+      "E"
+     ]
+    },
+    "TruncateLWC_0": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_0",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_0": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "VertexNormalWS_0": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "TruncateLWC_1": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "ObjectPositionWS_0",
+       ""
+      ]
+     }
+    },
+    "ObjectPositionWS_0": {
+     "tip": "ObjectPositionWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Dalga",
+      "default_value": 0.0007
+     },
+     "gir": {}
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Egim",
+      "default_value": 0.005
+     },
+     "gir": {}
+    },
+    "ThinTranslucentMaterialOutput_0": {
+     "tip": "ThinTranslucentMaterialOutput",
+     "oz": {},
+     "gir": {
+      "TransmittanceColor": [
+       "VectorParameter_0",
+       "RGB"
+      ]
+     }
+    }
+   },
+   "cikis": {
+    "OPACITY": [
+     "ScalarParameter_2",
+     ""
+    ],
+    "BASE_COLOR": [
+     "VectorParameter_0",
+     "RGB"
+    ],
+    "SPECULAR": [
+     "ScalarParameter_4",
+     ""
+    ],
+    "ROUGHNESS": [
+     "ScalarParameter_3",
+     ""
+    ],
+    "NORMAL": [
+     "Custom_0",
+     ""
+    ]
+   }
+  },
+  "Duz": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "VectorParameter_1": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Isima",
+      "default_value": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       0.5,
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Metal",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Puruz",
+      "default_value": 0.6
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "EMISSIVE_COLOR": [
+     "VectorParameter_1",
+     "RGB"
+    ],
+    "BASE_COLOR": [
+     "VectorParameter_0",
+     "RGB"
+    ],
+    "METALLIC": [
+     "ScalarParameter_1",
+     ""
+    ],
+    "ROUGHNESS": [
+     "ScalarParameter_0",
+     ""
+    ]
+   }
+  },
+  "Isiyan": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Multiply_0": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 1.0
+     },
+     "gir": {
+      "A": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "B": [
+       "ScalarParameter_0",
+       ""
+      ]
+     }
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       1.0,
+       0.62,
+       0.3,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Guc",
+      "default_value": 150.0
+     },
+     "gir": {}
+    },
+    "Constant3Vector_0": {
+     "tip": "Constant3Vector",
+     "oz": {
+      "constant": [
+       0.8,
+       0.78,
+       0.74,
+       1.0
+      ]
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "EMISSIVE_COLOR": [
+     "Multiply_0",
+     ""
+    ],
+    "BASE_COLOR": [
+     "Constant3Vector_0",
+     ""
+    ]
+   }
+  },
+  "UzakOda": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "ComponentMask_0": {
+     "tip": "ComponentMask",
+     "oz": {
+      "r": true,
+      "g": true,
+      "b": true,
+      "a": false
+     },
+     "gir": {
+      "None": [
+       "Custom_1",
+       ""
+      ]
+     }
+    },
+    "Custom_1": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float v=saturate((WP.z-310*floor(WP.z/310)-90)/145); float u=UV.x; float s=WP.x+WP.y;\nfloat p=(u<Perde*(.5+.5*frac(Tohum*3.7)))||(u>1-Perde*(.5+.5*frac(Tohum*5.3))); float pil=.88+.12*sin(s*.55+sin(s*.13+Tohum)*2);\nfloat2 d=float2((u-.3-.4*frac(Tohum*7.1))*.9,v-.8); float lamba=exp(-dot(d,d)*55)*1.6; float oda=.16+.5*v*v+lamba; if(v<.12+.2*frac(Tohum*2.3+floor(u*5)*.37))oda*=.3;\nfloat i=p?.62*pil*(.7+.3*v):oda;\nreturn float4(Renk*Guc*i,p?pil*.34:.03);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT4"
+       ]
+      }
+     },
+     "gir": {
+      "WP": [
+       "WorldPosition_1",
+       "XYZ"
+      ],
+      "UV": [
+       "TextureCoordinate_1",
+       ""
+      ],
+      "Renk": [
+       "VectorParameter_1",
+       "RGB"
+      ],
+      "Guc": [
+       "ScalarParameter_3",
+       ""
+      ],
+      "Perde": [
+       "ScalarParameter_4",
+       ""
+      ],
+      "Tohum": [
+       "ScalarParameter_5",
+       ""
+      ]
+     },
+     "adlar": [
+      "WP",
+      "UV",
+      "Renk",
+      "Guc",
+      "Perde",
+      "Tohum"
+     ]
+    },
+    "WorldPosition_1": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "TextureCoordinate_1": {
+     "tip": "TextureCoordinate",
+     "oz": {
+      "coordinate_index": 0,
+      "u_tiling": 1.0,
+      "v_tiling": 1.0
+     },
+     "gir": {}
+    },
+    "VectorParameter_1": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       1.0,
+       0.68,
+       0.38,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Guc",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Perde",
+      "default_value": 0.35
+     },
+     "gir": {}
+    },
+    "ScalarParameter_5": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Tohum",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ComponentMask_1": {
+     "tip": "ComponentMask",
+     "oz": {
+      "r": false,
+      "g": false,
+      "b": false,
+      "a": true
+     },
+     "gir": {
+      "None": [
+       "Custom_1",
+       ""
+      ]
+     }
+    },
+    "Constant_0": {
+     "tip": "Constant",
+     "oz": {
+      "r": 0.05
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "EMISSIVE_COLOR": [
+     "ComponentMask_0",
+     ""
+    ],
+    "BASE_COLOR": [
+     "ComponentMask_1",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Constant_0",
+     ""
+    ]
+   }
+  },
+  "Kumas": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_MASKED"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_TWO_SIDED_FOLIAGE"
+     ]
+    },
+    "two_sided": true,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_3": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float k=max(1-smoothstep(.030,.032,Q.y),smoothstep(.975,.977,Q.y));uint3 u=uint3(int3(floor(P/.11))+(1<<20)); u=u*1664525u+1013904223u; u.x+=u.y*u.z; u.y+=u.z*u.x; u.z+=u.x*u.y; u^=u>>16u; u.x+=u.y*u.z; return step(A*(1-.62*k),float(u.x>>8)/16777216.);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_1",
+       ""
+      ],
+      "Q": [
+       "TextureCoordinate_1",
+       ""
+      ],
+      "A": [
+       "ScalarParameter_3",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "Q",
+      "A"
+     ]
+    },
+    "TruncateLWC_1": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_1",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_1": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "TextureCoordinate_1": {
+     "tip": "TextureCoordinate",
+     "oz": {
+      "coordinate_index": 0,
+      "u_tiling": 1.0,
+      "v_tiling": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Aciklik",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "Custom_4": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float k=max(1-smoothstep(.030,.032,Q.y),smoothstep(.975,.977,Q.y));float u=Q.x*10; float a=frac(sin(floor(u/.35)*12.9898)*43758.5453),b=frac(sin((floor(u/.35)+1)*12.9898)*43758.5453); float s=lerp(a,b,smoothstep(0,1,frac(u/.35))); float a2=frac(sin(floor(u/1.9)*78.233)*43758.5453),b2=frac(sin((floor(u/1.9)+1)*78.233)*43758.5453); s=s*.6+lerp(a2,b2,smoothstep(0,1,frac(u/1.9)))*.4;return C*lerp(1-I,1+I,s);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "Q": [
+       "TextureCoordinate_1",
+       ""
+      ],
+      "C": [
+       "VectorParameter_2",
+       "RGB"
+      ],
+      "I": [
+       "ScalarParameter_4",
+       ""
+      ]
+     },
+     "adlar": [
+      "Q",
+      "C",
+      "I"
+     ]
+    },
+    "VectorParameter_2": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       0.6,
+       0.58,
+       0.54,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Iplik",
+      "default_value": 0.1
+     },
+     "gir": {}
+    },
+    "Constant_3": {
+     "tip": "Constant",
+     "oz": {
+      "r": 0.2
+     },
+     "gir": {}
+    },
+    "Constant_2": {
+     "tip": "Constant",
+     "oz": {
+      "r": 0.88
+     },
+     "gir": {}
+    },
+    "Custom_5": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float k=max(1-smoothstep(.030,.032,Q.y),smoothstep(.975,.977,Q.y));float u=Q.x*10; float a=frac(sin(floor(u/.35)*12.9898)*43758.5453),b=frac(sin((floor(u/.35)+1)*12.9898)*43758.5453); float s=lerp(a,b,smoothstep(0,1,frac(u/.35))); float a2=frac(sin(floor(u/1.9)*78.233)*43758.5453),b2=frac(sin((floor(u/1.9)+1)*78.233)*43758.5453); s=s*.6+lerp(a2,b2,smoothstep(0,1,frac(u/1.9)))*.4;return C*lerp(1-I*2.2,1+I*2.2,s)*(1-.45*k);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "Q": [
+       "TextureCoordinate_1",
+       ""
+      ],
+      "C": [
+       "VectorParameter_3",
+       "RGB"
+      ],
+      "I": [
+       "ScalarParameter_5",
+       ""
+      ]
+     },
+     "adlar": [
+      "Q",
+      "C",
+      "I"
+     ]
+    },
+    "VectorParameter_3": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Gecen",
+      "default_value": [
+       0.2,
+       0.18,
+       0.15,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_5": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Iplik2",
+      "default_value": 0.1
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "OPACITY_MASK": [
+     "Custom_3",
+     ""
+    ],
+    "BASE_COLOR": [
+     "Custom_4",
+     ""
+    ],
+    "SPECULAR": [
+     "Constant_3",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Constant_2",
+     ""
+    ],
+    "SUBSURFACE_COLOR": [
+     "Custom_5",
+     ""
+    ]
+   }
+  },
+  "Dograma": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_1": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return lerp(R*lerp(.94,1.06,n1),float3(.24,.215,.18),t);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "R": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "n1": [
+       "Noise_0",
+       ""
+      ],
+      "t": [
+       "Custom_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "R",
+      "n1",
+      "t"
+     ]
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       0.04,
+       0.047,
+       0.053,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "Noise_0": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 1.0,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 3,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "Multiply_0",
+       ""
+      ]
+     }
+    },
+    "Multiply_0": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.045
+     },
+     "gir": {
+      "A": [
+       "TruncateLWC_0",
+       ""
+      ]
+     }
+    },
+    "TruncateLWC_0": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_0",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_0": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "Custom_0": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return saturate(saturate(N.z)*.8+.10*smoothstep(.45,.8,n1))*T;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "n1": [
+       "Noise_0",
+       ""
+      ],
+      "T": [
+       "ScalarParameter_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "N",
+      "n1",
+      "T"
+     ]
+    },
+    "VertexNormalWS_0": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Toz",
+      "default_value": 0.35
+     },
+     "gir": {}
+    },
+    "ScalarParameter_2": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Ozgul",
+      "default_value": 0.5
+     },
+     "gir": {}
+    },
+    "Custom_2": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return clamp(P+(n2-.5)*.07+(n1-.5)*.10+t*.5,.1,.95);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "ScalarParameter_1",
+       ""
+      ],
+      "n1": [
+       "Noise_0",
+       ""
+      ],
+      "n2": [
+       "Noise_1",
+       ""
+      ],
+      "t": [
+       "Custom_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "n1",
+      "n2",
+      "t"
+     ]
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Puruz",
+      "default_value": 0.4
+     },
+     "gir": {}
+    },
+    "Noise_1": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 1.0,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 2,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "Multiply_1",
+       ""
+      ]
+     }
+    },
+    "Multiply_1": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 0.6
+     },
+     "gir": {
+      "A": [
+       "TruncateLWC_0",
+       ""
+      ]
+     }
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_1",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_2",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_2",
+     ""
+    ]
+   }
+  },
+  "Kaplama": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": false,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_4": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 o=C*Tn*lerp(1,A.x,AOg)*K.z; o=lerp(o,o*float3(.46,.40,.33),saturate(K.x)); return lerp(o,o*float3(.45,.43,.40),saturate(K.y));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "C": [
+       "Custom_7",
+       ""
+      ],
+      "Tn": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "A": [
+       "TextureSampleParameter2D_3",
+       "RGB"
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ],
+      "AOg": [
+       "ScalarParameter_6",
+       ""
+      ]
+     },
+     "adlar": [
+      "C",
+      "Tn",
+      "A",
+      "K",
+      "AOg"
+     ]
+    },
+    "Custom_7": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float2 f=frac(U),c=floor(U); float3 o=max(Cm+(C-Cm)*Kn,Cm*.12); float id=.5,d=1;\nif(De>.5&&De<1.5){ float XX[7]={.029,.214,.400,.589,.749,.897,1.029}; float YY[4]={0,.334,.649,1}; float x=f.x,cx=c.x; if(x<.029){x+=1;cx-=1;} int i=0,j=0;\n for(int k=0;k<6;k++) if(x>=XX[k]) i=k; for(int q=0;q<3;q++) if(f.y>=YY[q]) j=q; d=min(min(x-XX[i],XX[i+1]-x),min(f.y-YY[j],YY[j+1]-f.y)); id=frac(sin(dot(float2(cx*6+i,c.y*3+j),float2(12.9898,78.233)))*43758.5453); }\nif(De>1.5){ float r=floor(f.y*6); float x=U.x*3-(fmod(r,2)>.5?.5:0); float a=frac(x),b=frac(f.y*6); d=min(min(a,1-a)/3,min(b,1-b)/6); id=frac(sin(dot(float2(floor(x),c.y*6+r),float2(12.9898,78.233)))*43758.5453); }\no*=1+(id-.5)*2*Pl; o*=lerp(float3(1,1,1),lerp(float3(1.03,1,.94),float3(.97,1,1.05),frac(id*7.31)),saturate(Pl*6)); return o*lerp(1-Dz,1,smoothstep(Dw*.5,Dw*.5+.0009,d));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "U": [
+       "Custom_0",
+       ""
+      ],
+      "C": [
+       "TextureSampleParameter2D_0",
+       "RGB"
+      ],
+      "Cm": [
+       "TextureSampleParameter2D_6",
+       "RGB"
+      ],
+      "Kn": [
+       "ScalarParameter_11",
+       ""
+      ],
+      "Pl": [
+       "ScalarParameter_12",
+       ""
+      ],
+      "De": [
+       "ScalarParameter_13",
+       ""
+      ],
+      "Dz": [
+       "ScalarParameter_14",
+       ""
+      ],
+      "Dw": [
+       "ScalarParameter_15",
+       ""
+      ]
+     },
+     "adlar": [
+      "U",
+      "C",
+      "Cm",
+      "Kn",
+      "Pl",
+      "De",
+      "Dz",
+      "Dw"
+     ]
+    },
+    "Custom_0": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/T;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "T": [
+       "ScalarParameter_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "T"
+     ]
+    },
+    "TruncateLWC_0": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_0",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_0": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "VertexNormalWS_0": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TileCm",
+      "default_value": 250.0
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_0": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TextureSampleParameter2D_6": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_11": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Kontrast",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_12": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PlakaTon",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_13": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Desen",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_14": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzKoyu",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_15": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzEn",
+      "default_value": 0.003
+     },
+     "gir": {}
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Tint",
+      "default_value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_3": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAO",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "Custom_3": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float dik=1-step(.6,a.z); float h=a.x>.6?P.y:P.x; float g=dot(L1,float3(.3,.6,.1))/.42;\nfloat taban=dik*saturate(1-P.z/75.)*saturate(.35+g*.6); float n=smoothstep(.35,.75,frac(L2.x*3.1));\nfloat ust=saturate(1-(Ust-P.z)/260.)*step(P.z,Ust); float q=Kat-fmod(P.z-Kot+Kat*10,Kat); float w=abs(frac((h+Faz)/Bay)-.5)*Bay;\nfloat alt=saturate(1-q/130.)*step(P.z,AkU)*step(AkA,P.z)*smoothstep(En*.5+10,En*.5-2,w)*(.35+.65*smoothstep(En*.5-26,En*.5-4,w));\nreturn float3(taban*KirT, dik*saturate(ust+alt)*n*Ak, lerp(1,clamp(g,.6,1.25),Mk));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "L1": [
+       "TextureSampleParameter2D_4",
+       "RGB"
+      ],
+      "L2": [
+       "TextureSampleParameter2D_5",
+       "RGB"
+      ],
+      "Bay": [
+       "ScalarParameter_1",
+       ""
+      ],
+      "En": [
+       "ScalarParameter_2",
+       ""
+      ],
+      "KirT": [
+       "ScalarParameter_3",
+       ""
+      ],
+      "Ak": [
+       "ScalarParameter_4",
+       ""
+      ],
+      "Mk": [
+       "ScalarParameter_5",
+       ""
+      ],
+      "Ust": [
+       "ScalarParameter_UstKot",
+       ""
+      ],
+      "Kat": [
+       "ScalarParameter_KatYuk",
+       ""
+      ],
+      "Kot": [
+       "ScalarParameter_KatFaz",
+       ""
+      ],
+      "Faz": [
+       "ScalarParameter_PencereFaz",
+       ""
+      ],
+      "AkU": [
+       "ScalarParameter_AkintiUst",
+       ""
+      ],
+      "AkA": [
+       "ScalarParameter_AkintiAlt",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "L1",
+      "L2",
+      "Bay",
+      "En",
+      "KirT",
+      "Ak",
+      "Mk",
+      "Ust",
+      "Kat",
+      "Kot",
+      "Faz",
+      "AkU",
+      "AkA"
+     ]
+    },
+    "TextureSampleParameter2D_4": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexLeke",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_1",
+       ""
+      ]
+     }
+    },
+    "Custom_1": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/530.+.37;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "TextureSampleParameter2D_5": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAkinti",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_2",
+       ""
+      ]
+     }
+    },
+    "Custom_2": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return a.z>.6?float2(0,0):float2(u.x/95.,u.y/1400.);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereAra",
+      "default_value": 300.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_2": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereEn",
+      "default_value": 165.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TabanKir",
+      "default_value": 0.5
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Akinti",
+      "default_value": 0.35
+     },
+     "gir": {}
+    },
+    "ScalarParameter_5": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Makro",
+      "default_value": 0.3
+     },
+     "gir": {}
+    },
+    "ScalarParameter_6": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AOguc",
+      "default_value": 0.7
+     },
+     "gir": {}
+    },
+    "ScalarParameter_10": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Specular",
+      "default_value": 0.45
+     },
+     "gir": {}
+    },
+    "Custom_5": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return clamp(R.x*M+.12*K.x+.08*K.y,.04,1);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "R": [
+       "TextureSampleParameter2D_2",
+       "RGB"
+      ],
+      "M": [
+       "ScalarParameter_7",
+       ""
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ]
+     },
+     "adlar": [
+      "R",
+      "M",
+      "K"
+     ]
+    },
+    "TextureSampleParameter2D_2": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexR",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_7": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "RoughMul",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "Custom_6": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float3 t=float3(1,0,0),b=float3(0,1,0); if(a.x>.6){t=float3(0,1,0);b=float3(0,0,-1);} else if(a.y>.6){b=float3(0,0,-1);}\nfloat3 o=N; if(Ph>0){ float3 s=sign(P-O),d=B-abs(P-O); o+=s*saturate(1-d/Ph)*(1-step(.6,a)); } return normalize(normalize(o)*Tx.z+(t*Tx.x+b*Tx.y)*G);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "Tx": [
+       "TextureSampleParameter2D_1",
+       "RGB"
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "O": [
+       "TruncateLWC_1",
+       ""
+      ],
+      "B": [
+       "ObjectBounds_0",
+       ""
+      ],
+      "G": [
+       "ScalarParameter_8",
+       ""
+      ],
+      "Ph": [
+       "ScalarParameter_9",
+       ""
+      ]
+     },
+     "adlar": [
+      "Tx",
+      "N",
+      "P",
+      "O",
+      "B",
+      "G",
+      "Ph"
+     ]
+    },
+    "TextureSampleParameter2D_1": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexN",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Normal"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_NORMAL"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TruncateLWC_1": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "ObjectPositionWS_0",
+       ""
+      ]
+     }
+    },
+    "ObjectPositionWS_0": {
+     "tip": "ObjectPositionWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ObjectBounds_0": {
+     "tip": "ObjectBounds",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_8": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "NormalStr",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_9": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Pah",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_UstKot": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "UstKot",
+      "default_value": 1040.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatYuk": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatYuk",
+      "default_value": 320.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatFaz": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatFaz",
+      "default_value": 35.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_PencereFaz": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereFaz",
+      "default_value": 600.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_AkintiUst": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AkintiUst",
+      "default_value": 676.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_AkintiAlt": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AkintiAlt",
+      "default_value": 120.0
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_4",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_10",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_5",
+     ""
+    ],
+    "NORMAL": [
+     "Custom_6",
+     ""
+    ]
+   }
+  },
+  "Plak": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": false,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_4": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 o=C*Tn*lerp(1,A.x,AOg)*K.z; o=lerp(o,o*float3(.46,.40,.33),saturate(K.x)); return lerp(o,o*float3(.45,.43,.40),saturate(K.y));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "C": [
+       "Custom_7",
+       ""
+      ],
+      "Tn": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "A": [
+       "TextureSampleParameter2D_3",
+       "RGB"
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ],
+      "AOg": [
+       "ScalarParameter_6",
+       ""
+      ]
+     },
+     "adlar": [
+      "C",
+      "Tn",
+      "A",
+      "K",
+      "AOg"
+     ]
+    },
+    "Custom_7": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float2 f=frac(U),c=floor(U); float3 o=max(Cm+(C-Cm)*Kn,Cm*.12); float d=1; float id=frac(sin(dot(c,float2(12.9898,78.233)))*43758.5453);\nif(De>.5&&De<1.5){ float XX[7]={.029,.214,.400,.589,.749,.897,1.029}; float YY[4]={0,.334,.649,1}; float x=f.x,cx=c.x; if(x<.029){x+=1;cx-=1;} int i=0,j=0;\n for(int k=0;k<6;k++) if(x>=XX[k]) i=k; for(int q=0;q<3;q++) if(f.y>=YY[q]) j=q; d=min(min(x-XX[i],XX[i+1]-x),min(f.y-YY[j],YY[j+1]-f.y)); id=frac(sin(dot(float2(cx*6+i,c.y*3+j),float2(12.9898,78.233)))*43758.5453); }\nif(De>1.5){ float r=floor(f.y*6); float x=U.x*3-(fmod(r,2)>.5?.5:0); float a=frac(x),b=frac(f.y*6); d=min(min(a,1-a)/3,min(b,1-b)/6); id=frac(sin(dot(float2(floor(x),c.y*6+r),float2(12.9898,78.233)))*43758.5453); }\no*=1+(id-.5)*2*Pl; o*=lerp(float3(1,1,1),lerp(float3(1.03,1,.94),float3(.97,1,1.05),frac(id*7.31)),saturate(Pl*6)); return o*lerp(1-Dz,1,smoothstep(Dw*.5,Dw*.5+.0009,d));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "U": [
+       "Custom_0",
+       ""
+      ],
+      "C": [
+       "TextureSampleParameter2D_0",
+       "RGB"
+      ],
+      "Cm": [
+       "TextureSampleParameter2D_6",
+       "RGB"
+      ],
+      "Kn": [
+       "ScalarParameter_11",
+       ""
+      ],
+      "Pl": [
+       "ScalarParameter_12",
+       ""
+      ],
+      "De": [
+       "ScalarParameter_13",
+       ""
+      ],
+      "Dz": [
+       "ScalarParameter_14",
+       ""
+      ],
+      "Dw": [
+       "ScalarParameter_15",
+       ""
+      ]
+     },
+     "adlar": [
+      "U",
+      "C",
+      "Cm",
+      "Kn",
+      "Pl",
+      "De",
+      "Dz",
+      "Dw"
+     ]
+    },
+    "Custom_0": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return Q;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "T": [
+       "ScalarParameter_0",
+       ""
+      ],
+      "Q": [
+       "TextureCoordinate_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "T",
+      "Q"
+     ]
+    },
+    "TruncateLWC_0": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_0",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_0": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "VertexNormalWS_0": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TileCm",
+      "default_value": 250.0
+     },
+     "gir": {}
+    },
+    "TextureCoordinate_0": {
+     "tip": "TextureCoordinate",
+     "oz": {
+      "coordinate_index": 0,
+      "u_tiling": 1.0,
+      "v_tiling": 1.0
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_0": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TextureSampleParameter2D_6": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_11": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Kontrast",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_12": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PlakaTon",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_13": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Desen",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_14": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzKoyu",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_15": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzEn",
+      "default_value": 0.003
+     },
+     "gir": {}
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Tint",
+      "default_value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_3": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAO",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "Custom_3": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float dik=1-step(.6,a.z); float h=a.x>.6?P.y:P.x; float g=dot(L1,float3(.3,.6,.1))/.42;\nfloat taban=dik*saturate(1-P.z/75.)*saturate(.35+g*.6); float n=smoothstep(.35,.75,frac(L2.x*3.1));\nfloat ust=saturate(1-(Ust-P.z)/260.)*step(P.z,Ust); float q=Kat-fmod(P.z-Kot+Kat*10,Kat); float w=abs(frac((h+Faz)/Bay)-.5)*Bay;\nfloat alt=saturate(1-q/130.)*step(P.z,AkU)*step(AkA,P.z)*smoothstep(En*.5+10,En*.5-2,w)*(.35+.65*smoothstep(En*.5-26,En*.5-4,w));\nreturn float3(taban*KirT, dik*saturate(ust+alt)*n*Ak, lerp(1,clamp(g,.6,1.25),Mk));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "L1": [
+       "TextureSampleParameter2D_4",
+       "RGB"
+      ],
+      "L2": [
+       "TextureSampleParameter2D_5",
+       "RGB"
+      ],
+      "Bay": [
+       "ScalarParameter_1",
+       ""
+      ],
+      "En": [
+       "ScalarParameter_2",
+       ""
+      ],
+      "KirT": [
+       "ScalarParameter_3",
+       ""
+      ],
+      "Ak": [
+       "ScalarParameter_4",
+       ""
+      ],
+      "Mk": [
+       "ScalarParameter_5",
+       ""
+      ],
+      "Ust": [
+       "ScalarParameter_UstKot",
+       ""
+      ],
+      "Kat": [
+       "ScalarParameter_KatYuk",
+       ""
+      ],
+      "Kot": [
+       "ScalarParameter_KatFaz",
+       ""
+      ],
+      "Faz": [
+       "ScalarParameter_PencereFaz",
+       ""
+      ],
+      "AkU": [
+       "ScalarParameter_AkintiUst",
+       ""
+      ],
+      "AkA": [
+       "ScalarParameter_AkintiAlt",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "L1",
+      "L2",
+      "Bay",
+      "En",
+      "KirT",
+      "Ak",
+      "Mk",
+      "Ust",
+      "Kat",
+      "Kot",
+      "Faz",
+      "AkU",
+      "AkA"
+     ]
+    },
+    "TextureSampleParameter2D_4": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexLeke",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_1",
+       ""
+      ]
+     }
+    },
+    "Custom_1": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/530.+.37;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "TextureSampleParameter2D_5": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAkinti",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_2",
+       ""
+      ]
+     }
+    },
+    "Custom_2": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return a.z>.6?float2(0,0):float2(u.x/95.,u.y/1400.);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereAra",
+      "default_value": 300.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_2": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereEn",
+      "default_value": 165.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TabanKir",
+      "default_value": 0.5
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Akinti",
+      "default_value": 0.35
+     },
+     "gir": {}
+    },
+    "ScalarParameter_5": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Makro",
+      "default_value": 0.3
+     },
+     "gir": {}
+    },
+    "ScalarParameter_6": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AOguc",
+      "default_value": 0.7
+     },
+     "gir": {}
+    },
+    "ScalarParameter_10": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Specular",
+      "default_value": 0.45
+     },
+     "gir": {}
+    },
+    "Custom_5": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return clamp(R.x*M+.12*K.x+.08*K.y,.04,1);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "R": [
+       "TextureSampleParameter2D_2",
+       "RGB"
+      ],
+      "M": [
+       "ScalarParameter_7",
+       ""
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ]
+     },
+     "adlar": [
+      "R",
+      "M",
+      "K"
+     ]
+    },
+    "TextureSampleParameter2D_2": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexR",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_7": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "RoughMul",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "Custom_6": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float3 t=float3(1,0,0),b=float3(0,1,0); if(a.x>.6){t=float3(0,1,0);b=float3(0,0,-1);} else if(a.y>.6){b=float3(0,0,-1);}\nfloat3 o=N; if(Ph>0){ float3 s=sign(P-O),d=B-abs(P-O); o+=s*saturate(1-d/Ph)*(1-step(.6,a)); } return normalize(normalize(o)*Tx.z+(t*Tx.x+b*Tx.y)*G);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "Tx": [
+       "TextureSampleParameter2D_1",
+       "RGB"
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "O": [
+       "TruncateLWC_1",
+       ""
+      ],
+      "B": [
+       "ObjectBounds_0",
+       ""
+      ],
+      "G": [
+       "ScalarParameter_8",
+       ""
+      ],
+      "Ph": [
+       "ScalarParameter_9",
+       ""
+      ]
+     },
+     "adlar": [
+      "Tx",
+      "N",
+      "P",
+      "O",
+      "B",
+      "G",
+      "Ph"
+     ]
+    },
+    "TextureSampleParameter2D_1": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexN",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Normal"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_NORMAL"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TruncateLWC_1": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "ObjectPositionWS_0",
+       ""
+      ]
+     }
+    },
+    "ObjectPositionWS_0": {
+     "tip": "ObjectPositionWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ObjectBounds_0": {
+     "tip": "ObjectBounds",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_8": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "NormalStr",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_9": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Pah",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_UstKot": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "UstKot",
+      "default_value": 1040.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatYuk": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatYuk",
+      "default_value": 320.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatFaz": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatFaz",
+      "default_value": 35.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_PencereFaz": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereFaz",
+      "default_value": 600.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_AkintiUst": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AkintiUst",
+      "default_value": 676.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_AkintiAlt": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AkintiAlt",
+      "default_value": 120.0
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_4",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_10",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_5",
+     ""
+    ],
+    "NORMAL": [
+     "Custom_6",
+     ""
+    ]
+   }
+  },
+  "Cephe": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": false,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_4": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 o=C*Tn*lerp(1,A.x,AOg)*K.z; o=lerp(o,o*float3(.46,.40,.33),saturate(K.x)); return lerp(o,o*float3(.45,.43,.40),saturate(K.y));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "C": [
+       "Custom_7",
+       ""
+      ],
+      "Tn": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "A": [
+       "TextureSampleParameter2D_3",
+       "RGB"
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ],
+      "AOg": [
+       "ScalarParameter_6",
+       ""
+      ]
+     },
+     "adlar": [
+      "C",
+      "Tn",
+      "A",
+      "K",
+      "AOg"
+     ]
+    },
+    "Custom_7": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float2 f=frac(U),c=floor(U); float3 o=max(Cm+(C-Cm)*Kn,Cm*.12); float id=.5,d=1;\nif(De>.5&&De<1.5){ float XX[7]={.029,.214,.400,.589,.749,.897,1.029}; float YY[4]={0,.334,.649,1}; float x=f.x,cx=c.x; if(x<.029){x+=1;cx-=1;} int i=0,j=0;\n for(int k=0;k<6;k++) if(x>=XX[k]) i=k; for(int q=0;q<3;q++) if(f.y>=YY[q]) j=q; d=min(min(x-XX[i],XX[i+1]-x),min(f.y-YY[j],YY[j+1]-f.y)); id=frac(sin(dot(float2(cx*6+i,c.y*3+j),float2(12.9898,78.233)))*43758.5453); }\nif(De>1.5){ float r=floor(f.y*6); float x=U.x*3-(fmod(r,2)>.5?.5:0); float a=frac(x),b=frac(f.y*6); d=min(min(a,1-a)/3,min(b,1-b)/6); id=frac(sin(dot(float2(floor(x),c.y*6+r),float2(12.9898,78.233)))*43758.5453); }\no*=1+(id-.5)*2*Pl; o*=lerp(float3(1,1,1),lerp(float3(1.03,1,.94),float3(.97,1,1.05),frac(id*7.31)),saturate(Pl*6)); return o*lerp(1-Dz,1,smoothstep(Dw*.5,Dw*.5+.0009,d));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "U": [
+       "Custom_0",
+       ""
+      ],
+      "C": [
+       "TextureSampleParameter2D_0",
+       "RGB"
+      ],
+      "Cm": [
+       "TextureSampleParameter2D_6",
+       "RGB"
+      ],
+      "Kn": [
+       "ScalarParameter_11",
+       ""
+      ],
+      "Pl": [
+       "ScalarParameter_12",
+       ""
+      ],
+      "De": [
+       "ScalarParameter_13",
+       ""
+      ],
+      "Dz": [
+       "ScalarParameter_14",
+       ""
+      ],
+      "Dw": [
+       "ScalarParameter_15",
+       ""
+      ]
+     },
+     "adlar": [
+      "U",
+      "C",
+      "Cm",
+      "Kn",
+      "Pl",
+      "De",
+      "Dz",
+      "Dw"
+     ]
+    },
+    "Custom_0": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/T;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "T": [
+       "ScalarParameter_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "T"
+     ]
+    },
+    "TruncateLWC_0": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_0",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_0": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "VertexNormalWS_0": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TileCm",
+      "default_value": 250.0
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_0": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TextureSampleParameter2D_6": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_11": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Kontrast",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_12": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PlakaTon",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_13": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Desen",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_14": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzKoyu",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_15": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzEn",
+      "default_value": 0.003
+     },
+     "gir": {}
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Tint",
+      "default_value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_3": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAO",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "Custom_3": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float dik=1-step(.6,a.z); bool x=a.x>.6; float h=x?P.y-FazX:P.x-FazY; float b=x?Bay:BayY; float g=dot(L1,float3(.3,.6,.1))/.42;\nfloat n=smoothstep(.3,.75,frac(L2.x*3.1)); float w=abs(frac(h/b+.5)-.5)*b; float d=Dn+Kat*ceil((P.z-Dn)/Kat)-P.z; float e=Kat*ceil((P.z+9)/Kat)-9-P.z;\nfloat alt=saturate(1-d/120.)*smoothstep(En*.5+12,En*.5,w)*(.25+.75*smoothstep(En*.5-22,En*.5-3,w)); float ust=saturate(1-(Ust-P.z)/170.)*step(P.z,Ust); float is=.45*saturate(1-e/40.);\nfloat taban=dik*saturate(1-P.z/95.)*saturate(.35+g*.6); float kat=1+.045*sin(floor(P.z/Kat)*2.3+h*.004);\nreturn float3(taban*KirT,dik*saturate(ust*.8+alt+is)*n*Ak,lerp(1,clamp(g,.55,1.3),Mk)*kat);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "L1": [
+       "TextureSampleParameter2D_4",
+       "RGB"
+      ],
+      "L2": [
+       "TextureSampleParameter2D_5",
+       "RGB"
+      ],
+      "Bay": [
+       "ScalarParameter_1",
+       ""
+      ],
+      "En": [
+       "ScalarParameter_2",
+       ""
+      ],
+      "KirT": [
+       "ScalarParameter_3",
+       ""
+      ],
+      "Ak": [
+       "ScalarParameter_4",
+       ""
+      ],
+      "Mk": [
+       "ScalarParameter_5",
+       ""
+      ],
+      "FazX": [
+       "ScalarParameter_16",
+       ""
+      ],
+      "FazY": [
+       "ScalarParameter_17",
+       ""
+      ],
+      "BayY": [
+       "ScalarParameter_18",
+       ""
+      ],
+      "Ust": [
+       "ScalarParameter_19",
+       ""
+      ],
+      "Kat": [
+       "ScalarParameter_KatYuk",
+       ""
+      ],
+      "Dn": [
+       "ScalarParameter_DenizlikKot",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "L1",
+      "L2",
+      "Bay",
+      "En",
+      "KirT",
+      "Ak",
+      "Mk",
+      "FazX",
+      "FazY",
+      "BayY",
+      "Ust",
+      "Kat",
+      "Dn"
+     ]
+    },
+    "TextureSampleParameter2D_4": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexLeke",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_1",
+       ""
+      ]
+     }
+    },
+    "Custom_1": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/530.+.37;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "TextureSampleParameter2D_5": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAkinti",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_2",
+       ""
+      ]
+     }
+    },
+    "Custom_2": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return a.z>.6?float2(0,0):float2(u.x/95.,u.y/1400.);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereAra",
+      "default_value": 300.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_2": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereEn",
+      "default_value": 165.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TabanKir",
+      "default_value": 0.5
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Akinti",
+      "default_value": 0.35
+     },
+     "gir": {}
+    },
+    "ScalarParameter_5": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Makro",
+      "default_value": 0.3
+     },
+     "gir": {}
+    },
+    "ScalarParameter_16": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "FazX",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_17": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "FazY",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_18": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "BayY",
+      "default_value": 360.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_19": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Ust",
+      "default_value": 990.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_6": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AOguc",
+      "default_value": 0.7
+     },
+     "gir": {}
+    },
+    "ScalarParameter_10": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Specular",
+      "default_value": 0.45
+     },
+     "gir": {}
+    },
+    "Custom_5": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return clamp(R.x*M+.12*K.x+.08*K.y,.04,1);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "R": [
+       "TextureSampleParameter2D_2",
+       "RGB"
+      ],
+      "M": [
+       "ScalarParameter_7",
+       ""
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ]
+     },
+     "adlar": [
+      "R",
+      "M",
+      "K"
+     ]
+    },
+    "TextureSampleParameter2D_2": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexR",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_7": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "RoughMul",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "Custom_6": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float3 t=float3(1,0,0),b=float3(0,1,0); if(a.x>.6){t=float3(0,1,0);b=float3(0,0,-1);} else if(a.y>.6){b=float3(0,0,-1);}\nfloat3 o=N; if(Ph>0){ float3 s=sign(P-O),d=B-abs(P-O); o+=s*saturate(1-d/Ph)*(1-step(.6,a)); } return normalize(normalize(o)*Tx.z+(t*Tx.x+b*Tx.y)*G);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "Tx": [
+       "TextureSampleParameter2D_1",
+       "RGB"
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "O": [
+       "TruncateLWC_1",
+       ""
+      ],
+      "B": [
+       "ObjectBounds_0",
+       ""
+      ],
+      "G": [
+       "ScalarParameter_8",
+       ""
+      ],
+      "Ph": [
+       "ScalarParameter_9",
+       ""
+      ]
+     },
+     "adlar": [
+      "Tx",
+      "N",
+      "P",
+      "O",
+      "B",
+      "G",
+      "Ph"
+     ]
+    },
+    "TextureSampleParameter2D_1": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexN",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Normal"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_NORMAL"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TruncateLWC_1": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "ObjectPositionWS_0",
+       ""
+      ]
+     }
+    },
+    "ObjectPositionWS_0": {
+     "tip": "ObjectPositionWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ObjectBounds_0": {
+     "tip": "ObjectBounds",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_8": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "NormalStr",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_9": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Pah",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatYuk": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatYuk",
+      "default_value": 310.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_DenizlikKot": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DenizlikKot",
+      "default_value": 90.0
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_4",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_10",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_5",
+     ""
+    ],
+    "NORMAL": [
+     "Custom_6",
+     ""
+    ]
+   }
+  },
+  "Oluk": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": false,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Custom_8": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float i=(1-smoothstep(-15.0+n*.6,-13.3+n*1.2,P.z))*smoothstep(.28,.62,n+.12);float c=1-smoothstep(-14.8,-12.6,P.z); return lerp(C,C*float3(.70,.64,.55),c*.55)*lerp(1,.50,i);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "C": [
+       "Custom_4",
+       ""
+      ],
+      "P": [
+       "TruncateLWC_2",
+       ""
+      ],
+      "n": [
+       "Noise_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "C",
+      "P",
+      "n"
+     ]
+    },
+    "Custom_4": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 o=C*Tn*lerp(1,A.x,AOg)*K.z; o=lerp(o,o*float3(.46,.40,.33),saturate(K.x)); return lerp(o,o*float3(.45,.43,.40),saturate(K.y));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "C": [
+       "Custom_7",
+       ""
+      ],
+      "Tn": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "A": [
+       "TextureSampleParameter2D_3",
+       "RGB"
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ],
+      "AOg": [
+       "ScalarParameter_6",
+       ""
+      ]
+     },
+     "adlar": [
+      "C",
+      "Tn",
+      "A",
+      "K",
+      "AOg"
+     ]
+    },
+    "Custom_7": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float2 f=frac(U),c=floor(U); float3 o=max(Cm+(C-Cm)*Kn,Cm*.12); float id=.5,d=1;\nif(De>.5&&De<1.5){ float XX[7]={.029,.214,.400,.589,.749,.897,1.029}; float YY[4]={0,.334,.649,1}; float x=f.x,cx=c.x; if(x<.029){x+=1;cx-=1;} int i=0,j=0;\n for(int k=0;k<6;k++) if(x>=XX[k]) i=k; for(int q=0;q<3;q++) if(f.y>=YY[q]) j=q; d=min(min(x-XX[i],XX[i+1]-x),min(f.y-YY[j],YY[j+1]-f.y)); id=frac(sin(dot(float2(cx*6+i,c.y*3+j),float2(12.9898,78.233)))*43758.5453); }\nif(De>1.5){ float r=floor(f.y*6); float x=U.x*3-(fmod(r,2)>.5?.5:0); float a=frac(x),b=frac(f.y*6); d=min(min(a,1-a)/3,min(b,1-b)/6); id=frac(sin(dot(float2(floor(x),c.y*6+r),float2(12.9898,78.233)))*43758.5453); }\no*=1+(id-.5)*2*Pl; o*=lerp(float3(1,1,1),lerp(float3(1.03,1,.94),float3(.97,1,1.05),frac(id*7.31)),saturate(Pl*6)); return o*lerp(1-Dz,1,smoothstep(Dw*.5,Dw*.5+.0009,d));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "U": [
+       "Custom_0",
+       ""
+      ],
+      "C": [
+       "TextureSampleParameter2D_0",
+       "RGB"
+      ],
+      "Cm": [
+       "TextureSampleParameter2D_6",
+       "RGB"
+      ],
+      "Kn": [
+       "ScalarParameter_11",
+       ""
+      ],
+      "Pl": [
+       "ScalarParameter_12",
+       ""
+      ],
+      "De": [
+       "ScalarParameter_13",
+       ""
+      ],
+      "Dz": [
+       "ScalarParameter_14",
+       ""
+      ],
+      "Dw": [
+       "ScalarParameter_15",
+       ""
+      ]
+     },
+     "adlar": [
+      "U",
+      "C",
+      "Cm",
+      "Kn",
+      "Pl",
+      "De",
+      "Dz",
+      "Dw"
+     ]
+    },
+    "Custom_0": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/T;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "T": [
+       "ScalarParameter_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "T"
+     ]
+    },
+    "TruncateLWC_0": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_0",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_0": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "VertexNormalWS_0": {
+     "tip": "VertexNormalWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TileCm",
+      "default_value": 250.0
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_0": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TextureSampleParameter2D_6": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexC",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_11": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Kontrast",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_12": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PlakaTon",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_13": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Desen",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_14": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzKoyu",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_15": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "DerzEn",
+      "default_value": 0.003
+     },
+     "gir": {}
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Tint",
+      "default_value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "TextureSampleParameter2D_3": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAO",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "Custom_3": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float dik=1-step(.6,a.z); float h=a.x>.6?P.y:P.x; float g=dot(L1,float3(.3,.6,.1))/.42;\nfloat taban=dik*saturate(1-P.z/75.)*saturate(.35+g*.6); float n=smoothstep(.35,.75,frac(L2.x*3.1));\nfloat ust=saturate(1-(Ust-P.z)/260.)*step(P.z,Ust); float q=Kat-fmod(P.z-Kot+Kat*10,Kat); float w=abs(frac((h+Faz)/Bay)-.5)*Bay;\nfloat alt=saturate(1-q/130.)*step(P.z,AkU)*step(AkA,P.z)*smoothstep(En*.5+10,En*.5-2,w)*(.35+.65*smoothstep(En*.5-26,En*.5-4,w));\nreturn float3(taban*KirT, dik*saturate(ust+alt)*n*Ak, lerp(1,clamp(g,.6,1.25),Mk));",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "L1": [
+       "TextureSampleParameter2D_4",
+       "RGB"
+      ],
+      "L2": [
+       "TextureSampleParameter2D_5",
+       "RGB"
+      ],
+      "Bay": [
+       "ScalarParameter_1",
+       ""
+      ],
+      "En": [
+       "ScalarParameter_2",
+       ""
+      ],
+      "KirT": [
+       "ScalarParameter_3",
+       ""
+      ],
+      "Ak": [
+       "ScalarParameter_4",
+       ""
+      ],
+      "Mk": [
+       "ScalarParameter_5",
+       ""
+      ],
+      "Ust": [
+       "ScalarParameter_UstKot",
+       ""
+      ],
+      "Kat": [
+       "ScalarParameter_KatYuk",
+       ""
+      ],
+      "Kot": [
+       "ScalarParameter_KatFaz",
+       ""
+      ],
+      "Faz": [
+       "ScalarParameter_PencereFaz",
+       ""
+      ],
+      "AkU": [
+       "ScalarParameter_AkintiUst",
+       ""
+      ],
+      "AkA": [
+       "ScalarParameter_AkintiAlt",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N",
+      "L1",
+      "L2",
+      "Bay",
+      "En",
+      "KirT",
+      "Ak",
+      "Mk",
+      "Ust",
+      "Kat",
+      "Kot",
+      "Faz",
+      "AkU",
+      "AkA"
+     ]
+    },
+    "TextureSampleParameter2D_4": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexLeke",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_BaseColor"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_COLOR"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_1",
+       ""
+      ]
+     }
+    },
+    "Custom_1": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return u/530.+.37;",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "TextureSampleParameter2D_5": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexAkinti",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Leke11731_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_2",
+       ""
+      ]
+     }
+    },
+    "Custom_2": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float2 u=a.x>.6?float2(P.y,-P.z):(a.y>.6?float2(P.x,-P.z):P.xy); return a.z>.6?float2(0,0):float2(u.x/95.,u.y/1400.);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT2"
+       ]
+      }
+     },
+     "gir": {
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "P",
+      "N"
+     ]
+    },
+    "ScalarParameter_1": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereAra",
+      "default_value": 300.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_2": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereEn",
+      "default_value": 165.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_3": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "TabanKir",
+      "default_value": 0.5
+     },
+     "gir": {}
+    },
+    "ScalarParameter_4": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Akinti",
+      "default_value": 0.35
+     },
+     "gir": {}
+    },
+    "ScalarParameter_5": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Makro",
+      "default_value": 0.3
+     },
+     "gir": {}
+    },
+    "ScalarParameter_6": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AOguc",
+      "default_value": 0.7
+     },
+     "gir": {}
+    },
+    "TruncateLWC_2": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "WorldPosition_1",
+       "XYZ"
+      ]
+     }
+    },
+    "WorldPosition_1": {
+     "tip": "WorldPosition",
+     "oz": {
+      "world_position_shader_offset": {
+       "enum": [
+        "WorldPositionIncludedOffsets",
+        "WPT_DEFAULT"
+       ]
+      }
+     },
+     "gir": {}
+    },
+    "Noise_0": {
+     "tip": "Noise",
+     "oz": {
+      "scale": 0.05,
+      "quality": 1,
+      "noise_function": {
+       "enum": [
+        "NoiseFunction",
+        "NOISEFUNCTION_SIMPLEX_TEX"
+       ]
+      },
+      "turbulence": true,
+      "levels": 3,
+      "output_min": 0.0,
+      "output_max": 1.0,
+      "level_scale": 2.0,
+      "tiling": false,
+      "repeat_size": 512
+     },
+     "gir": {
+      "World Position": [
+       "TruncateLWC_2",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_10": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Specular",
+      "default_value": 0.45
+     },
+     "gir": {}
+    },
+    "Custom_9": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float i=(1-smoothstep(-15.0+n*.6,-13.3+n*1.2,P.z))*smoothstep(.28,.62,n+.12);return lerp(C,.22,i*.85);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "C": [
+       "Custom_5",
+       ""
+      ],
+      "P": [
+       "TruncateLWC_2",
+       ""
+      ],
+      "n": [
+       "Noise_0",
+       ""
+      ]
+     },
+     "adlar": [
+      "C",
+      "P",
+      "n"
+     ]
+    },
+    "Custom_5": {
+     "tip": "Custom",
+     "oz": {
+      "code": "return clamp(R.x*M+.12*K.x+.08*K.y,.04,1);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT1"
+       ]
+      }
+     },
+     "gir": {
+      "R": [
+       "TextureSampleParameter2D_2",
+       "RGB"
+      ],
+      "M": [
+       "ScalarParameter_7",
+       ""
+      ],
+      "K": [
+       "Custom_3",
+       ""
+      ]
+     },
+     "adlar": [
+      "R",
+      "M",
+      "K"
+     ]
+    },
+    "TextureSampleParameter2D_2": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexR",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Roughness"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_MASKS"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "ScalarParameter_7": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "RoughMul",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "Custom_6": {
+     "tip": "Custom",
+     "oz": {
+      "code": "float3 a=abs(N); float3 t=float3(1,0,0),b=float3(0,1,0); if(a.x>.6){t=float3(0,1,0);b=float3(0,0,-1);} else if(a.y>.6){b=float3(0,0,-1);}\nfloat3 o=N; if(Ph>0){ float3 s=sign(P-O),d=B-abs(P-O); o+=s*saturate(1-d/Ph)*(1-step(.6,a)); } return normalize(normalize(o)*Tx.z+(t*Tx.x+b*Tx.y)*G);",
+      "output_type": {
+       "enum": [
+        "CustomMaterialOutputType",
+        "CMOT_FLOAT3"
+       ]
+      }
+     },
+     "gir": {
+      "Tx": [
+       "TextureSampleParameter2D_1",
+       "RGB"
+      ],
+      "N": [
+       "VertexNormalWS_0",
+       ""
+      ],
+      "P": [
+       "TruncateLWC_0",
+       ""
+      ],
+      "O": [
+       "TruncateLWC_1",
+       ""
+      ],
+      "B": [
+       "ObjectBounds_0",
+       ""
+      ],
+      "G": [
+       "ScalarParameter_8",
+       ""
+      ],
+      "Ph": [
+       "ScalarParameter_9",
+       ""
+      ]
+     },
+     "adlar": [
+      "Tx",
+      "N",
+      "P",
+      "O",
+      "B",
+      "G",
+      "Ph"
+     ]
+    },
+    "TextureSampleParameter2D_1": {
+     "tip": "TextureSampleParameter2D",
+     "oz": {
+      "parameter_name": "TexN",
+      "texture": {
+       "varlik": "{DOKU}/T_UR_Traverten11285_Normal"
+      },
+      "sampler_type": {
+       "enum": [
+        "MaterialSamplerType",
+        "SAMPLERTYPE_NORMAL"
+       ]
+      }
+     },
+     "gir": {
+      "UVs": [
+       "Custom_0",
+       ""
+      ]
+     }
+    },
+    "TruncateLWC_1": {
+     "tip": "TruncateLWC",
+     "oz": {},
+     "gir": {
+      "None": [
+       "ObjectPositionWS_0",
+       ""
+      ]
+     }
+    },
+    "ObjectPositionWS_0": {
+     "tip": "ObjectPositionWS",
+     "oz": {},
+     "gir": {}
+    },
+    "ObjectBounds_0": {
+     "tip": "ObjectBounds",
+     "oz": {},
+     "gir": {}
+    },
+    "ScalarParameter_8": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "NormalStr",
+      "default_value": 1.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_9": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Pah",
+      "default_value": 0.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_UstKot": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "UstKot",
+      "default_value": 1040.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatYuk": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatYuk",
+      "default_value": 320.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_KatFaz": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "KatFaz",
+      "default_value": 35.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_PencereFaz": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "PencereFaz",
+      "default_value": 600.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_AkintiUst": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AkintiUst",
+      "default_value": 676.0
+     },
+     "gir": {}
+    },
+    "ScalarParameter_AkintiAlt": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "AkintiAlt",
+      "default_value": 120.0
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "BASE_COLOR": [
+     "Custom_8",
+     ""
+    ],
+    "SPECULAR": [
+     "ScalarParameter_10",
+     ""
+    ],
+    "ROUGHNESS": [
+     "Custom_9",
+     ""
+    ],
+    "NORMAL": [
+     "Custom_6",
+     ""
+    ]
+   }
+  },
+  "Abajur": {
+   "oz": {
+    "blend_mode": {
+     "enum": [
+      "BlendMode",
+      "BLEND_OPAQUE"
+     ]
+    },
+    "shading_model": {
+     "enum": [
+      "MaterialShadingModel",
+      "MSM_DEFAULT_LIT"
+     ]
+    },
+    "two_sided": false,
+    "tangent_space_normal": true,
+    "use_material_attributes": false,
+    "opacity_mask_clip_value": 0.3333,
+    "translucency_lighting_mode": {
+     "enum": [
+      "TranslucencyLightingMode",
+      "TLM_VOLUMETRIC_NON_DIRECTIONAL"
+     ]
+    },
+    "refraction_method": {
+     "enum": [
+      "RefractionMode",
+      "RM_NONE"
+     ]
+    },
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": false
+   },
+   "dugum": {
+    "Multiply_1": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 1.0
+     },
+     "gir": {
+      "A": [
+       "Multiply_0",
+       ""
+      ],
+      "B": [
+       "LinearInterpolate_0",
+       ""
+      ]
+     }
+    },
+    "Multiply_0": {
+     "tip": "Multiply",
+     "oz": {
+      "const_a": 0.0,
+      "const_b": 1.0
+     },
+     "gir": {
+      "A": [
+       "VectorParameter_0",
+       "RGB"
+      ],
+      "B": [
+       "ScalarParameter_0",
+       ""
+      ]
+     }
+    },
+    "VectorParameter_0": {
+     "tip": "VectorParameter",
+     "oz": {
+      "parameter_name": "Renk",
+      "default_value": [
+       1.0,
+       0.62,
+       0.32,
+       1.0
+      ]
+     },
+     "gir": {}
+    },
+    "ScalarParameter_0": {
+     "tip": "ScalarParameter",
+     "oz": {
+      "parameter_name": "Guc",
+      "default_value": 32.0
+     },
+     "gir": {}
+    },
+    "LinearInterpolate_0": {
+     "tip": "LinearInterpolate",
+     "oz": {
+      "const_a": 0.16,
+      "const_b": 1.0,
+      "const_alpha": 0.5
+     },
+     "gir": {
+      "Alpha": [
+       "OneMinus_0",
+       ""
+      ]
+     }
+    },
+    "OneMinus_0": {
+     "tip": "OneMinus",
+     "oz": {},
+     "gir": {
+      "None": [
+       "Fresnel_0",
+       ""
+      ]
+     }
+    },
+    "Fresnel_0": {
+     "tip": "Fresnel",
+     "oz": {
+      "exponent": 1.4,
+      "base_reflect_fraction": 0.0
+     },
+     "gir": {}
+    },
+    "Constant3Vector_0": {
+     "tip": "Constant3Vector",
+     "oz": {
+      "constant": [
+       0.7,
+       0.66,
+       0.6,
+       1.0
+      ]
+     },
+     "gir": {}
+    }
+   },
+   "cikis": {
+    "EMISSIVE_COLOR": [
+     "Multiply_1",
+     ""
+    ],
+    "BASE_COLOR": [
+     "Constant3Vector_0",
+     ""
+    ]
+   }
+  }
+ },
+ "tur": {
+  "OtoAntrasit": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.4,
+    "Dalga": 0.0025,
+    "Metal": 0.7,
+    "KatPuruz": 0.012,
+    "Puruz": 0.19
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.06,
+     0.062,
+     0.066,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoBeyaz": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.9,
+    "Dalga": 0.005,
+    "Metal": 0.0,
+    "KatPuruz": 0.025,
+    "Puruz": 0.4
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.76,
+     0.76,
+     0.745,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoGrafit": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.8,
+    "Dalga": 0.005,
+    "Metal": 0.85,
+    "KatPuruz": 0.025,
+    "Puruz": 0.3
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.07,
+     0.085,
+     0.11,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoGri": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.34,
+    "Dalga": 0.0018,
+    "Metal": 1.0,
+    "KatPuruz": 0.008,
+    "Puruz": 0.165
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.27,
+     0.28,
+     0.29,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoGumus": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.45,
+    "Dalga": 0.0025,
+    "Metal": 0.8,
+    "KatPuruz": 0.012,
+    "Puruz": 0.3
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.5,
+     0.51,
+     0.52,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoJant": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.6,
+    "Dalga": 0.005,
+    "Metal": 0.6,
+    "KatPuruz": 0.025,
+    "Puruz": 0.35
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.09,
+     0.09,
+     0.095,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoKirmizi": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.8,
+    "Dalga": 0.005,
+    "Metal": 0.35,
+    "KatPuruz": 0.025,
+    "Puruz": 0.33
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.23,
+     0.012,
+     0.012,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoLacivert": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.45,
+    "Dalga": 0.0025,
+    "Metal": 0.4,
+    "KatPuruz": 0.012,
+    "Puruz": 0.35
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.012,
+     0.02,
+     0.045,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoLastik": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 0.0,
+    "Toz": 0.7,
+    "Dalga": 0.005,
+    "Metal": 0.0,
+    "KatPuruz": 0.025,
+    "Puruz": 0.78
+   },
+   "v": {
+    "TozRenk": [
+     0.13,
+     0.12,
+     0.108,
+     1.0
+    ],
+    "Renk": [
+     0.03,
+     0.029,
+     0.028,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoPiyano": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.25,
+    "Dalga": 0.002,
+    "Metal": 0.0,
+    "KatPuruz": 0.01,
+    "Puruz": 0.3
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.008,
+     0.008,
+     0.009,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoPlastik": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 0.0,
+    "Toz": 0.6,
+    "Dalga": 0.005,
+    "Metal": 0.0,
+    "KatPuruz": 0.025,
+    "Puruz": 0.58
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.085,
+     0.082,
+     0.079,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoTavan": {
+   "ana": "OtoBoya",
+   "s": {
+    "Kat": 1.0,
+    "Toz": 0.25,
+    "Dalga": 0.002,
+    "Metal": 0.0,
+    "KatPuruz": 0.012,
+    "Puruz": 0.3
+   },
+   "v": {
+    "TozRenk": [
+     0.27,
+     0.235,
+     0.19,
+     1.0
+    ],
+    "Renk": [
+     0.014,
+     0.014,
+     0.015,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Cam": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.006,
+    "Puruz": 0.004,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.955,
+     0.966,
+     0.958,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoCam": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.0,
+    "Puruz": 0.01,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.62,
+     0.66,
+     0.65,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoCamArka": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.012,
+    "Puruz": 0.012,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.8,
+     0.84,
+     0.83,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoCamKoyu": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.006,
+    "Puruz": 0.01,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.36,
+     0.38,
+     0.38,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoCamYan": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.006,
+    "Puruz": 0.01,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.86,
+     0.89,
+     0.88,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoFar": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.006,
+    "Puruz": 0.02,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.92,
+     0.93,
+     0.93,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoStopCam": {
+   "ana": "Cam",
+   "s": {
+    "Dalga": 0.0007,
+    "Egim": 0.005,
+    "Opaklik": 0.22,
+    "Puruz": 0.03,
+    "Specular": 0.5
+   },
+   "v": {
+    "Ton": [
+     0.88,
+     0.075,
+     0.055,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "AsfaltDerz": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.88,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.018,
+     0.018,
+     0.019,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Bitum": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.62,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.022,
+     0.021,
+     0.021,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "BoyaBeyaz": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.2,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.62,
+     0.62,
+     0.61,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Celik": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.32,
+    "Metal": 1.0
+   },
+   "v": {
+    "Renk": [
+     0.55,
+     0.55,
+     0.55,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Cita": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.32,
+    "Metal": 1.0
+   },
+   "v": {
+    "Renk": [
+     0.6,
+     0.61,
+     0.62,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Derz": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.95,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.022,
+     0.021,
+     0.02,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "DokumDemir": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.6,
+    "Metal": 0.6
+   },
+   "v": {
+    "Renk": [
+     0.1,
+     0.095,
+     0.09,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Fitil": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.72,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.018,
+     0.018,
+     0.019,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "GriKart": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 1.0,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.18,
+     0.18,
+     0.18,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Harc": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.95,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.13,
+     0.12,
+     0.105,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "IcDuvarSicak": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.8,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.64,
+     0.575,
+     0.49,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "IcTavanSicak": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.85,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.7,
+     0.675,
+     0.63,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "KGalvaniz": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.35,
+    "Metal": 0.8
+   },
+   "v": {
+    "Renk": [
+     0.42,
+     0.43,
+     0.44,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "KlimaBeyaz": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.45,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.62,
+     0.62,
+     0.6,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "OtoKrom": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.07,
+    "Metal": 1.0
+   },
+   "v": {
+    "Renk": [
+     0.62,
+     0.62,
+     0.63,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Panjur": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.6,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.2,
+     0.21,
+     0.22,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Parke": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.5,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.22,
+     0.13,
+     0.07,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Perde": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.9,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.7,
+     0.67,
+     0.6,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Su": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.035,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.022,
+     0.021,
+     0.018,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "TezgahTas": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.25,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.13,
+     0.125,
+     0.12,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Toprak": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.95,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.045,
+     0.065,
+     0.018,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "YereYaprak_0": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.62,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.26,
+     0.19,
+     0.055,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "YereYaprak_1": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.62,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.15,
+     0.085,
+     0.04,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "YereYaprak_2": {
+   "ana": "Duz",
+   "s": {
+    "Puruz": 0.62,
+    "Metal": 0.0
+   },
+   "v": {
+    "Renk": [
+     0.1,
+     0.13,
+     0.035,
+     1.0
+    ],
+    "Isima": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Dograma": {
+   "ana": "Dograma",
+   "s": {
+    "Toz": 0.35,
+    "Puruz": 0.4,
+    "Ozgul": 0.5
+   },
+   "v": {
+    "Renk": [
+     0.04,
+     0.047,
+     0.053,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Sac": {
+   "ana": "Dograma",
+   "s": {
+    "Toz": 0.5,
+    "Puruz": 0.44,
+    "Ozgul": 0.5
+   },
+   "v": {
+    "Renk": [
+     0.04,
+     0.047,
+     0.053,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Plak": {
+   "ana": "Plak",
+   "s": {
+    "TileCm": 250.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.65,
+    "Akinti": 0.42,
+    "Makro": 0.35,
+    "AOguc": 0.8,
+    "RoughMul": 1.0,
+    "NormalStr": 1.6,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.35,
+    "PlakaTon": 0.085,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     1.08,
+     1.0,
+     0.91,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Traverten11285_BaseColor",
+    "TexN": "{DOKU}/T_UR_Traverten11285_Normal",
+    "TexR": "{DOKU}/T_UR_Traverten11285_Roughness",
+    "TexAO": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Cim": {
+   "ana": "Cim",
+   "s": {
+    "Serit": 0.06,
+    "Damar": 1.0,
+    "Leke": 1.0,
+    "Sari": 0.03,
+    "Puruz": 0.42,
+    "Ozgul": 0.3
+   },
+   "v": {
+    "Dip": [
+     0.12,
+     0.15,
+     0.05,
+     1.0
+    ],
+    "Acik": [
+     0.118,
+     0.168,
+     0.009,
+     1.0
+    ],
+    "Kuru": [
+     0.21,
+     0.175,
+     0.055,
+     1.0
+    ],
+    "Koyu": [
+     0.046,
+     0.087,
+     0.003,
+     1.0
+    ],
+    "MaviYesil": [
+     0.046,
+     0.1,
+     0.007,
+     1.0
+    ],
+    "Uc": [
+     0.17,
+     0.2,
+     0.05,
+     1.0
+    ],
+    "Gecirgen": [
+     1.4,
+     1.35,
+     0.2,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "CimGur": {
+   "ana": "Cim",
+   "s": {
+    "Serit": 0.06,
+    "Damar": 1.0,
+    "Leke": 1.0,
+    "Sari": 0.01,
+    "Puruz": 0.42,
+    "Ozgul": 0.3
+   },
+   "v": {
+    "Dip": [
+     0.12,
+     0.15,
+     0.05,
+     1.0
+    ],
+    "Acik": [
+     0.078,
+     0.13,
+     0.009,
+     1.0
+    ],
+    "Kuru": [
+     0.21,
+     0.175,
+     0.055,
+     1.0
+    ],
+    "Koyu": [
+     0.038,
+     0.076,
+     0.0065,
+     1.0
+    ],
+    "MaviYesil": [
+     0.046,
+     0.1,
+     0.007,
+     1.0
+    ],
+    "Uc": [
+     0.17,
+     0.2,
+     0.05,
+     1.0
+    ],
+    "Gecirgen": [
+     1.4,
+     1.35,
+     0.2,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "CimKenar": {
+   "ana": "Cim",
+   "s": {
+    "Serit": 0.0,
+    "Damar": 1.0,
+    "Leke": 1.0,
+    "Sari": 0.09,
+    "Puruz": 0.42,
+    "Ozgul": 0.3
+   },
+   "v": {
+    "Dip": [
+     0.12,
+     0.15,
+     0.05,
+     1.0
+    ],
+    "Acik": [
+     0.118,
+     0.168,
+     0.009,
+     1.0
+    ],
+    "Kuru": [
+     0.21,
+     0.175,
+     0.055,
+     1.0
+    ],
+    "Koyu": [
+     0.046,
+     0.087,
+     0.003,
+     1.0
+    ],
+    "MaviYesil": [
+     0.046,
+     0.1,
+     0.007,
+     1.0
+    ],
+    "Uc": [
+     0.17,
+     0.2,
+     0.05,
+     1.0
+    ],
+    "Gecirgen": [
+     1.4,
+     1.35,
+     0.2,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "CimKuru": {
+   "ana": "Cim",
+   "s": {
+    "Serit": 0.0,
+    "Damar": 1.0,
+    "Leke": 1.0,
+    "Sari": 0.0,
+    "Puruz": 0.7,
+    "Ozgul": 0.3
+   },
+   "v": {
+    "Dip": [
+     0.2,
+     0.15,
+     0.07,
+     1.0
+    ],
+    "Acik": [
+     0.36,
+     0.29,
+     0.14,
+     1.0
+    ],
+    "Kuru": [
+     0.21,
+     0.175,
+     0.055,
+     1.0
+    ],
+    "Koyu": [
+     0.22,
+     0.17,
+     0.075,
+     1.0
+    ],
+    "MaviYesil": [
+     0.16,
+     0.15,
+     0.06,
+     1.0
+    ],
+    "Uc": [
+     0.34,
+     0.28,
+     0.15,
+     1.0
+    ],
+    "Gecirgen": [
+     0.7,
+     0.65,
+     0.4,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Fon": {
+   "ana": "Kumas",
+   "s": {
+    "Aciklik": 0.0,
+    "Iplik2": 0.1,
+    "Iplik": 0.13
+   },
+   "v": {
+    "Renk": [
+     0.47,
+     0.43,
+     0.375,
+     1.0
+    ],
+    "Gecen": [
+     0.13,
+     0.112,
+     0.085,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Tul": {
+   "ana": "Kumas",
+   "s": {
+    "Aciklik": 0.36,
+    "Iplik2": 0.07,
+    "Iplik": 0.05
+   },
+   "v": {
+    "Renk": [
+     0.77,
+     0.765,
+     0.75,
+     1.0
+    ],
+    "Gecen": [
+     0.56,
+     0.55,
+     0.53,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Oluk": {
+   "ana": "Oluk",
+   "s": {
+    "TileCm": 170.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.8,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 0.8,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.0,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.6,
+     0.585,
+     0.555,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexN": "{DOKU}/T_UR_Leke11731_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Mazi": {
+   "ana": "Mazi",
+   "s": {
+    "Kahve": 0.02,
+    "Puruz": 0.48,
+    "Ozgul": 0.42
+   },
+   "v": {
+    "Gecirgen": [
+     0.75,
+     0.8,
+     0.35,
+     1.0
+    ],
+    "Uc": [
+     0.135,
+     0.2,
+     0.048,
+     1.0
+    ],
+    "Orta": [
+     0.068,
+     0.118,
+     0.036,
+     1.0
+    ],
+    "MaviYesil": [
+     0.062,
+     0.114,
+     0.06,
+     1.0
+    ],
+    "Ic": [
+     0.055,
+     0.052,
+     0.036,
+     1.0
+    ],
+    "Pas": [
+     0.12,
+     0.065,
+     0.025,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "MaziIc": {
+   "ana": "Mazi",
+   "s": {
+    "Kahve": 0.02,
+    "Puruz": 0.48,
+    "Ozgul": 0.42
+   },
+   "v": {
+    "Gecirgen": [
+     0.75,
+     0.8,
+     0.35,
+     1.0
+    ],
+    "Uc": [
+     0.035,
+     0.03,
+     0.017,
+     1.0
+    ],
+    "Orta": [
+     0.035,
+     0.03,
+     0.017,
+     1.0
+    ],
+    "MaviYesil": [
+     0.04,
+     0.088,
+     0.04,
+     1.0
+    ],
+    "Ic": [
+     0.035,
+     0.03,
+     0.017,
+     1.0
+    ],
+    "Pas": [
+     0.12,
+     0.065,
+     0.025,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Abajur": {
+   "ana": "Isiyan",
+   "s": {
+    "Guc": 90.0
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.66,
+     0.36,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "SeritYuz": {
+   "ana": "Isiyan",
+   "s": {
+    "Guc": 14.0
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.72,
+     0.45,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "SpotYuz": {
+   "ana": "Isiyan",
+   "s": {
+    "Guc": 120.0
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.74,
+     0.48,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "Asfalt": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 205.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.8,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 1.0,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.12,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.55,
+     0.54,
+     0.535,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Asfalt9604_BaseColor",
+    "TexN": "{DOKU}/T_UR_Asfalt9604_Normal",
+    "TexR": "{DOKU}/T_UR_Asfalt9604_Roughness",
+    "TexAO": "{DOKU}/T_UR_Asfalt9604_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "AsfaltYama": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 190.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.35,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 1.0,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.12,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.4,
+     0.395,
+     0.39,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Asfalt9604_BaseColor",
+    "TexN": "{DOKU}/T_UR_Asfalt9604_Normal",
+    "TexR": "{DOKU}/T_UR_Asfalt9604_Roughness",
+    "TexAO": "{DOKU}/T_UR_Asfalt9604_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Avlu": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 250.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.45,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 1.5,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.45,
+    "PlakaTon": 0.16,
+    "Desen": 2.0,
+    "DerzKoyu": 0.6,
+    "DerzEn": 0.004
+   },
+   "v": {
+    "Tint": [
+     1.15,
+     1.12,
+     1.06,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_GranitParke10576_BaseColor",
+    "TexN": "{DOKU}/T_UR_GranitParke10576_Normal",
+    "TexR": "{DOKU}/T_UR_GranitParke10576_Roughness",
+    "TexAO": "{DOKU}/T_UR_GranitParke10576_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Bordur": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 170.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.8,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 0.8,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.0,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.98,
+     0.96,
+     0.92,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexN": "{DOKU}/T_UR_Leke11731_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "CimAlti": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 140.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.9,
+    "AOguc": 0.0,
+    "RoughMul": 1.4,
+    "NormalStr": 2.0,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.7,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.6,
+     0.62,
+     0.36,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_GroundGrassGreen005_BaseColor",
+    "TexN": "{DOKU}/T_UR_GroundGrassGreen005_Normal",
+    "TexR": "{DOKU}/T_UR_Traverten11285_Roughness",
+    "TexAO": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "CimZemin": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 280.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.8,
+    "AOguc": 0.0,
+    "RoughMul": 1.4,
+    "NormalStr": 1.0,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.0,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.8,
+     0.9,
+     0.62,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_GroundGrassGreen005_BaseColor",
+    "TexN": "{DOKU}/T_UR_GroundGrassGreen005_Normal",
+    "TexR": "{DOKU}/T_UR_Traverten11285_Roughness",
+    "TexAO": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Kaldirim": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 250.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.55,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 1.5,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.5,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.95,
+     0.93,
+     0.9,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Granit13131_BaseColor",
+    "TexN": "{DOKU}/T_UR_Granit13131_Normal",
+    "TexR": "{DOKU}/T_UR_Granit13131_Roughness",
+    "TexAO": "{DOKU}/T_UR_Granit13131_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Kaldirim11": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 250.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.85,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 1.8,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.5,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.93,
+     0.915,
+     0.885,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Granit13131_BaseColor",
+    "TexN": "{DOKU}/T_UR_Granit13131_Normal",
+    "TexR": "{DOKU}/T_UR_Granit13131_Roughness",
+    "TexAO": "{DOKU}/T_UR_Granit13131_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Metal": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 600.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.3,
+    "Akinti": 0.0,
+    "Makro": 0.0,
+    "AOguc": 0.0,
+    "RoughMul": 1.5,
+    "NormalStr": 0.03,
+    "Pah": 0.5,
+    "Specular": 0.35,
+    "Kontrast": 1.0,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.075,
+     0.075,
+     0.08,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexN": "{DOKU}/T_UR_Leke11731_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Siva": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 150.0,
+    "PencereAra": 313.299988,
+    "PencereEn": 120.0,
+    "TabanKir": 0.7,
+    "Akinti": 0.55,
+    "Makro": 0.5,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 1.6,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.5,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.86,
+     0.85,
+     0.82,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_PlasterStuccoPaintedWhite8742_BaseColor",
+    "TexN": "{DOKU}/T_UR_PlasterStuccoPaintedWhite8742_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Supurgelik": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 250.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.6,
+    "Akinti": 0.0,
+    "Makro": 0.3,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 1.0,
+    "Pah": 0.4,
+    "Specular": 0.45,
+    "Kontrast": 1.0,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.45,
+     0.44,
+     0.43,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Granit13131_BaseColor",
+    "TexN": "{DOKU}/T_UR_Granit13131_Normal",
+    "TexR": "{DOKU}/T_UR_Granit13131_Roughness",
+    "TexAO": "{DOKU}/T_UR_Granit13131_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Tas": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 250.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.65,
+    "Akinti": 0.5,
+    "Makro": 0.45,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 2.0,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.5,
+    "PlakaTon": 0.13,
+    "Desen": 1.0,
+    "DerzKoyu": 0.72,
+    "DerzEn": 0.0034
+   },
+   "v": {
+    "Tint": [
+     1.08,
+     1.0,
+     0.91,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Traverten11285_BaseColor",
+    "TexN": "{DOKU}/T_UR_Traverten11285_Normal",
+    "TexR": "{DOKU}/T_UR_Traverten11285_Roughness",
+    "TexAO": "{DOKU}/T_UR_Traverten11285_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "Yatak": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 120.0,
+    "PencereAra": 300.0,
+    "PencereEn": 165.0,
+    "TabanKir": 0.0,
+    "Akinti": 0.0,
+    "Makro": 0.5,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 1.6,
+    "Pah": 0.0,
+    "Specular": 0.3,
+    "Kontrast": 1.2,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.45,
+     0.405,
+     0.36,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_GroundDirtForestDebris005_BaseColor",
+    "TexN": "{DOKU}/T_UR_GroundDirtForestDebris005_Normal",
+    "TexR": "{DOKU}/T_UR_GroundDirtForestDebris005_Roughness",
+    "TexAO": "{DOKU}/T_UR_GroundDirtForestDebris005_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "CepheA": {
+   "ana": "Cephe",
+   "s": {
+    "TileCm": 610.0,
+    "PencereAra": 330.0,
+    "PencereEn": 130.0,
+    "TabanKir": 0.7,
+    "Akinti": 0.75,
+    "Makro": 0.7,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 1.7,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.05,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003,
+    "FazX": 2265.0,
+    "FazY": 330.0,
+    "BayY": 360.0,
+    "Ust": 990.0
+   },
+   "v": {
+    "Tint": [
+     1.36,
+     1.18,
+     0.93,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexN": "{DOKU}/T_UR_Leke11731_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "CepheB2": {
+   "ana": "Cephe",
+   "s": {
+    "TileCm": 610.0,
+    "PencereAra": 330.0,
+    "PencereEn": 130.0,
+    "TabanKir": 0.7,
+    "Akinti": 0.75,
+    "Makro": 0.7,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 2.6,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.05,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003,
+    "FazX": -2135.0,
+    "FazY": 2680.0,
+    "BayY": 360.0,
+    "Ust": 1300.0
+   },
+   "v": {
+    "Tint": [
+     0.98,
+     0.9,
+     0.8,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexN": "{DOKU}/T_UR_Leke11731_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "CepheC": {
+   "ana": "Cephe",
+   "s": {
+    "TileCm": 610.0,
+    "PencereAra": 330.0,
+    "PencereEn": 130.0,
+    "TabanKir": 0.7,
+    "Akinti": 0.75,
+    "Makro": 0.7,
+    "AOguc": 1.0,
+    "RoughMul": 1.0,
+    "NormalStr": 2.6,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.05,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003,
+    "FazX": 465.0,
+    "FazY": 2480.0,
+    "BayY": 360.0,
+    "Ust": 990.0
+   },
+   "v": {
+    "Tint": [
+     1.36,
+     1.05,
+     0.88,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexN": "{DOKU}/T_UR_Leke11731_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  },
+  "UzakOda_0": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 0.0,
+    "Tohum": 0.4,
+    "Perde": 0.25
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.7,
+     0.4,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "UzakOda_1": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 0.0,
+    "Tohum": 1.77,
+    "Perde": 0.5
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.7,
+     0.4,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "UzakOda_2": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 0.0,
+    "Tohum": 3.14,
+    "Perde": 0.1
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.7,
+     0.4,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "UzakOda_3": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 16.0,
+    "Tohum": 4.51,
+    "Perde": 0.45
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.5,
+     0.2,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "UzakOda_4": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 9.0,
+    "Tohum": 5.88,
+    "Perde": 0.9
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.46,
+     0.18,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "UzakOda_5": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 26.0,
+    "Tohum": 7.25,
+    "Perde": 0.3
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.62,
+     0.32,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "UzakOda_6": {
+   "ana": "UzakOda",
+   "s": {
+    "Guc": 6.0,
+    "Tohum": 8.62,
+    "Perde": 0.6
+   },
+   "v": {
+    "Renk": [
+     1.0,
+     0.66,
+     0.4,
+     1.0
+    ]
+   },
+   "t": {}
+  },
+  "SivaPenceresiz": {
+   "ana": "Kaplama",
+   "s": {
+    "TileCm": 150.0,
+    "PencereAra": 313.299988,
+    "PencereEn": 120.0,
+    "TabanKir": 0.7,
+    "Akinti": 0.0,
+    "Makro": 0.5,
+    "AOguc": 0.7,
+    "RoughMul": 1.0,
+    "NormalStr": 1.6,
+    "Pah": 0.0,
+    "Specular": 0.45,
+    "Kontrast": 1.5,
+    "PlakaTon": 0.0,
+    "Desen": 0.0,
+    "DerzKoyu": 0.0,
+    "DerzEn": 0.003
+   },
+   "v": {
+    "Tint": [
+     0.86,
+     0.85,
+     0.82,
+     1.0
+    ]
+   },
+   "t": {
+    "TexC": "{DOKU}/T_UR_PlasterStuccoPaintedWhite8742_BaseColor",
+    "TexN": "{DOKU}/T_UR_PlasterStuccoPaintedWhite8742_Normal",
+    "TexR": "{DOKU}/T_UR_Leke11731_Roughness",
+    "TexAO": "{DOKU}/T_UR_Leke11731_AmbientOcclusion",
+    "TexLeke": "{DOKU}/T_UR_Leke11731_BaseColor",
+    "TexAkinti": "{DOKU}/T_UR_Leke11731_Roughness"
+   }
+  }
+ }
+}
